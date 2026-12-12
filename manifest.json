@@ -1,0 +1,933 @@
+{
+"wersja": 1,
+"pliki": {
+"art/a00.mp3": {
+"sha256": "3324e671d5964b8773b212eb3c90612cc64531b4afe88b603e380371ce9decc8",
+"rozmiar": 4832488
+},
+"art/a01.mp3": {
+"sha256": "fb446d91e53ed17dba9be083afee85853da58c500a0876fa82f239ba22e9702a",
+"rozmiar": 4832488
+},
+"art/a02.mp3": {
+"sha256": "84538b028060e022a40291314a6823205fcf2ec836d1f5ffb267b1467ee3b28f",
+"rozmiar": 4832488
+},
+"art/a03.mp3": {
+"sha256": "7a6b0e02baf6dfb5444d6cb38c9490846853c13bfd11d2e3420dc61299151bc0",
+"rozmiar": 4832488
+},
+"art/a04.mp3": {
+"sha256": "b2aea2c616e4df48d3dacc9b5b3ce0add74f4b6ec797ba375f029de731df78aa",
+"rozmiar": 4832488
+},
+"art/a05.mp3": {
+"sha256": "311d02e09b56e3a02f6c7c3cb691d15f0da7b2d1ee08d96c5aa0e57f75d683e1",
+"rozmiar": 4832488
+},
+"art/a06.mp3": {
+"sha256": "fc87eb6bd6413e6cfb81a88fff3b567ccad38fbd8a205a7620ad242195db95e9",
+"rozmiar": 4832488
+},
+"art/a07.mp3": {
+"sha256": "5469dff6065668d9507856697de52ecdcf9cbb36fe871546bc76b38bdc1ae261",
+"rozmiar": 4832488
+},
+"art/a08.mp3": {
+"sha256": "0661fdaf3144c71f5cd633bfe6bb9825d4be70f23cf10066561b60825e82f8b8",
+"rozmiar": 4832488
+},
+"art/a09.mp3": {
+"sha256": "9d9dba4222ae5c85652c497f2984f725e12ea6560233682649aa5e2283c8aad4",
+"rozmiar": 4832488
+},
+"art/a10.mp3": {
+"sha256": "9c1b1342f805f61525e7bddbb0385ee446eaaf22bd1725371bd3a79441f1db67",
+"rozmiar": 4832488
+},
+"art/a11.mp3": {
+"sha256": "4a125c1b7453a6eaf81f1adefe0ccd779c95af6d5ff086689464da323805fcf0",
+"rozmiar": 4832488
+},
+"art/a12.mp3": {
+"sha256": "6607d765c6d40bed31b107df8727524f0ab21392fdc5a9aa4ccbccfdff8b5294",
+"rozmiar": 4832488
+},
+"art/a13.mp3": {
+"sha256": "3e53877a8f56b6400d5389ef6085b6a2dfa537b5036bcad0e4d9cdc01fc5049d",
+"rozmiar": 4832488
+},
+"art/a14.mp3": {
+"sha256": "301d0df9d357b022c291a45cc78eb462bbc6102701e57d4d2ec12df5ff41123b",
+"rozmiar": 4832488
+},
+"art/a15.mp3": {
+"sha256": "ac344254720208aa31e031fa0605e4d712bf73d3df3a7ac7fe256bbe23000947",
+"rozmiar": 4832488
+},
+"art/a16.mp3": {
+"sha256": "0f2cc7cee8a203d6914e92b04f620c5e2ab4a1a4a16868647a8a32fd01e3a327",
+"rozmiar": 4832488
+},
+"art/a17.mp3": {
+"sha256": "29a3d271cb58193fd38ab813df5209949896ab8458f28e22b5723774a4f2048f",
+"rozmiar": 4832488
+},
+"art/a18.mp3": {
+"sha256": "39028fb85995c024f64d4955aca0d99b4930e9b17fcb614af5811b20e5e87579",
+"rozmiar": 4832488
+},
+"art/a19.mp3": {
+"sha256": "dbed3e6e47e8ab9f1c646b8d7a9792f61daf589e0c88be06c6a5cb5f0c6dc423",
+"rozmiar": 4832488
+},
+"art/a20.mp3": {
+"sha256": "41197ed134588285cc0053cbad7fe2a3f35240a032c39ab2ccf6e5eeb358e17c",
+"rozmiar": 4832488
+},
+"art/a21.mp3": {
+"sha256": "2f68e8776edd156a78be6ad1f6dbbb0b56069b5764c98f2e35f9d1f8a31f8313",
+"rozmiar": 4832488
+},
+"art/a22.mp3": {
+"sha256": "4b2a2d3d46b887eebb969d5fbc4d51bb931bc5b5f6bea6679aa6628175aa5f26",
+"rozmiar": 4832488
+},
+"art/a23.mp3": {
+"sha256": "e9d67e2c7befbaf1ae2d83705ffbd71748b8b25f3bf5d26fbf91d973eaf22a01",
+"rozmiar": 4832488
+},
+"art/a24.mp3": {
+"sha256": "4cc52d0208c187cbcf93a1c1355237d596cad943be30a82e8ec3d35b660d8d36",
+"rozmiar": 4832488
+},
+"art/a25.mp3": {
+"sha256": "a78c64cc59bd255846adf8a0d44207e335fad8b6d73c64d16f2577d03978920a",
+"rozmiar": 4832488
+},
+"art/a26.mp3": {
+"sha256": "a577d733f851c96d4cd45f9ebcc7d7efcd844797f6fbf47be3673f52ca5ef3d1",
+"rozmiar": 4832488
+},
+"art/a27.mp3": {
+"sha256": "5c1dc83d3b76163a335ca2aa7ebc2a6f0fe77670f36ad0964a96bb47f8cd206b",
+"rozmiar": 4832488
+},
+"art/a28.mp3": {
+"sha256": "9e7e5eeda3ac9ed0ce7533dc2b39434d49516b433684d11a8ad8b438910ceada",
+"rozmiar": 4832488
+},
+"art/a29.mp3": {
+"sha256": "f1e45fb24ccbbf1dff48345c001eef8f420ff83f716362acb2599f93dcc38cab",
+"rozmiar": 3348733
+},
+"bib-dialog.mp3": {
+"sha256": "7bd95ad2405a168f6dc41267516e4a210474ee43c5c426b6692c4bac962d4e74",
+"rozmiar": 86353
+},
+"bib-muzyka.mp3": {
+"sha256": "95e9547a1a988b60d38fe6c0fb4bdca94a0aafd48ada48733a36430e20b529f7",
+"rozmiar": 1923261
+},
+"bib-puk1.mp3": {
+"sha256": "e0fe1f026cb0c601dec249ba0b82539021d7f6e130cf1939583e7b7417710acd",
+"rozmiar": 5199
+},
+"bib-puk2.mp3": {
+"sha256": "6608cc5e0aa1f52bb00de44611d8c813356c371bb975d0b98230a5dff2e38ca7",
+"rozmiar": 9529
+},
+"bib-puk3.mp3": {
+"sha256": "f7bcb6afd7f8782d20871b987959b7cb0a9b16c590d3f3d7962b7b911e12e6af",
+"rozmiar": 13704
+},
+"bib-puk4.mp3": {
+"sha256": "c222d40c6dc3a104da0239e224081e483513f5e6bf3abb0198e912bc3fb12b90",
+"rozmiar": 17461
+},
+"bib-puk5.mp3": {
+"sha256": "0f18f7fc940f7a9fe382c89d448847c3f262e0ba799ef734af80c995a9419020",
+"rozmiar": 21427
+},
+"bib-puk6.mp3": {
+"sha256": "0880453e420b6f23e3711f9ac10541745355643469e6643528b4a536a3f5845d",
+"rozmiar": 25446
+},
+"bib-puk7.mp3": {
+"sha256": "0e3e86becbdf445b7e3c14b27a7931fe60ba1c8e3eaf232aa063b866ac166087",
+"rozmiar": 32435
+},
+"bib-wyp.mp3": {
+"sha256": "4cb169f8d7bf36197040ddabab053e3a6a8d154bda10a94e7d647342a647b8bf",
+"rozmiar": 22205
+},
+"boga-mapa.mp3": {
+"sha256": "e44bf9cf0148972dc803ad072dd3009cd8ba17d78cc7913f2b69a922200d8dec",
+"rozmiar": 2078253
+},
+"boga-poziom.mp3": {
+"sha256": "b6ff8c84c7c81f661784b0517837240222ddc82c15f1c224ebcd41e58475354e",
+"rozmiar": 2078253
+},
+"boss-muzyka.mp3": {
+"sha256": "032d62b8df8be92be8efc2be3805775291737c1e1cfc3f08f7f77ad046e8913b",
+"rozmiar": 5308636
+},
+"casino.mp3": {
+"sha256": "51f759b414982cf626cfe1c6e2b61c9038a522463ebfc786ce3f9eb535c5ed0e",
+"rozmiar": 1435965
+},
+"cs/cs-drop.mp3": {
+"sha256": "6a503c11f2f654dbe2dc859f9a351d7689dcde86e246db72f427e8741fdcd76b",
+"rozmiar": 34734
+},
+"cs/cs-otwieranie.mp3": {
+"sha256": "3102b16a85781fdd691dfcd87a6fbf9d8e20296dc3e255fe6af58fe50fa2dff6",
+"rozmiar": 92831
+},
+"cs/cs-start.mp3": {
+"sha256": "92d7dd1f6642419d5df6ac95f60535367fe11e898e90365e2098aa20ba4d56fa",
+"rozmiar": 34316
+},
+"cs/cs-wybor.mp3": {
+"sha256": "83ca1e6405250ef84593f2a3f692807d68804b706c5c98bccb18b7e85e826558",
+"rozmiar": 28883
+},
+"cut/blysk.mp3": {
+"sha256": "024b64f63d194ff5a15fb3cd6007011ce2f156440382613d3d60e431f48e313e",
+"rozmiar": 15091
+},
+"cut/ding.mp3": {
+"sha256": "282c605e537791b7e2cebbac297048aebd62d728cb15ff65d7e8fa9b35636787",
+"rozmiar": 18539
+},
+"cut/dymi.mp3": {
+"sha256": "995bc3460f9a532730c1fb10464b901f1c789bfbd6c6c5e0ef4db7936c8c1a51",
+"rozmiar": 48946
+},
+"cut/furia.mp3": {
+"sha256": "80f4eca60d38126ead385d042a8c171860785653ef8d03d1c1e27aaf309ef2ee",
+"rozmiar": 24809
+},
+"cut/kopniak.mp3": {
+"sha256": "b4a2bd7d2c6d27ee206395a07db2d38c0fc89ccfd3136f7a7429ed036c54cfaf",
+"rozmiar": 24809
+},
+"cut/kroki.mp3": {
+"sha256": "11fa44dd06257a5e498c810d239708387bf5d4e0ccb2cf9b653fa05f85c3dc39",
+"rozmiar": 96907
+},
+"cut/las.mp3": {
+"sha256": "b3ad01020006de6070196b441b597ef28e98cf1165b038e4b33f77f99bf8f12f",
+"rozmiar": 120730
+},
+"cut/marsz.mp3": {
+"sha256": "25651fc14024c5d320f74ad05b1e72a9c17657785136d054d6e20b9e38648684",
+"rozmiar": 42676
+},
+"cut/muzyka.mp3": {
+"sha256": "a119348ad119f84db9f79c76e9642659026daef21b79331f2523285fd2983413",
+"rozmiar": 1672716
+},
+"cut/pieklo.mp3": {
+"sha256": "2d6832fbff265c127c7798c50884ab99ebdf6b9078e3aad2b1bd532d78d867ff",
+"rozmiar": 120730
+},
+"cut/plansza.mp3": {
+"sha256": "7ab8ccbc5dfbe2ee55d7f21044f5cb099ceab34924ee9f968048c485e468764e",
+"rozmiar": 36720
+},
+"cut/plonie.mp3": {
+"sha256": "58022d78de0a5f74c9945db4e8c1d91530e35a0a456d167bb9606a2a7d331f7e",
+"rozmiar": 42676
+},
+"cut/podmuch.mp3": {
+"sha256": "db0cb9b7dba9f92075582d999bf76f785d50dee766aab616e16781679546c47a",
+"rozmiar": 36720
+},
+"cut/splun.mp3": {
+"sha256": "45b084017cee33282d842c813a04f066f05c1feec04266fff8e9bfcbf8e55fb2",
+"rozmiar": 20090
+},
+"cut/strach.mp3": {
+"sha256": "fcb400e052d8bdf84f9ad2692b405915e1e0d821dcdca9918de1c44dc82635ad",
+"rozmiar": 21987
+},
+"cut/tup.mp3": {
+"sha256": "66b8a37b0670f593225cc6c294f445f1cdcc4836d989e1e03f54e5493f1cea42",
+"rozmiar": 10389
+},
+"cut/westchnienie.mp3": {
+"sha256": "02979433db155f4209e1f5d179ef40c63e64e7ccbae96d85f6f0407d60078f8c",
+"rozmiar": 30451
+},
+"cut/zanik.mp3": {
+"sha256": "4addc787691f96e9df16b0bffd1ff14140d34bad057dac4212ee013222617aa4",
+"rozmiar": 42676
+},
+"cut/zlosc.mp3": {
+"sha256": "d904a1a987b86f5ff85d91d9485a0462d5acc5760934420e9b3fb2d9ca7f05bc",
+"rozmiar": 20107
+},
+"dial1.mp3": {
+"sha256": "5c4938b55dcbfb5d01abc5ffbe2abd740edf4d575ab5fcb77db6e3b15573bf66",
+"rozmiar": 42156
+},
+"dial2.mp3": {
+"sha256": "15b79c3af3610ac27995ef8774e9fc41bd4d734c89c650cf004ad9118cd86173",
+"rozmiar": 53101
+},
+"dom/cztery.mp3": {
+"sha256": "81ea33e36b2eccbdf6dfc8bae30551eed441705062fb65ccf40b29c6332e671a",
+"rozmiar": 37772
+},
+"dom/dzieki.mp3": {
+"sha256": "92b377b1267676ae8dc03c53253a3521d11918ff3b6a52353ca1cfa2b8bfcfd3",
+"rozmiar": 80912
+},
+"dom/muchy.mp3": {
+"sha256": "a8b48b7dbc7440c4743b7f26fd3d7a35af206bac36b1e5ebe03e10af21a2e05d",
+"rozmiar": 298874
+},
+"dom/nodobra.mp3": {
+"sha256": "c230c5532c13bc46555b16544245dda5000566ca2c983dd17c074442f271ea56",
+"rozmiar": 24523
+},
+"dom/piec.mp3": {
+"sha256": "d84fff0c21ddd06f69ac9ca41117a1414b26c06a66a60f9fe3e13cf3db2faa5f",
+"rozmiar": 58629
+},
+"dom/pozycz.mp3": {
+"sha256": "62953169545ed2ad5de26d77402a87093850117e32ea97eed40016e2f0faf3e9",
+"rozmiar": 34891
+},
+"dom/trzy.mp3": {
+"sha256": "d14fe1a536028d6308165827b9bc85b002425a72201fcc34ce174548fd61fd13",
+"rozmiar": 32587
+},
+"erika-mapa-cicha.mp3": {
+"sha256": "4a1294ae0320a285a2d95eea93edab0d2f2e777bee7543c5a853fa4b96ea36f2",
+"rozmiar": 2021045
+},
+"erika-mapa.mp3": {
+"sha256": "64e5e6cab9ce495bcc7ea6c03ce9aeb4a716a017992ed66318702c106be98117",
+"rozmiar": 2021045
+},
+"erika-poziom.mp3": {
+"sha256": "ca968ca2a7f342116837501418a3b354ca54a1635d41f29b9a53a08829ca94dd",
+"rozmiar": 3014365
+},
+"erika-poziom2.mp3": {
+"sha256": "6fb7074cf5f608cd78a136c5f19a80e25ca42162559e3e31b5a6b7655e2838a5",
+"rozmiar": 2694626
+},
+"erika-poziom3.mp3": {
+"sha256": "2806e03e73cffc3c86d3c91741604f4e9aaf7e6bc5002c80224748cbd4d5900e",
+"rozmiar": 2694626
+},
+"erika-poziom4.mp3": {
+"sha256": "9d5d11a5596f189b9b902dfdaf6a578f47dd1c7200a9c9df118f8afe74282ab4",
+"rozmiar": 2694626
+},
+"erika.mp3": {
+"sha256": "78fae3b409e58ceba34d1067aa36271ddcafd742afc83ec8b5c8a47bc83d1f1d",
+"rozmiar": 2694689
+},
+"fontanna.mp3": {
+"sha256": "064941d6f20f80c92c2ac72628095ae52b8c6a66f79252ba49271358e70c81dd",
+"rozmiar": 121554
+},
+"fontanna.wav": {
+"sha256": "68384ccd10a1b35988a0d7a371043de6d314fd99cf566631e321bdff4dfc0527",
+"rozmiar": 713744
+},
+"golab.mp3": {
+"sha256": "ec58e1e463651bb3170d2bc24db1ff49cfd0b09590381cf77af13b9cadfbe6db",
+"rozmiar": 40888
+},
+"handlarz.mp3": {
+"sha256": "53e1e486f103236423f618de3c2c89ab035adf2585bb851220965a01d6fd646b",
+"rozmiar": 119337
+},
+"icon-180.png": {
+"sha256": "9f51513598ab1a71ea68cb5f391b1bfece2d7ac1ea1c569a3769eaec3ff3bf11",
+"rozmiar": 1002
+},
+"icon-512.png": {
+"sha256": "549eaaeac8f10362f8426036490766909d5b7b56247c514e060204af48f5a50a",
+"rozmiar": 8463
+},
+"icon-64.png": {
+"sha256": "8d1f81e2b7d8066435b5bc62f327050d260b6a552f9f5fd1c314b01166dfcbdf",
+"rozmiar": 1226
+},
+"index.html": {
+"sha256": "0478525ea3d0b94e3dcaca55582b176411ed4059afe5aa0534b8b177b6b0c138",
+"rozmiar": 1602287
+},
+"intro.mp3": {
+"sha256": "eef1ea5e5e1f9edd850564b5b1f9986df4ea3d0bb8d0de22fd4579891feb5822",
+"rozmiar": 2135469
+},
+"jaskinia.mp3": {
+"sha256": "d5f3d59ae136c86272470c6d1f43927c35ee425c83bdd240f01bcb0b5a078cdf",
+"rozmiar": 896984
+},
+"jerozolima-mapa.mp3": {
+"sha256": "0920ae7c1c3224905e97c209d8fb8573f5c40dafe6bc100dd8636ad3b660acbc",
+"rozmiar": 1741869
+},
+"jerozolima-poziom.mp3": {
+"sha256": "98631eb9ae4101c263858527ddb009273a8fdb66264a31b48029ee0fbe850fa4",
+"rozmiar": 1741869
+},
+"kamien.mp3": {
+"sha256": "acdd8c8271b290a8d6171861510f03306472b8692a4fbe35580da0b6c6ef2e72",
+"rozmiar": 22772
+},
+"kaplan.mp3": {
+"sha256": "6e997e65b52b9472d6ed3e995dafb3500546373b7e41f3fa90ad272c328df15f",
+"rozmiar": 141488
+},
+"kdrzwi-otw.mp3": {
+"sha256": "e2d817212399d37dcd43fd08317ef23805129fe44748c680dbd1181ffdf156c4",
+"rozmiar": 18016
+},
+"kdrzwi-zam.mp3": {
+"sha256": "78e4624277187938320386132fd1e54949c7f01da5dc443545bd8bbfa5cc1404",
+"rozmiar": 13836
+},
+"kill.mp3": {
+"sha256": "2dad81e3ede50e96a02b1610909fcbf1a77c58ca438f9a60f713354b505c6408",
+"rozmiar": 70931
+},
+"kl/papiez.png": {
+"sha256": "c1548fd9ab728d6f1d96142cf28b002852a62ec8f49983c8acc206add6fdc3b4",
+"rozmiar": 203229
+},
+"kl/pix-latin-400.woff2": {
+"sha256": "d830612ac9131788ebae754b9268f83f7c1d3ffa9bc0f9a5514207a8283fe71e",
+"rozmiar": 7692
+},
+"kl/pix-latin-700.woff2": {
+"sha256": "c836cfa5c0e9d62ea9b890e0418d52a6004149090a521cd198a8c09f5d5ab893",
+"rozmiar": 7904
+},
+"kl/pix-latin-ext-400.woff2": {
+"sha256": "b3adb19d68a00dba6caa8b5cbc5a973f1a0a8ae010c576042b3f5e2915499250",
+"rozmiar": 5360
+},
+"kl/pix-latin-ext-700.woff2": {
+"sha256": "ff161050f286bc34badde88366fc2e0312c7739f1b8a20eb5957e90cf90adb8f",
+"rozmiar": 5416
+},
+"kociol.wav": {
+"sha256": "6f5b08fbd14e51a3b396e4c2aa11ad2d683a86fa82a9c5b0e2e4795c75745f5a",
+"rozmiar": 912596
+},
+"kon-glos.mp3": {
+"sha256": "bdbe69b293eedeb94aa4dafbb52a91238f3b43bb200010c8d1dc17aa993ee840",
+"rozmiar": 61485
+},
+"kon-jedzenie.wav": {
+"sha256": "a2e30e578c36e96789c8ca90a441ae5f5cd9f98ada5b8c802a967c668ceb9909",
+"rozmiar": 1001114
+},
+"kon-kamien.wav": {
+"sha256": "42682c289e8380065041d6c4275f20c2582491185c52898dd13cf5f5b3aa265c",
+"rozmiar": 332048
+},
+"kon-rzenie.mp3": {
+"sha256": "96366c288526a653debbdcd5df8fe5860d139eb718f07e20f47e9ecc3c543857",
+"rozmiar": 41736
+},
+"kon-trawa.wav": {
+"sha256": "15f040d8aa7dbed10a50dc287a27ca169285771fb23f4dab0d65165198dfd05a",
+"rozmiar": 340640
+},
+"kroki-kamien.mp3": {
+"sha256": "145eeed76b6f3ef6391277e0925c36115dbcd60655e0be529b97884077341c18",
+"rozmiar": 312824
+},
+"kroki-trawa.mp3": {
+"sha256": "ccbc7b8dfb523bc07fc6758b6408760636cee7d425adde287dfff27cfe15e5fc",
+"rozmiar": 330848
+},
+"krupier.mp3": {
+"sha256": "4fb9e3fb3b5a2a89a4bc24536607c0b877338e8c92e4d8c5932a208ba7bf6bab",
+"rozmiar": 45183
+},
+"kupno.mp3": {
+"sha256": "8e05f78f2695580aea4cf15b99b4d8941b1632cc566a60b93a9f4f5b80925bbe",
+"rozmiar": 14556
+},
+"lombard-muzyka.mp3": {
+"sha256": "522240fd5c071b37c66a8b99fd561c891fe7ad7fd166f33be657faf83c986133",
+"rozmiar": 1968813
+},
+"lombard.mp3": {
+"sha256": "45b8fd4846787339e19a6b184cacf0e3b3f65ab21c2615146e8e9e05592efbb5",
+"rozmiar": 106322
+},
+"lot-mapa.mp3": {
+"sha256": "ba30c95afd1b3c7eaebd9f6510b3f9995cb858d2004094d8821cf76ac8c5de22",
+"rozmiar": 715437
+},
+"lot-poziom.mp3": {
+"sha256": "009ef3aa60d3d3b1e9706ec05b60ce268448be498697ff041ea64a5cbbd8a30f",
+"rozmiar": 715437
+},
+"mag.mp3": {
+"sha256": "413a1fd7c94ccf2fae63d092f3f0a17c8176e98aee8583dbff7ef35108869332",
+"rozmiar": 102618
+},
+"mapa-muzyka.mp3": {
+"sha256": "08658c7d8cdc07bdf0c0af9709c57bc1c1c4279f2666c71ad17e7501b878f511",
+"rozmiar": 8368461
+},
+"mapa-muzyka2.mp3": {
+"sha256": "2d47cee3f918803021cf7b935255458501776e866ca1c1e781a528b456d0b01a",
+"rozmiar": 20234685
+},
+"muzyka-cicha.mp3": {
+"sha256": "0f929f53c4849cf81e171c8034e5a26ce9e2d7923f9984baf863062b1e0627ad",
+"rozmiar": 2841748
+},
+"muzyka-glosna.mp3": {
+"sha256": "85356b6767f0986cebdcb542cc16435b12776bda4b83051d19f446d85be76061",
+"rozmiar": 2841748
+},
+"muzyka.mp3": {
+"sha256": "319a3b7a95addc7939f5c225f8eac8eefb2920097e48d8ba832d7d2a4e80dbd6",
+"rozmiar": 2841748
+},
+"natura-petla.mp3": {
+"sha256": "562fdb187f4286cf7106fe75c184647b1880e84f2605524ac48d078b89d34916",
+"rozmiar": 790811
+},
+"ogien.wav": {
+"sha256": "87c7465ff4cb15263e44633a7eb60cdc9e43878bb3d820b190da4c55fcc7392b",
+"rozmiar": 2176078
+},
+"piekarnia-muzyka.mp3": {
+"sha256": "12aeff5294d56245a367aec160380e6280d8ee138a5e5bd8965042315d26d238",
+"rozmiar": 1901421
+},
+"piekarz0.mp3": {
+"sha256": "4b451d70cf78da877b83d60914859b7203371ab3efb01d6264435ef148ee37cd",
+"rozmiar": 13758
+},
+"piekarz1.mp3": {
+"sha256": "55e3dd2d7e9285891fe2e7e75e381ff1a951b7f281ef82a0a2c034da2d2ee241",
+"rozmiar": 13392
+},
+"piekarz10.mp3": {
+"sha256": "f8d0e4c016c03122fc60566632b4e55d27843acc10c36e3053e4b1cfc466cc12",
+"rozmiar": 29118
+},
+"piekarz11.mp3": {
+"sha256": "2086bebb65d517cbb05aa3ca60ff6a7686ae7eb68ab552bff9589cb6d33f8415",
+"rozmiar": 45392
+},
+"piekarz2.mp3": {
+"sha256": "7d57a70d671d14fdb8c76decf2f6126b101a8cb12c3c274fae6b30a7caaf8a3e",
+"rozmiar": 25461
+},
+"piekarz3.mp3": {
+"sha256": "18d1cea05a4b0b5329bac5edcc3ed14aaa6da9ab91278e33b6fc26dda1df9c1d",
+"rozmiar": 23998
+},
+"piekarz4.mp3": {
+"sha256": "840c548dd4d3855eb7d32b2a1e2e9c4e256ab2df9528c33a52cd202ebff47c3f",
+"rozmiar": 5164
+},
+"piekarz5.mp3": {
+"sha256": "428ae89bbc27255cd7387a4dec26204c5dceca02a80dde6ec5eee4648fcfc67d",
+"rozmiar": 26009
+},
+"piekarz6.mp3": {
+"sha256": "1e72cdca0d0aa1ac4c2d27f3587e745a9f3bbc77cb895db7cd5c5148ba6def4f",
+"rozmiar": 39358
+},
+"piekarz7.mp3": {
+"sha256": "bc6815bd79d317191b3e59360ded286b897688e7ddb71eed79fa1d891f6d2fd1",
+"rozmiar": 14307
+},
+"piekarz8.mp3": {
+"sha256": "c3a25f68147d42dfd8bfbc9dd05d8737c5b02371f27ee281582b568cbe2bb961",
+"rozmiar": 31678
+},
+"piekarz9.mp3": {
+"sha256": "0586aff8266d0d562f947bd6a024fde377019eb5294cb5484bb529f899570cc2",
+"rozmiar": 22901
+},
+"portal-otwarcie.mp3": {
+"sha256": "660e5119e2e7cf7487f16fd04f17eac3b9900ace9e3f3d68818499b50cd63d9e",
+"rozmiar": 31484
+},
+"portal-petla.wav": {
+"sha256": "7494e193459c388fa52c9be1d6a0e7d4f0b231fb46155901f652c80e5d7aba61",
+"rozmiar": 441044
+},
+"portal-wejscie.mp3": {
+"sha256": "b2f58e99b9531c82fe744c10c55fa72f4ddf1bc27d6a02cf994f8ccc0cd2cce7",
+"rozmiar": 33161
+},
+"przejazd.mp3": {
+"sha256": "55672f946d97159b39b6dc6d3e43ad92c214f7fb7e95a48adeb8ba8f4a70ec6e",
+"rozmiar": 170608
+},
+"rulet.mp3": {
+"sha256": "137235dd63eef8768a51b04aaaef62664645a815505b0498d9efb210c8b9add0",
+"rozmiar": 106557
+},
+"sfx/b-cios-laski.mp3": {
+"sha256": "ee0ff80a4ecc7f059f7c62154800501342568c57f0b0e3103f34c8db172dfb13",
+"rozmiar": 21358
+},
+"sfx/b-fala-ognia.mp3": {
+"sha256": "6493959afdea3bb842d1ddcc6316103cb3b708b1d3fdb09d32cfcf1707191b68",
+"rozmiar": 30972
+},
+"sfx/b-faza.mp3": {
+"sha256": "d91bc15d7e5026a92d8ddceb716e575df26fa282b19393ded5a365e06ea3517f",
+"rozmiar": 48944
+},
+"sfx/b-gwiazda.mp3": {
+"sha256": "3da83ac69ad4aa747d1bce0bc7912f2ab7620690e45f376768f68f2bb1ee21c6",
+"rozmiar": 10492
+},
+"sfx/b-intro.mp3": {
+"sha256": "e92171a548eae8dee3918432452fedc2a5d372452888380db7759be2668f501e",
+"rozmiar": 56885
+},
+"sfx/b-kurtyna.mp3": {
+"sha256": "f7dc0c69ce75cca9090e7b5913ba85ae39a11499b916684b224fed804445a7ff",
+"rozmiar": 29300
+},
+"sfx/b-mlot-uderzenie.mp3": {
+"sha256": "110a36ee5b7f54d805c45d8adf5281ef0db6f261fc7cd3510b288f1784acecb4",
+"rozmiar": 20105
+},
+"sfx/b-mlot-zamach.mp3": {
+"sha256": "d796fd5afe764f0f1aba5fc2b98e709f7ce1f01d4bbc02be21737748a03a29d3",
+"rozmiar": 17179
+},
+"sfx/b-ogluszony.mp3": {
+"sha256": "29c79378084932c52406bad990cb61e99301972d8dc32849c261f58db30f5ae8",
+"rozmiar": 20105
+},
+"sfx/b-ranny-1.mp3": {
+"sha256": "29d8a1ed13b0ca261c834d072fb33f79decf99ef02a2ea657ebc79720d34c6e7",
+"rozmiar": 8820
+},
+"sfx/b-ranny-2.mp3": {
+"sha256": "438f05bfb444965a93a6fe671fec94589a7df7d53bd217c694143e1380e11ec7",
+"rozmiar": 11327
+},
+"sfx/b-ranny-3.mp3": {
+"sha256": "80174971b1b911c499fff47af1350bba1152d57f2103f1dcb234a1e65c566c6c",
+"rozmiar": 13835
+},
+"sfx/b-ranny-4.mp3": {
+"sha256": "28d763cc1db6ee5a83254d4a7e80d69dce6fbf11adceb6550c60410b4c01b8c8",
+"rozmiar": 8820
+},
+"sfx/b-ranny-5.mp3": {
+"sha256": "b6602f934f2862111a87d46b6a6341ed210e1614f1b2f8d6b910d8073a7dc5f2",
+"rozmiar": 11327
+},
+"sfx/b-ranny-6.mp3": {
+"sha256": "89e0a936d0681b66e42afd049fa6cfe282577c35d806eddde72253324da8b8fa",
+"rozmiar": 13835
+},
+"sfx/b-ranny-7.mp3": {
+"sha256": "05a0e0f67011ad779d1d925d152af738fb7a312fc7d59ccbdaac3c0966cf0825",
+"rozmiar": 8820
+},
+"sfx/b-ranny.mp3": {
+"sha256": "28f6f0b4201afaf17915dffdec210477d3b9337be18c319e5b6e5efd443f073e",
+"rozmiar": 10492
+},
+"sfx/b-rzut-lot.mp3": {
+"sha256": "d8a16a98e7e8e85c0304356b63355d39a856400d0af1d59a3d070a78cac1ec72",
+"rozmiar": 25120
+},
+"sfx/b-rzut-trafienie.mp3": {
+"sha256": "ea1e67fce7e8497a2fca6702e6b5f1730f5eb24563d755b8f32744658ef269f7",
+"rozmiar": 13835
+},
+"sfx/b-rzut-zamach.mp3": {
+"sha256": "2b8bef58f10346746c9f212a34ac7c37366b53e5f3bf3d99f7541f157d0a067d",
+"rozmiar": 13835
+},
+"sfx/b-sierp-cios.mp3": {
+"sha256": "7087d6898728d7d8dea6f294544f4c948051d84f7ddfffa4efa14285377a0e62",
+"rozmiar": 10492
+},
+"sfx/b-sierp-zamach.mp3": {
+"sha256": "c1cf5a247c6fda2e53c20a46cd2f0447eb2fc77ba9893d1af5b359f53e7c4371",
+"rozmiar": 15089
+},
+"sfx/b-skok-ladowanie.mp3": {
+"sha256": "de0ca26783073bf2e249c5d0b0da949ed594e033fc5134a0a5eafd63f6ae1d95",
+"rozmiar": 24702
+},
+"sfx/b-skok-start.mp3": {
+"sha256": "0c51ef3668f3cc8fc9c2a2e9c07d44a487fd1fb9fbe58c50d0b3657b6fb3ca32",
+"rozmiar": 12163
+},
+"sfx/b-smierc.mp3": {
+"sha256": "d775aa376a0bfbad84cd84a5584dd8badbaf51ed7feaa38f7782f5c4be6060a9",
+"rozmiar": 72767
+},
+"sfx/b-spad-ostrzezenie.mp3": {
+"sha256": "866a2aae287db9eb28fa55eb51f718e3b996402eac55c51b4c1218b410233dfb",
+"rozmiar": 17179
+},
+"sfx/b-spad-uderzenie.mp3": {
+"sha256": "8cadf9b047416912810a171626cb4cdfafda1b4703768f073b31ce6957de7eee",
+"rozmiar": 20105
+},
+"sfx/b-tup-uderzenie.mp3": {
+"sha256": "3bdd9c46128b78ec6697831277de899a2eef921eb3f1428c98f456804a6b2f20",
+"rozmiar": 23030
+},
+"sfx/b-tup-zamach.mp3": {
+"sha256": "f9a0d795a24a7a76c51121ef4ff127701052294c5fc02171c2def7c3dfc1a93a",
+"rozmiar": 20105
+},
+"sfx/b-zachwianie.mp3": {
+"sha256": "c35ccde2c8de23c84cc95af11c5d7bf04adb9b9ecdca45740f377050d4254e2d",
+"rozmiar": 17179
+},
+"sfx/e-pij.mp3": {
+"sha256": "922b8885d399715114a165500b17b6fa61a48506aea4fec2e47dd9a7023f2430",
+"rozmiar": 15089
+},
+"sfx/e-wielki.mp3": {
+"sha256": "39d82d9d75de0e96ec015a44fe2e8987e9c4893d611c559483295a6a629769ff",
+"rozmiar": 24702
+},
+"sfx/k-jedzenie.mp3": {
+"sha256": "8f26ea85e994b57f92aa0a445f0403742590ede66f8140b4b16485ad73709b2a",
+"rozmiar": 10492
+},
+"sfx/k-uzdrowienie.mp3": {
+"sha256": "aa680a930ad7e5d0d34ef1e4985d1889b77054725aa1bc20ba5add6c52c5460e",
+"rozmiar": 13835
+},
+"sfx/p-blok-pekniecie.mp3": {
+"sha256": "234990f2ca9da3ee17b87cc5cf6d5104e5ad5a02b8f1c770123ca0818fd6a64a",
+"rozmiar": 13835
+},
+"sfx/p-blok.mp3": {
+"sha256": "0b59f71e52dafd372b682d98159cf5bae193cac1b54a893d98495f0f227ba3a7",
+"rozmiar": 8820
+},
+"sfx/p-ciupaga-lekki.mp3": {
+"sha256": "13c46235359429ab1e676110ef9220957fc3015da8f7d9f9380bbd2dd08bcc60",
+"rozmiar": 8820
+},
+"sfx/p-ciupaga-mocny.mp3": {
+"sha256": "4c02250e4d95e64ebe2277a0f2b1293246da1f85bab271208d15014c3dca7dc2",
+"rozmiar": 12163
+},
+"sfx/p-dzida-lekki.mp3": {
+"sha256": "61c8f21aa81dbe66dd64850d7c55dfd6f9133f684baefa815386a6923d568dd4",
+"rozmiar": 8820
+},
+"sfx/p-dzida-pchniecie.mp3": {
+"sha256": "e0372658aacc4ad7f0fa2dda5d5b2d04cd1ead615619810c2189b7f8df701ce4",
+"rozmiar": 12163
+},
+"sfx/p-dzwon-lekki.mp3": {
+"sha256": "6f55cd481b6549b2bb7037e9272f92c498726b09919ccd689eebec4408d36e08",
+"rozmiar": 15089
+},
+"sfx/p-dzwon-mocny.mp3": {
+"sha256": "e118608165ff76e4b4a9b1edece7289256b04358bd5dd62d1771bce492358ffd",
+"rozmiar": 26792
+},
+"sfx/p-ladowanie.mp3": {
+"sha256": "801a29655aec37dc7c48954746d6907f3e65754403b1aa5390bdcc20ae7d70c4",
+"rozmiar": 10492
+},
+"sfx/p-miecz-3.mp3": {
+"sha256": "2d4b4bd4e42a12a327b8dd4daa9b5b14d5bb223b102e486afa88a1f5ab1f4277",
+"rozmiar": 13835
+},
+"sfx/p-miecz-lekki.mp3": {
+"sha256": "ca0c381be19363d2e762944ce7cfa2630e1551d474710d95e4f811a4815a6cdd",
+"rozmiar": 8820
+},
+"sfx/p-miecz-mocny.mp3": {
+"sha256": "402d30ba292f9a3f82222e8521bb1c611cc0f03d13130c53f1a72c1e7232b04a",
+"rozmiar": 12163
+},
+"sfx/p-niskie-hp.mp3": {
+"sha256": "9b08054d69b1dd5fbc40996577ee72756d44bbc79c9b68d2d95041799f226be4",
+"rozmiar": 37241
+},
+"sfx/p-oberwanie-ciezkie.mp3": {
+"sha256": "f4f1ffc1dace1ce4048dd680ff1e94eb0eb84d1f8e267290167a481193c797fc",
+"rozmiar": 15089
+},
+"sfx/p-oberwanie.mp3": {
+"sha256": "2918ce58433f302dabbc828e8b5c1f0d53bcd4ea0e5ad630bf5fe8339cf177fa",
+"rozmiar": 8820
+},
+"sfx/p-odparcie.mp3": {
+"sha256": "c07c8dfd9cfe0f97ad0215b394246e6e13446185abb84803520b8176062e0bec",
+"rozmiar": 15089
+},
+"sfx/p-pastoral-lekki.mp3": {
+"sha256": "a2a871a857a2c69baf02cd9d08492b458af75df55d40d2b2638fd46602202f12",
+"rozmiar": 8820
+},
+"sfx/p-pastoral-mocny.mp3": {
+"sha256": "345c3593df52a207cfc743b4619f2b902f94fba1d36c88488c8d2440ca311379",
+"rozmiar": 12163
+},
+"sfx/p-pudlo.mp3": {
+"sha256": "7e476f22d0549f837746d162fd38b73922da25c28a23a86882235e25a7663ea9",
+"rozmiar": 8820
+},
+"sfx/p-rozaniec.mp3": {
+"sha256": "0eded95e698ae36cd7578c81ffd50318a31641bb942be05f8349f8c0fc61ec6e",
+"rozmiar": 10492
+},
+"sfx/p-skok.mp3": {
+"sha256": "50c6660befa48509ca5e4ec5d0ef3e33e935a1af246baa000d273b88b74f0176",
+"rozmiar": 10492
+},
+"sfx/p-smierc.mp3": {
+"sha256": "05c956494d901200fa4ba74c2d9d14526bbd44ae5898a822dfb452294255f357",
+"rozmiar": 24702
+},
+"sfx/p-trafienie-ciala.mp3": {
+"sha256": "6ed41157c7697b14591a51e4069fe18520f442d45b23b48402f6542fa1812a78",
+"rozmiar": 8820
+},
+"sfx/p-trafienie-crit.mp3": {
+"sha256": "2116948d18b91dad0dab59fd95e949ce7f03c3a491f41577e697c91bb24a7991",
+"rozmiar": 10492
+},
+"sfx/p-unik.mp3": {
+"sha256": "fbc8c9a865ab4a767f11c7aba43c950607ff2a4ff54f0fb739da5fed62550185",
+"rozmiar": 8820
+},
+"sfx/p-zmeczenie.mp3": {
+"sha256": "8b58d12cd51b7351e0cc18367e122cec13d779b85f3b813d3730257758367e1e",
+"rozmiar": 13835
+},
+"sfx/u-blogoslawienstwo.mp3": {
+"sha256": "27fc5cc06cb4bbd8a86726996da97893241f9bf3e28c20cc5c2b00fafdb9bb6b",
+"rozmiar": 29300
+},
+"sfx/u-cud.mp3": {
+"sha256": "9b97d0875e7851fab4071fb9ff03194a0eb2e079c640a55f2419f48b57929cb4",
+"rozmiar": 33061
+},
+"sfx/u-golabek.mp3": {
+"sha256": "ef8ea66ce74257635ee3b9d1a16bf61c26f12451afc0ac27d6e3a9678c518d0c",
+"rozmiar": 17179
+},
+"sfx/u-gotowe.mp3": {
+"sha256": "0c65ccd94f05a510794319b5e8d04cf79085d0208dd1eae5d1b183b204054021",
+"rozmiar": 8820
+},
+"sfx/u-mlodosc.mp3": {
+"sha256": "eba51a521e61213239778e156dec3fb59d6daf50c981cd5bb58b6fdaaa6ec407",
+"rozmiar": 20105
+},
+"sfx/u-modlitwa.mp3": {
+"sha256": "c0b593c364938576b22d597899ac3379b54afd6dafcc224a97a7c54681db17d9",
+"rozmiar": 24702
+},
+"sfx/u-pakt.mp3": {
+"sha256": "b0490494944ab275676164c400c79e01944026437634c925976ae336b859114f",
+"rozmiar": 24702
+},
+"sfx/u-pochloniecie.mp3": {
+"sha256": "55b267de313904133d807da0ba2044d3873722a7ac424c8199504420340ce35d",
+"rozmiar": 12163
+},
+"sfx/u-swiatlo.mp3": {
+"sha256": "f8cfa024151e7e46086877473b744ec93ab6a3438e71122d48502a29b336c55f",
+"rozmiar": 33061
+},
+"sfx/u-wiatr.mp3": {
+"sha256": "548f2ceda34275da71dd6e5f2d11a10b3362923c89b27a3c866e222bdf6c2158",
+"rozmiar": 24702
+},
+"sfx/w-brama.mp3": {
+"sha256": "82f0f17913e524e883dade8322f728fcb5cafeeac77ebd65894a1a67544baa3f",
+"rozmiar": 48944
+},
+"sfx/w-checkpoint.mp3": {
+"sha256": "f8e9b33be352f056b8488adc7226057dcd264099d0ca6d187387b8e523b169ef",
+"rozmiar": 20105
+},
+"sfx/w-porazka.mp3": {
+"sha256": "a59dae7277c6e90bc26c1bbe8cefe24e7d5a4e6bf146a6a4bc861a85a997f26c",
+"rozmiar": 48944
+},
+"sfx/w-rekord.mp3": {
+"sha256": "c972d14da276208d1c6cc3c420a8273b9101a7567004b653c06a840fc7c227c6",
+"rozmiar": 29300
+},
+"sfx/w-start.mp3": {
+"sha256": "55940d9e07a5a45b0d6dd45f701564dea7935ca0afa18709e9c39e5b152c0589",
+"rozmiar": 40585
+},
+"sfx/w-zwyciestwo.mp3": {
+"sha256": "fa9d0eba621e9318990ea7469242e8884ccd84e78ecd586ce9df25dfa3b6511e",
+"rozmiar": 65244
+},
+"sklep.mp3": {
+"sha256": "2cdae4cec4aedf3fd60542c333fda3a0d56f366cd1a43f99fc53eba5cd49ffc0",
+"rozmiar": 1769517
+},
+"skrzynia.mp3": {
+"sha256": "f4beecc60224e5cc2495a35fd35eae93b584c177bfed4b07a5a72e6b73714ab4",
+"rozmiar": 36499
+},
+"slot.mp3": {
+"sha256": "0af275ffe8222e1cdf0d9bf71330e1dc6745e1835946304e8b171ab4fb9fbc64",
+"rozmiar": 39583
+},
+"stomp.mp3": {
+"sha256": "06a0ad173382290c4535f28c0cf63cbe51e8c5f1bccfc24f25c4f07a6b853df7",
+"rozmiar": 34827
+},
+"strzal-straznika.mp3": {
+"sha256": "629e1fe31284a0e74bb43df37631143c1ecab7dc72a578b5deac791993bd2031",
+"rozmiar": 33516
+},
+"studnia-muzyka.mp3": {
+"sha256": "2a09d3df0bcecfefd2f03917ecd52dd3489a57fdc30d5a0de037903cd9d5eeb6",
+"rozmiar": 4376912
+},
+"zasuwa.mp3": {
+"sha256": "09ce505b3f99afb885c1a6f565c4bdd7eb6a22785c3b2100c3ee2df290eb0766",
+"rozmiar": 52706
+},
+"zq/foto.mp3": {
+"sha256": "d4bf6dd538d56dab1bd88510ea509cf0e990d6cb91daa8ad8e8b6f0af39becc2",
+"rozmiar": 17802
+},
+"zq/koniec.mp3": {
+"sha256": "8c23cd3391963767035fad985cd0523583674aec255fc8060734c03633649648",
+"rozmiar": 62346
+},
+"zq/start.mp3": {
+"sha256": "3ce76e8046caf8fe93e76bdfe3819f3ba44460c6684a89d74f75fbbc1621addf",
+"rozmiar": 60042
+},
+"zq/zadanie.mp3": {
+"sha256": "7343ed2b7e1065a33d2a673a853b8174e4ec508bce9a2dcea8f5747e1fc6b0dc",
+"rozmiar": 69258
+}
+}
+}

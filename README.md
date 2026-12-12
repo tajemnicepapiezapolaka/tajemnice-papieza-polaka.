@@ -1,1 +1,3 @@
-# tajemnice-papieza-polaka.
+# Tajemnice Papieża Polaka
+
+Pliki aktualizacji gry. © 2026 Digital Castle.
