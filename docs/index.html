@@ -26,11 +26,17 @@ body{background:#ffc21a;overflow:hidden;font-family:'Pixelify Sans',system-ui,sa
 .c1{bottom:-3vh;height:34vh;animation-duration:90s}
 .c2{bottom:9vh;height:22vh;opacity:.55;animation-duration:150s;animation-direction:reverse}
 .q{position:absolute;color:#fff3a8;text-shadow:3px 3px 0 #7a3c10;animation:lot ease-in-out infinite}
-.wd{position:relative;display:inline-block;margin:0 0 1.2vh;padding:5px 12px 4px;background:var(--k);color:var(--y);border:2px solid var(--y);box-shadow:0 0 0 2px var(--k),0 4px 0 2px rgba(90,42,12,.45);font:800 clamp(11px,1.3vw,14px)/1 'Rubik',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.wd{position:absolute;right:9%;bottom:calc(100% + 6px);z-index:2;padding:.42em .8em .36em;background:#fff;color:#d8122a;border:3px solid #4a1a0a;border-radius:9px;box-shadow:0 4px 0 #4a1a0a;font:900 clamp(11px,1.45vw,16px)/1 'Rubik',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;transform:rotate(7deg);animation:wd 3.2s ease-in-out infinite}
+.wd::before{content:"";position:absolute;inset:3px;border:2px dashed rgba(216,18,42,.45);border-radius:5px;pointer-events:none}
+@keyframes wd{0%,100%{transform:rotate(7deg) scale(1)}50%{transform:rotate(4deg) scale(1.06)}}
+.btn{position:relative;overflow:hidden;margin-top:3vh;display:inline-flex;align-items:center;gap:.55em;padding:.62em 1.5em .58em;border:4px solid #4a1a0a;border-radius:16px;background:linear-gradient(#ff5a64 0%,#e8202f 55%,#c40f22 100%);color:#fff;text-decoration:none;font:900 clamp(22px,3vw,32px)/1 'Rubik',system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;text-shadow:0 3px 0 #7a0a16;box-shadow:inset 0 4px 0 rgba(255,255,255,.4),inset 0 -6px 0 rgba(90,0,10,.28),0 8px 0 #4a1a0a,0 14px 22px rgba(90,42,12,.35);transition:transform .1s,box-shadow .1s,filter .1s}
+.btn::after{content:"";position:absolute;top:-20%;bottom:-20%;width:28%;left:-40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:blysk 3.6s ease-in-out infinite;pointer-events:none}
+@keyframes blysk{0%,62%{left:-40%}88%,100%{left:120%}}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.07);box-shadow:inset 0 4px 0 rgba(255,255,255,.4),inset 0 -6px 0 rgba(90,0,10,.28),0 11px 0 #4a1a0a,0 18px 26px rgba(90,42,12,.35)}
+.btn:active{transform:translateY(6px);box-shadow:inset 0 4px 0 rgba(255,255,255,.4),inset 0 -6px 0 rgba(90,0,10,.28),0 2px 0 #4a1a0a,0 5px 10px rgba(90,42,12,.3)}
+.btn:focus-visible{outline:4px solid #fff;outline-offset:4px}
+.btn svg{flex:none;width:1em;height:1em;filter:drop-shadow(0 3px 0 #7a0a16)}
 .logo{position:relative;width:min(640px,92vw);height:auto;filter:drop-shadow(4px 5px 0 rgba(90,42,12,.5))}
-.btn{position:relative;font-family:'Rubik',system-ui,sans-serif;font-weight:800;letter-spacing:.01em;margin-top:2.6vh;display:inline-flex;align-items:center;gap:12px;background:var(--k);color:var(--y);text-decoration:none;font-size:clamp(22px,3.2vw,30px);padding:14px 30px;border:3px solid var(--k);box-shadow:0 6px 0 rgba(90,42,12,.6);transition:transform .12s}
-.btn:hover,.btn:focus-visible{transform:translateY(-3px);outline:3px solid #fff;outline-offset:3px}
-.btn svg{flex:none}
 @keyframes obrot{to{transform:rotate(360deg)}}
 @keyframes puls{0%,100%{transform:scale(.92);opacity:.75}50%{transform:scale(1.08);opacity:1}}
 @keyframes unos{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-1.6vh)}}
@@ -51,9 +57,8 @@ body{background:#ffc21a;overflow:hidden;font-family:'Pixelify Sans',system-ui,sa
  <div class="q" style="left:31%;top:9%;font-size:24px;--r:14deg;animation-duration:7.6s;animation-delay:-3s">?</div>
  <div class="papiez" role="img" aria-label="Pikselowy Papież Polak"><img src="img/papiez.png" alt=""><img class="mrug" src="img/papiez-mruga.png" alt=""></div>
  <div class="chmury c1" aria-hidden="true"><img src="img/chmury.png" alt=""><img src="img/chmury.png" alt=""><img src="img/chmury.png" alt=""><img src="img/chmury.png" alt=""></div>
- <div class="wd">Wczesny dostęp</div>
- <h1 style="margin:0;position:relative"><img class="logo" src="img/logo.png" alt="Tajemnice Papieża Polaka" width="1257" height="282"></h1>
- <a class="btn" href="https://github.com/tajemnicepapiezapolaka/tajemnice-papieza-polaka./releases/latest/download/Tajemnice.Papieza.Polaka.exe"><svg width="26" height="26" viewBox="0 0 12 12" aria-hidden="true" style="shape-rendering:crispEdges"><g fill="#ffcd00"><rect x="5" y="1" width="2" height="6"/><rect x="3" y="5" width="6" height="1"/><rect x="4" y="6" width="4" height="1"/><rect x="5" y="7" width="2" height="1"/><rect x="1" y="9" width="10" height="2"/></g></svg>Pobierz grę</a>
+ <h1 style="margin:0;position:relative"><span class="wd">Wczesny dostęp</span><img class="logo" src="img/logo.png" alt="Tajemnice Papieża Polaka" width="1257" height="282"></h1>
+ <a class="btn" href="https://github.com/tajemnicepapiezapolaka/tajemnice-papieza-polaka./releases/latest/download/Tajemnice.Papieza.Polaka.exe"><svg width="26" height="26" viewBox="0 0 12 12" aria-hidden="true" style="shape-rendering:crispEdges"><g fill="#fff"><rect x="5" y="1" width="2" height="6"/><rect x="3" y="5" width="6" height="1"/><rect x="4" y="6" width="4" height="1"/><rect x="5" y="7" width="2" height="1"/><rect x="1" y="9" width="10" height="2"/></g></svg>Pobierz grę</a>
 </main>
 </body>
 </html>
