@@ -14756,35 +14756,54 @@ const DOMF=new Audio('dom/muchy.mp3');DOMF.loop=true;DOMF.preload='auto';
   if(K&&K.s==='mapa'&&!muted&&KM&&!(typeof ARENA!=='undefined'&&ARENA)){const d=domDist(K);vol=.22*Math.pow(Math.max(0,1-d/110),1.6)}
   if(vol>.004){DOMF.volume=Math.min(1,vol);if(DOMF.paused){const p=DOMF.play();if(p)p.catch(()=>{})}}else if(!DOMF.paused)DOMF.pause()}}
 {const _wi=kwIdz;kwIdz=function(s){_wi(s);if(s!=='mapa'&&!DOMF.paused)DOMF.pause()}}
-
 /* ===== WYJŚCIE Z GRY (tylko wersja na komputer): Esc na mapie regionu lub Kwatery ===== */
 (()=>{
   const APP=()=>location.protocol==='gra:'||window.__APP;
-  let O=null,wyb=0;
+  let O=null,wyb=1,t0=0;
   const naMapie=()=>{
     if(document.getElementById('klucz')||(typeof STORY!=='undefined'&&STORY)||(typeof ARENA!=='undefined'&&ARENA))return false;
     if(typeof KW!=='undefined'&&KW){const K=KW;return K.s==='mapa'&&!K.dm&&!K.bd&&!K.qlog&&!K.kn&&!K.wf&&!K.b0&&!(K.fade>.5)}
     return state==='hub'&&!(typeof confirmReset!=='undefined'&&confirmReset)};
-  const css=document.createElement('style');css.textContent=`
-#wyjscie{position:fixed;inset:0;z-index:99998;display:grid;place-items:center;background:rgba(6,4,2,.62);font-family:'Pixelify Sans',system-ui,sans-serif}
-#wyjscie .p{background:rgba(14,11,7,.94);border:4px solid #c9a227;box-shadow:0 0 0 4px #3a2a0c,0 12px 40px rgba(0,0,0,.6);padding:28px 36px 30px;text-align:center;min-width:min(420px,86vw)}
-#wyjscie h2{margin:0 0 22px;color:#ffcd00;font-size:clamp(22px,2.6vw,30px);font-weight:700;letter-spacing:.02em}
-#wyjscie .r{display:flex;gap:18px;justify-content:center}
-#wyjscie button{font:700 clamp(18px,2vw,22px) 'Pixelify Sans',system-ui,sans-serif;min-width:120px;padding:10px 18px;cursor:pointer;border:3px solid #c9a227;background:#2a1f0c;color:#e8d9a8}
-#wyjscie button.on{background:#ffcd00;color:#0e0b07;border-color:#ffe680}
-#wyjscie small{display:block;margin-top:16px;color:#8a7a58;font:500 13px system-ui,sans-serif}`;
-  document.head.appendChild(css);
-  const rys=()=>{if(!O)return;O.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===wyb))};
+  // układ w pikselach gry (320x180)
+  const PW=176,PH=74,PX=(320-PW)/2,PY=48,BT={x:PX+22,y:PY+46,w:56,h:16},BN={x:PX+PW-78,y:PY+46,w:56,h:16};
+  const w2=(p,b)=>p.x>=b.x&&p.x<b.x+b.w&&p.y>=b.y&&p.y<b.y+b.h;
+  function przycisk(b,napis,on,t){
+    const dy=on?Math.round(Math.sin(t*6)*.5):0,y=b.y+dy;
+    box(b.x+1,y+2,b.w,b.h,'rgba(10,6,4,.55)');
+    box(b.x+1,y,b.w-2,b.h,on?'#7a4a06':'#2a190c');box(b.x,y+1,b.w,b.h-2,on?'#7a4a06':'#2a190c');
+    box(b.x+1,y+1,b.w-2,b.h-2,on?'#ffd23f':'#5c3820');
+    box(b.x+1,y+1,b.w-2,1,on?'#fff3a0':'#8f5e36');box(b.x+1,y+b.h-2,b.w-2,1,on?'#e08a00':'#3e2614');
+    text(napis,b.x+b.w/2,y+b.h/2+.5,6.5,on?'#3a2208':'#f4ead2',undefined,'none');
+    if(on){const k=Math.floor(t*4)%2;text('→',b.x-5-k,y+b.h/2+.5,6.5,'#ffd23f');text('←',b.x+b.w+5+k,y+b.h/2+.5,6.5,'#ffd23f')}}
+  function rysuj(){
+    const t=(performance.now()-t0)/1000,a=Math.min(1,t/.15);
+    v.setTransform(1,0,0,1,0,0);v.fillStyle='rgba(8,6,4,'+(.6*a)+')';v.fillRect(0,0,view.width,view.height);
+    const sOX=OX,sOY=OY,py=Math.round((1-a)*8);OY+=py*S;v.setTransform(S,0,0,S,OX,OY);
+    try{
+      // drewniana tabliczka jak w grze, ze złotą ramką i nitami
+      box(PX+2,PY+3,PW,PH,'rgba(10,6,4,.5)');
+      box(PX,PY,PW,PH,'#6e4527');for(let i=3;i<PH-2;i+=4)box(PX+2,PY+i,PW-4,1,'#5c3820');
+      box(PX,PY,PW,1,'#8f5e36');box(PX,PY+PH-1,PW,1,'#3e2614');box(PX,PY,1,PH,'#8f5e36');box(PX+PW-1,PY,1,PH,'#3e2614');
+      frame(PX+2,PY+2,PW-4,PH-4,'#a8743f');frame(PX+4,PY+4,PW-8,PH-8,'#3e2614');
+      for(const[x,y] of [[PX+3,PY+3],[PX+PW-5,PY+3],[PX+3,PY+PH-5],[PX+PW-5,PY+PH-5]]){box(x,y,2,2,'#c8ccd6');box(x+1,y+1,1,1,'#6a6f7c')}
+      text('Czy chcesz',160,PY+15,7,'#ffd23f');
+      text('zamknąć grę?',160,PY+27,7,'#ffd23f');
+      for(let i=0;i<9;i++)box(160-53+i*12,PY+36,6,2,i%2?'#c0392b':'#f4ead2');
+      przycisk(BT,'TAK',wyb===0,t);przycisk(BN,'NIE',wyb===1,t);
+    }finally{OX=sOX;OY=sOY;v.setTransform(S,0,0,S,OX,OY)}}
+  const _render=render;render=function(){_render();if(O)rysuj()};
   const zamknij=()=>{if(O){O.remove();O=null}};
   const tak=()=>{try{sfx.click()}catch(e){}zamknij();setTimeout(()=>{try{window.close()}catch(e){}},120)};
   const nie=()=>{try{sfx.click()}catch(e){}zamknij()};
-  const pokaz=()=>{wyb=1;O=document.createElement('div');O.id='wyjscie';
-    O.innerHTML='<div class="p" role="dialog" aria-modal="true" aria-label="Zamknąć grę?"><h2>Czy chcesz zamknąć grę?</h2><div class="r"><button type="button">TAK</button><button type="button">NIE</button></div><small>Enter – wybierz · Esc – wróć do gry</small></div>';
-    const [bT,bN]=O.querySelectorAll('button');bT.onclick=tak;bN.onclick=nie;
-    bT.onmouseenter=()=>{wyb=0;rys()};bN.onmouseenter=()=>{wyb=1;rys()};
+  const ustaw=n=>{if(n!==wyb){wyb=n;try{sfx.tick?sfx.tick():0}catch(e){}}};
+  const pokaz=()=>{wyb=1;t0=performance.now();O=document.createElement('div');O.id='wyjscie';
+    O.setAttribute('role','dialog');O.setAttribute('aria-label','Czy chcesz zamknąć grę? TAK lub NIE');
+    O.style.cssText='position:fixed;inset:0;z-index:99998;background:transparent;cursor:default';
+    const gp=e=>{try{return toGame(e)}catch(_){return{x:-1,y:-1}}};
+    O.addEventListener('pointermove',e=>{const p=gp(e),on=w2(p,BT)||w2(p,BN);O.style.cursor=on?'pointer':'default';if(w2(p,BT))ustaw(0);else if(w2(p,BN))ustaw(1)});
+    O.addEventListener('click',e=>{const p=gp(e);if(w2(p,BT))tak();else if(w2(p,BN)||!(p.x>=PX&&p.x<PX+PW&&p.y>=PY&&p.y<PY+PH))nie()});
     for(const ev of ['pointerdown','pointerup','pointermove','mousedown','mouseup','click','touchstart','touchend','wheel','contextmenu'])O.addEventListener(ev,e=>e.stopPropagation());
-    O.addEventListener('click',e=>{if(e.target===O)nie()});
-    document.body.appendChild(O);rys();try{sfx.click()}catch(e){}
+    document.body.appendChild(O);try{sfx.click()}catch(e){}
     try{if(typeof KW!=='undefined'&&KW&&KW.keys)KW.keys.clear()}catch(e){}};
   addEventListener('keydown',e=>{
     if(!APP())return;
@@ -14793,7 +14812,9 @@ const DOMF=new Audio('dom/muchy.mp3');DOMF.loop=true;DOMF.preload='auto';
       if(e.code==='Escape'||e.code==='KeyN')nie();
       else if(e.code==='Enter'||e.code==='Space'||e.code==='NumpadEnter'){wyb===0?tak():nie()}
       else if(e.code==='KeyT')tak();
-      else if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyA','KeyD','Tab'].includes(e.code)){wyb=1-wyb;rys()}
+      else if(['ArrowLeft','ArrowUp','KeyA','KeyW'].includes(e.code))ustaw(0);
+      else if(['ArrowRight','ArrowDown','KeyD','KeyS'].includes(e.code))ustaw(1);
+      else if(e.code==='Tab')ustaw(1-wyb);
       return}
     if(e.code==='Escape'&&!e.repeat&&naMapie()){e.preventDefault();e.stopImmediatePropagation();pokaz()}
   },true);
