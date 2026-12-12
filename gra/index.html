@@ -14757,6 +14757,49 @@ const DOMF=new Audio('dom/muchy.mp3');DOMF.loop=true;DOMF.preload='auto';
   if(vol>.004){DOMF.volume=Math.min(1,vol);if(DOMF.paused){const p=DOMF.play();if(p)p.catch(()=>{})}}else if(!DOMF.paused)DOMF.pause()}}
 {const _wi=kwIdz;kwIdz=function(s){_wi(s);if(s!=='mapa'&&!DOMF.paused)DOMF.pause()}}
 
+/* ===== WYJŚCIE Z GRY (tylko wersja na komputer): Esc na mapie regionu lub Kwatery ===== */
+(()=>{
+  const APP=()=>location.protocol==='gra:'||window.__APP;
+  let O=null,wyb=0;
+  const naMapie=()=>{
+    if(document.getElementById('klucz')||(typeof STORY!=='undefined'&&STORY)||(typeof ARENA!=='undefined'&&ARENA))return false;
+    if(typeof KW!=='undefined'&&KW){const K=KW;return K.s==='mapa'&&!K.dm&&!K.bd&&!K.qlog&&!K.kn&&!K.wf&&!K.b0&&!(K.fade>.5)}
+    return state==='hub'&&!(typeof confirmReset!=='undefined'&&confirmReset)};
+  const css=document.createElement('style');css.textContent=`
+#wyjscie{position:fixed;inset:0;z-index:99998;display:grid;place-items:center;background:rgba(6,4,2,.62);font-family:'Pixelify Sans',system-ui,sans-serif}
+#wyjscie .p{background:rgba(14,11,7,.94);border:4px solid #c9a227;box-shadow:0 0 0 4px #3a2a0c,0 12px 40px rgba(0,0,0,.6);padding:28px 36px 30px;text-align:center;min-width:min(420px,86vw)}
+#wyjscie h2{margin:0 0 22px;color:#ffcd00;font-size:clamp(22px,2.6vw,30px);font-weight:700;letter-spacing:.02em}
+#wyjscie .r{display:flex;gap:18px;justify-content:center}
+#wyjscie button{font:700 clamp(18px,2vw,22px) 'Pixelify Sans',system-ui,sans-serif;min-width:120px;padding:10px 18px;cursor:pointer;border:3px solid #c9a227;background:#2a1f0c;color:#e8d9a8}
+#wyjscie button.on{background:#ffcd00;color:#0e0b07;border-color:#ffe680}
+#wyjscie small{display:block;margin-top:16px;color:#8a7a58;font:500 13px system-ui,sans-serif}`;
+  document.head.appendChild(css);
+  const rys=()=>{if(!O)return;O.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===wyb))};
+  const zamknij=()=>{if(O){O.remove();O=null}};
+  const tak=()=>{try{sfx.click()}catch(e){}zamknij();setTimeout(()=>{try{window.close()}catch(e){}},120)};
+  const nie=()=>{try{sfx.click()}catch(e){}zamknij()};
+  const pokaz=()=>{wyb=1;O=document.createElement('div');O.id='wyjscie';
+    O.innerHTML='<div class="p" role="dialog" aria-modal="true" aria-label="Zamknąć grę?"><h2>Czy chcesz zamknąć grę?</h2><div class="r"><button type="button">TAK</button><button type="button">NIE</button></div><small>Enter – wybierz · Esc – wróć do gry</small></div>';
+    const [bT,bN]=O.querySelectorAll('button');bT.onclick=tak;bN.onclick=nie;
+    bT.onmouseenter=()=>{wyb=0;rys()};bN.onmouseenter=()=>{wyb=1;rys()};
+    for(const ev of ['pointerdown','pointerup','pointermove','mousedown','mouseup','click','touchstart','touchend','wheel','contextmenu'])O.addEventListener(ev,e=>e.stopPropagation());
+    O.addEventListener('click',e=>{if(e.target===O)nie()});
+    document.body.appendChild(O);rys();try{sfx.click()}catch(e){}
+    try{if(typeof KW!=='undefined'&&KW&&KW.keys)KW.keys.clear()}catch(e){}};
+  addEventListener('keydown',e=>{
+    if(!APP())return;
+    if(O){e.preventDefault();e.stopImmediatePropagation();
+      if(e.repeat)return;
+      if(e.code==='Escape'||e.code==='KeyN')nie();
+      else if(e.code==='Enter'||e.code==='Space'||e.code==='NumpadEnter'){wyb===0?tak():nie()}
+      else if(e.code==='KeyT')tak();
+      else if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyA','KeyD','Tab'].includes(e.code)){wyb=1-wyb;rys()}
+      return}
+    if(e.code==='Escape'&&!e.repeat&&naMapie()){e.preventDefault();e.stopImmediatePropagation();pokaz()}
+  },true);
+  addEventListener('keyup',e=>{if(O){e.stopImmediatePropagation()}},true);
+})();
+
 let last=performance.now();
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;update(dt);render();requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
