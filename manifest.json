@@ -1,5 +1,5 @@
 {
-"wersja": 4,
+"wersja": 5,
 "pliki": {
 "art/a00.mp3": {
 "sha256": "3324e671d5964b8773b212eb3c90612cc64531b4afe88b603e380371ce9decc8",
@@ -362,8 +362,8 @@
 "rozmiar": 1226
 },
 "index.html": {
-"sha256": "8b08fd41424f4da32c03b14445fcb1bae8eea593bc70fd63b422efe2a9fc4271",
-"rozmiar": 1606946
+"sha256": "b5df3387d7cfc07ce6ee43dd520844f60ad1e308a60a3d27588f76550d4473dd",
+"rozmiar": 1606211
 },
 "intro.mp3": {
 "sha256": "eef1ea5e5e1f9edd850564b5b1f9986df4ea3d0bb8d0de22fd4579891feb5822",

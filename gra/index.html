@@ -14764,33 +14764,25 @@ const DOMF=new Audio('dom/muchy.mp3');DOMF.loop=true;DOMF.preload='auto';
     if(document.getElementById('klucz')||(typeof STORY!=='undefined'&&STORY)||(typeof ARENA!=='undefined'&&ARENA))return false;
     if(typeof KW!=='undefined'&&KW){const K=KW;return K.s==='mapa'&&!K.dm&&!K.bd&&!K.qlog&&!K.kn&&!K.wf&&!K.b0&&!(K.fade>.5)}
     return state==='hub'&&!(typeof confirmReset!=='undefined'&&confirmReset)};
-  // układ w pikselach gry (320x180)
-  const PW=176,PH=74,PX=(320-PW)/2,PY=48,BT={x:PX+22,y:PY+46,w:56,h:16},BN={x:PX+PW-78,y:PY+46,w:56,h:16};
+  // układ w pikselach gry (320x180) — taki sam jak okno resetu postępu
+  const PX=40,PY=50,PW=240,PH=80,BT={x:70,y:104,w:70,h:16},BN={x:180,y:104,w:70,h:16};
   const w2=(p,b)=>p.x>=b.x&&p.x<b.x+b.w&&p.y>=b.y&&p.y<b.y+b.h;
-  function przycisk(b,napis,on,t){
-    const dy=on?Math.round(Math.sin(t*6)*.5):0,y=b.y+dy;
-    box(b.x+1,y+2,b.w,b.h,'rgba(10,6,4,.55)');
-    box(b.x+1,y,b.w-2,b.h,on?'#7a4a06':'#2a190c');box(b.x,y+1,b.w,b.h-2,on?'#7a4a06':'#2a190c');
-    box(b.x+1,y+1,b.w-2,b.h-2,on?'#ffd23f':'#5c3820');
-    box(b.x+1,y+1,b.w-2,1,on?'#fff3a0':'#8f5e36');box(b.x+1,y+b.h-2,b.w-2,1,on?'#e08a00':'#3e2614');
-    text(napis,b.x+b.w/2,y+b.h/2+.5,6.5,on?'#3a2208':'#f4ead2',undefined,'none');
-    if(on){const k=Math.floor(t*4)%2;text('→',b.x-5-k,y+b.h/2+.5,6.5,'#ffd23f');text('←',b.x+b.w+5+k,y+b.h/2+.5,6.5,'#ffd23f')}}
   function rysuj(){
-    const t=(performance.now()-t0)/1000,a=Math.min(1,t/.15);
-    v.setTransform(1,0,0,1,0,0);v.fillStyle='rgba(8,6,4,'+(.6*a)+')';v.fillRect(0,0,view.width,view.height);
-    const sOX=OX,sOY=OY,py=Math.round((1-a)*8);OY+=py*S;v.setTransform(S,0,0,S,OX,OY);
-    try{
-      // drewniana tabliczka jak w grze, ze złotą ramką i nitami
-      box(PX+2,PY+3,PW,PH,'rgba(10,6,4,.5)');
-      box(PX,PY,PW,PH,'#6e4527');for(let i=3;i<PH-2;i+=4)box(PX+2,PY+i,PW-4,1,'#5c3820');
-      box(PX,PY,PW,1,'#8f5e36');box(PX,PY+PH-1,PW,1,'#3e2614');box(PX,PY,1,PH,'#8f5e36');box(PX+PW-1,PY,1,PH,'#3e2614');
-      frame(PX+2,PY+2,PW-4,PH-4,'#a8743f');frame(PX+4,PY+4,PW-8,PH-8,'#3e2614');
-      for(const[x,y] of [[PX+3,PY+3],[PX+PW-5,PY+3],[PX+3,PY+PH-5],[PX+PW-5,PY+PH-5]]){box(x,y,2,2,'#c8ccd6');box(x+1,y+1,1,1,'#6a6f7c')}
-      text('Czy chcesz',160,PY+15,7,'#ffd23f');
-      text('zamknąć grę?',160,PY+27,7,'#ffd23f');
-      for(let i=0;i<9;i++)box(160-53+i*12,PY+36,6,2,i%2?'#c0392b':'#f4ead2');
-      przycisk(BT,'TAK',wyb===0,t);przycisk(BN,'NIE',wyb===1,t);
-    }finally{OX=sOX;OY=sOY;v.setTransform(S,0,0,S,OX,OY)}}
+    const t=(performance.now()-t0)/1000,kw=typeof KW!=='undefined'&&KW;
+    const C=kw?{tlo:'rgba(20,12,6,.55)',pan:'rgba(34,22,12,.97)',nie:'#6e4527',nieR:'#e8c99a'}
+              :{tlo:'rgba(10,14,28,.55)',pan:'rgba(16,21,40,.97)',nie:'#3a4568',nieR:'#cbd5ee'};
+    v.setTransform(S,0,0,S,OX,OY);
+    box(-OX/S,-OY/S,view.width/S,view.height/S,C.tlo);
+    box(PX,PY,PW,PH,C.pan);frame(PX,PY,PW,PH,'#c0392b');
+    text('Czy chcesz zamknąć grę?',W/2,70,7);
+    text('Twój postęp jest zapisany.',W/2,86,6,'#ffe66b');
+    box(BT.x,BT.y,BT.w,BT.h,'#a52222');frame(BT.x,BT.y,BT.w,BT.h,'#ff9a9a');text('TAK',BT.x+BT.w/2,BT.y+8,6);
+    box(BN.x,BN.y,BN.w,BN.h,C.nie);frame(BN.x,BN.y,BN.w,BN.h,C.nieR);text('NIE',BN.x+BN.w/2,BN.y+8,6);
+    // zaznaczony przycisk: biała podwójna ramka i mrugające strzałki
+    const b=wyb===0?BT:BN,k=Math.floor(t*3)%2;
+    frame(b.x-2,b.y-2,b.w+4,b.h+4,'#fff');
+    text('→',b.x-7-k,b.y+8,6);text('←',b.x+b.w+7+k,b.y+8,6);
+  }
   const _render=render;render=function(){_render();if(O)rysuj()};
   const zamknij=()=>{if(O){O.remove();O=null}};
   const tak=()=>{try{sfx.click()}catch(e){}zamknij();setTimeout(()=>{try{window.close()}catch(e){}},120)};
