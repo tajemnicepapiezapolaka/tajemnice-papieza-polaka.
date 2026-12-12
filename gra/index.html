@@ -3393,7 +3393,7 @@ const music3=new Audio('boga-mapa.mp3');music3.loop=true;music3.preload='auto';l
 function music2Sync(){const on=!musicOff&&!muted;
   if(typeof kAmbStop==='function'&&!(typeof KW!=='undefined'&&KW))kAmbStop();
   if(STORY){for(const a of [gm,music1,music2,music3,music4,music5])if(!a.paused)a.pause();return}
-  if(typeof KW!=='undefined'&&KW&&KW.s!=='kaplica'){for(const a of [gm,music1,music2,music3,music4,music5,music15,music18])if(!a.paused)a.pause();if(typeof kMapMus==='function')kMapMus(KW.s==='mapa'||KW.s==='ekwip');if(typeof MSK!=='undefined'){const ws=KW.s==='sklep'&&!musicOff&&!muted;if(ws){if(MSK.paused&&t-MSK.tr>1){MSK.tr=t;const p=MSK.play();if(p)p.catch(()=>{})}}else if(!MSK.paused)MSK.pause()}return}
+  if(typeof KW!=='undefined'&&KW&&KW.s!=='kaplica'){for(const a of [gm,music1,music2,music3,music4,music5,music15,music18])if(!a.paused)a.pause();if(typeof kMapMus==='function')kMapMus((KW.s==='mapa'||KW.s==='ekwip')&&!(typeof ARENA!=='undefined'&&ARENA&&ARENA.boss));if(typeof MSK!=='undefined'){const ws=KW.s==='sklep'&&!musicOff&&!muted;if(ws){if(MSK.paused&&t-MSK.tr>1){MSK.tr=t;const p=MSK.play();if(p)p.catch(()=>{})}}else if(!MSK.paused)MSK.pause()}return}
   const kapl=typeof KW!=='undefined'&&!!KW&&KW.s==='kaplica';
   for(const[a,rg] of [[music4,4],[music5,5]]){if(state==='hub'&&region===rg&&on&&!kapl){a.muted=false;if(a.paused&&t-m45Try>1){m45Try=t;muzGraj(a)}}else if(!a.paused)a.pause()}
   if(lvl>=15&&state!=='hub'&&state!=='gate'){const a=muzPoziom();if(on&&a.paused&&t-mPTry>1){mPTry=t;a.muted=false;muzGraj(a)}}else{if(!music15.paused)music15.pause();if(!music18.paused)music18.pause()}
@@ -14753,7 +14753,7 @@ function domHud(){const K=KW;if(!K||K.s!=='mapa'||!KM)return;
 /* --- brzęczenie much przy Dominiku: zapętlone, cichnie z odległością --- */
 const DOMF=new Audio('dom/muchy.mp3');DOMF.loop=true;DOMF.preload='auto';
 {const _ku=kmUpd;kmUpd=function(dt){_ku(dt);const K=KW;let vol=0;
-  if(K&&K.s==='mapa'&&!muted&&KM){const d=domDist(K);vol=.22*Math.pow(Math.max(0,1-d/110),1.6)}
+  if(K&&K.s==='mapa'&&!muted&&KM&&!(typeof ARENA!=='undefined'&&ARENA)){const d=domDist(K);vol=.22*Math.pow(Math.max(0,1-d/110),1.6)}
   if(vol>.004){DOMF.volume=Math.min(1,vol);if(DOMF.paused){const p=DOMF.play();if(p)p.catch(()=>{})}}else if(!DOMF.paused)DOMF.pause()}}
 {const _wi=kwIdz;kwIdz=function(s){_wi(s);if(s!=='mapa'&&!DOMF.paused)DOMF.pause()}}
 
