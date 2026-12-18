@@ -5985,7 +5985,7 @@ function fstep21(dt){const Q=L21,S=Q.S,F=Q.fl;F.pop=Math.max(0,F.pop-dt);
   const born=[];
   for(const f of Q.F){f.t+=dt;const rr=rad21(S,f);if(rr<4)continue;
     for(const p of Q.P)if(!p.lit&&Math.hypot(p.x-f.x,p.y-4-f.y)<rr+3&&!block21(S,f.x,f.y,p.x,p.y-4)){
-      p.lit=.001;F.count++;const n=F.count,gain=10;F.pts+=gain;F.pop=.35;born.push({x:p.x,y:p.y-4,t:0,p});
+      p.lit=.001;F.count++;const n=F.count,gain=9;F.pts+=gain;F.pop=.35;born.push({x:p.x,y:p.y-4,t:0,p});
       tone(NOTE21[n-1],.45,'sine',.1,0,0);tone(NOTE21[n-1]*1.5,.3,'triangle',.04,0,.03);
       burst21(p.x,p.y-9,7+n,30+n*5,LT21);Q.fx.push({x:p.x,y:p.y-17,vx:0,vy:-14,t:0,life:.8,s:'+'+gain});
       Q.shake=Math.max(Q.shake,Math.min(.22,.03+n*.016));if(n>=5)Q.slow=.14;if(n===5||n===7||n===9)[0,.07,.14].forEach((d,i)=>tone(NOTE21[n-1]*(1+i*.25),.3,'sine',.05,0,d))}}
@@ -6069,7 +6069,7 @@ function reveal21(){const Q=L21,R=Q.B.res;
   else if(R.acc>90)tone(520,.3,'triangle',.07,0,0);else sfx.deny()}
 /* --- przebieg --- */
 function avg21(){return Math.floor((L21.acc[0]||0)*10/3+(L21.acc[1]||0)*10/3+(L21.acc[2]||0)*10/3+1e-6)/10}
-function eq21(){return Math.max(0,Math.min(100,Math.round((avg21()-90)*10)))} // 0,1% powyżej 90% = 1 pkt, razem do 100
+function eq21(){return Math.max(0,Math.min(200,Math.round((avg21()-90)*20)))} // 0,1% powyżej 90% = 2 pkt, razem do 200
 function total21(){return L21.fires.reduce((q,n)=>q+(n||0),0)}
 function stars21(){return ST21.filter(s=>L21.pts>=s).length}
 function fmtPts21(n){return String(n).replace(/\B(?=(\d{3})+$)/g,' ')}
