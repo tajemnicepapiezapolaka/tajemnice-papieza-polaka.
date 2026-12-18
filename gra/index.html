@@ -2697,7 +2697,7 @@ function update12(dt){const Q=L12;if(!Q)return;if(dt>.05)dt=.05;
   for(const f of Q.fx){f.t+=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=90*dt}Q.fx=Q.fx.filter(f=>f.t<.6);
   if(Q.intro>0){Q.intro-=dt;Q.songT=-Q.intro;const n=Math.max(0,Math.ceil(Q.intro-.2));if(n!==Q.cdn&&n>0){Q.cdn=n;tone(520,.14,'square',.07,0,0)}
     if(Q.intro<=0){tone(1040,.35,'square',.08,0,0);tone(1560,.3,'triangle',.06,0,.05);Q.songT=0}return}
-  if(Q.lost||Q.done){if(Q.done){Q.doneT+=dt;if(Q.doneT>.4&&state==='play')finish12()}return}
+  if(Q.lost||Q.done){if(Q.done&&!Q.lost){Q.doneT+=dt;if(Q.doneT>.4&&state==='play')finish12()}return}
   Q.songT+=dt;
   // części
   let pi=-1;for(const p of Q.P)if(Q.songT>=p.t-.2)pi=p.i;
