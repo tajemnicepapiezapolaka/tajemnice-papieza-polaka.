@@ -6090,7 +6090,9 @@ function update21(dt){const Q=L21;if(!Q)return;if(dt>.05)dt=.05;if(state!=='play
       if(B.res.end>=C21.CEND){if(Q.turn<2)fire21(Q.turn+1);else{Q.ph='outro';Q.pt=0;Q.fx=[]}}}return}
   if(Q.ph==='outro'){if(Q.pt>1.2&&Q.pt-dt<=1.2)[523,659,784,1047].forEach((f,i)=>tone(f,1.6,'sine',.05,0,i*.09));if(Q.pt>=C21.OUT)finish21()}}
 function skip21(){const Q=L21;if(Q.ph==='intro'&&Q.pt>.8&&Q.pt<C21.FADE)Q.pt=C21.FADE}
+function rst21(){reset21();L21.pt=C21.FADE;sfx.click()}
 function down21(id,p){const Q=L21;if(p.y>=0&&p.y<=13&&p.x<=22){toHub();return}
+  if((Q.ph==='fire'||Q.ph==='cut')&&p.y>=0&&p.y<=13&&p.x>=21&&p.x<=53){rst21();return}
   if(Q.ph==='intro'){skip21();return}
   if(Q.ph==='fire'){if(in21(LIGHT21,p)){shine21();return}if(p.y>13)H21.p.set(id,{joy:true,ox:p.x,oy:p.y,x:p.x,y:p.y});return}
   if(Q.ph==='cut'){if(in21(CUT21,p)){cut21();return}const b=BTN21.find(b2=>in21(b2,p));if(b){H21.p.set(id,b.id);nudge21(b.id)}}}
@@ -6211,8 +6213,8 @@ function hud21(){const Q=L21;if(!Q)return;v.setTransform(S,0,0,S,OX,OY);
     if(Q.pt>.8&&Q.pt<C21.FADE&&Math.floor(t*2)%2)text('Stuknij, aby pominąć',W-6,7,5,'#fff4d6','right','#1a0c06');return}
   if(Q.ph==='outro'){back18();if(Q.pt>1.1&&Q.pt<3.7)bubble21(160,72,'Idźcie w pokoju Chrystusa.',160);else if(Q.pt>=3.7&&Q.pt<5.8)bubble21(160,134,'Bogu niech będą dzięki.',96);return}
   const F=Q.fl,live=Q.ph==='fire'&&!F.res?F.pts:0;
-  box(0,0,W,12,'rgba(24,14,8,.9)');back18();text(fmtPts21(Q.pts+live),24,6,7,'#ffe66b','left');
-  text('TURA '+(Q.turn+1)+'/3',82,6,5.5,'#cbd5ee','left');
+  box(0,0,W,12,'rgba(24,14,8,.9)');back18();box(21,1,31,10,'#5a4030');frame(21,1,31,10,'#e8d4b0');text('RESTART',36.5,6,4.6,'#f4ead4');text(fmtPts21(Q.pts+live),57,6,7,'#ffe66b','left');
+  text('TURA '+(Q.turn+1)+'/3',103,6,5.5,'#cbd5ee','left');
   {const sc=ST21.filter(s=>Q.pts+live>=s).length;for(let i=0;i<3;i++)star(W-30+i*10,6,4,i<sc)}
   if(Q.ph==='fire'){
     text('Apostołowie '+F.count+' / 12',185,6,6.5,'#fff');
