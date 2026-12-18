@@ -6642,7 +6642,7 @@ function in20(){const k=H20.k,P=[...H20.ptr.values()];
   H20.in={l:(k.has('ArrowLeft')||k.has('KeyA')||P.includes('L'))?1:0,r:(k.has('ArrowRight')||k.has('KeyD')||P.includes('R'))?1:0,j:(k.has('Space')||k.has('ArrowUp')||k.has('KeyW')||P.includes('J'))?1:0}}
 addEventListener('keyup',e=>{if(lvl===20){H20.k.delete(e.code);in20()}});
 addEventListener('blur',()=>{H20.k.clear();H20.ptr.clear();in20()});
-function loadSave20(){try{const s=JSON.parse(localStorage.getItem('golgota-zapis'));if(s&&typeof s.cp==='number'&&s.cp>0&&s.cp<LV20.plats.length)return s}catch(e){}return null}
+function loadSave20(){try{localStorage.removeItem('golgota-zapis')}catch(e){}return null} // poziom zawsze od początku (punkty kontrolne tylko w trakcie podejścia)
 function reset20(){H20.k.clear();H20.ptr.clear();H20.in={l:0,r:0,j:0};if(!W20)W20=buildW20();
   const sv=loadSave20(),cp=sv?sv.cp:0,P=LV20.plats[cp],px=cp?Math.round((P[0]+P[1])/2):160;
   L20={c:0,acc:0,p:newP20(px,P[2]),cp,time:sv?sv.t:0,falls:sv?sv.f:0,sv:sv,rs:null,fx:[],ban:null,shake:0,cy:0,sc:0,chT:0,win:0,fallSnd:false,flash:0};
@@ -6650,13 +6650,16 @@ function reset20(){H20.k.clear();H20.ptr.clear();H20.in={l:0,r:0,j:0};if(!W20)W2
 function save20(){const Q=L20;try{localStorage.setItem('golgota-zapis',JSON.stringify({cp:Q.cp,t:Math.round(Q.time),f:Q.falls}))}catch(e){}}
 function fx20(Q,x,y,n,c,sp,up){for(let i=0;i<n;i++)Q.fx.push({x,y,vx:(Math.random()-.5)*sp,vy:-Math.random()*(up||20),t:0,life:.35+Math.random()*.3,c})}
 function menuTap20(p){if(loadSave20()&&inside(p,NEWB20)){try{localStorage.removeItem('golgota-zapis')}catch(e){}reset20();sfx.click();start();return true}return false}
+function rst20(){H20.k.clear();H20.ptr.clear();reset20();sfx.click()}
 function down20(id,p){const Q=L20;if(!Q)return;
   if(p.y>=0&&p.y<=12&&p.x<=22){toHub();return}
+  if(state==='play'&&p.y>=0&&p.y<=12&&p.x>=21&&p.x<=53){rst20();return}
   for(const k of ['L','R','J']){const b=BT20[k];if(p.x>=b.x&&p.x<=b.x+b.w&&p.y>=b.y&&p.y<=b.y+b.h){H20.ptr.set(id,k);in20();return}}
   // dotknięcie reszty ekranu: lewa/prawa strona = kierunek, nic więcej
 }
 function up20(id){H20.ptr.delete(id);in20()}
 function key20(code){const Q=L20;if(code==='Escape'){toHub();return}
+  if(code==='KeyR'&&state==='play'){rst20();return}
   if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyA','KeyD','KeyW','KeyS','KeyL','Space'].includes(code)){H20.k.add(code);in20()}}
 function finish20(){const Q=L20,s=Q.time,sc=Math.floor(s)<=155?3:Math.floor(s)<=210?2:Math.floor(s)<=300?1:0;
   state='win';endT=0;stars=sc;passed=true;sfx.win();
@@ -6803,6 +6806,7 @@ function hud20(){const Q=L20;if(!Q)return;
   v.setTransform(S,0,0,S,OX,OY);
   box(0,0,W,12,'rgba(24,14,8,.55)');
   {box(2,1,16,10,'#5a4030');frame(2,1,16,10,'#e8d4b0');const P=(x,y)=>box(x,y,1,1,'#e8eef8');for(let k=0;k<4;k++){P(6+k,6-k);P(6+k,5+k)}for(let x=7;x<=14;x++){P(x,5);P(x,6)}}
+  box(21,1,31,10,'#5a4030');frame(21,1,31,10,'#e8d4b0');text('RESTART',36.5,6,4.6,'#f4ead4');
   text(fmt20(Q.time),W/2-26,6,7,'#ffe66b');
   const h=Math.max(0,Math.round((LV20.HW-20-Q.p.y)/10)),top=Math.round((LV20.HW-20-LV20.plats[LV20.plats.length-1][2])/10);
   text(h+' / '+top+' M',W/2+34,6,6.2,'#f4ead4');
