@@ -12201,7 +12201,7 @@ const KMET={
  20:{n:'Golgota',lo:1,t:1,st:[300,210,155],cap:146,tm:250,val:()=>Math.floor(L20.time)},
  21:{n:'Wieczernik',u:' pkt',st:[220,280,330],cap:375,tm:150,val:()=>L21.pts}};
 const KQLV=Object.keys(KMET).map(Number);
-const KCH={cape:{id:'legp',n:'Legendarna peleryna',at:5,N:4},boots:{id:'legb',n:'Legendarne buty',at:10,N:4}};
+const KCH={cape:{id:'legp',n:'Santo Subito',at:5,N:4},boots:{id:'legb',n:'Sandały Stwórcy',at:10,N:4}};
 const kqRnd=a=>a[Math.floor(Math.random()*a.length)],kqR10=x=>Math.max(10,Math.round(x/10)*10),kqBL=l=>KMET[l].tm*1.7,kqSt=l=>(typeof save!=='undefined'&&save.stars[l])||0;
 function kqInit(){const q=RPG.kq||(RPG.kq={});if(!q.b)q.b=[];if(!q.done)q.done=0;if(!q.best)q.best={};if(!q.ch)q.ch={};if(!q.nid)q.nid=1;if(!q.tq)q.tq=[];if(q.b.length<6)kqFill();kqSync();return q}
 function kqAll(){const q=RPG.kq;if(!q)return[];const L=[];for(const c in KCH){const h=q.ch&&q.ch[c];if(h&&h.note)L.push(h.note)}return L.concat(q.b)}
@@ -12269,7 +12269,7 @@ function kqClaim(n){const q=RPG.kq;if(n.st!==2)return;n.st=3;RPG.bonus+=n.rw;sfx
   else{q.b=q.b.filter(x=>x!==n);q.done++;kqFill();kqSync()}
   rpgZapisz();if(KW)KW.td=null;kqI(msg,'#ffd23f')}
 /* --- legendarne przedmioty z łańcuchów (poza sklepem) --- */
-RZECZY.push(P_('legp','peleryna',3,'Legendarna peleryna',0,'Nagroda z tablicy zleceń. Efekt do ustalenia.',{nosklep:1}),P_('legb','buty',3,'Legendarne buty',0,'Nagroda z tablicy zleceń. Efekt do ustalenia.',{nosklep:1}));
+RZECZY.push(P_('legp','peleryna',3,'Santo Subito',0,'Nagroda z tablicy zleceń. Efekt do ustalenia.',{nosklep:1}),P_('legb','buty',3,'Sandały Stwórcy',0,'Nagroda z tablicy zleceń. Efekt do ustalenia.',{nosklep:1}));
 {const _i=ikonaRz;ikonaRz=function(i){if(i&&i.id==='legp')return IKO.legp||(IKO.legp=kcan(28,28,()=>{
     r(7,25,16,2,'rgba(0,0,0,.3)');r(8,3,12,4,'#8a6410');r(9,3,10,3,'#ffd23f');r(9,3,10,1,'#fff0a8');r(12,4,4,4,'#a8252a');r(13,5,2,2,'#fff0a8');
     for(let y=7;y<26;y++){const w=10+Math.floor((y-7)*.7),x=14-Math.floor(w/2),wave=Math.round(Math.sin(y*.55)*1);r(x+wave,y,w,1,'#a01424');r(x+wave,y,2,1,'#d83446');r(x+wave+w-3,y,3,1,'#6a0a14');if(y%4===0)r(x+wave+Math.floor(w/2)-1,y,1,2,'#7a0c18')}
@@ -13064,7 +13064,7 @@ balTeksty();
     e.d='Pasek STAMINA. Zużywają ją ataki (lekki 12, mieczem 9, mocny 28), unik (25) i blok (15 za cios). Bazowo 100, każdy punkt Zwinności dodaje '+(B.stPt+'').replace('.',',')+'.'}
   if(e=by('reg')){e.pts=s.zw?'+'+balP(B.regPt*balEf(s.zw))+'% ze Zwinności (poz. '+s.zw+')':'';e.ex=BAL.pel[RPG.peleryna]?'+'+balP(BAL.pel[RPG.peleryna])+'% z peleryny':'';
     e.d='Ile staminy odzyskujesz na sekundę. Bazowo 34, każdy punkt Zwinności dodaje '+balP(B.regPt)+'%. Odnawianie zaczyna się pół sekundy po ostatniej akcji.'}
-  if(e=by('oun')&&P.unikEx){const sz=RPG.szata,b=sz==='s2'?.18:.26;e.v=Math.round((b+P.unikEx)*1000)+' ms';e.pos=sz==='s2'?0:1;e.ex=(e.ex?e.ex+', ':'')+'+'+Math.round(P.unikEx*1000)+' ms z peleryny'}
+  if((e=by('oun'))&&P.unikEx){const sz=RPG.szata,b=sz==='s2'?.18:.26;e.v=Math.round((b+P.unikEx)*1000)+' ms';e.pos=sz==='s2'?0:1;e.ex=(e.ex?e.ex+', ':'')+'+'+Math.round(P.unikEx*1000)+' ms z peleryny'}
   if(e=by('opa'))e.d='Okno idealnego bloku: cios sierpa w tym czasie od podniesienia bloku zostaje odparty, a pocisk odbity. Boss jest ogłuszony, a ty odzyskujesz 20 staminy. Bazowo 200 ms, pastorał +25%, każdy punkt Zwinności +1%.';
   if(e=by('kun')){const k=25*(RPG.szata==='s3'?.7:1)*(RPG.buty==='but2'?.85:RPG.buty==='legb'?.75:1);e.v=balP(k/100).replace(',0','');}
   return L}}
