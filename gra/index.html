@@ -5968,7 +5968,7 @@ function walk21(dt){const Q=L21,S=Q.S;Q.attT-=dt;if(Q.attT<=0){Q.attT=rr21(1,2.2
     if(p.y<C21.AY0+6){p.y=C21.AY0+6;p.vy=Math.abs(p.vy);p.hy=Math.abs(p.hy)}if(p.y>C21.AY1-4){p.y=C21.AY1-4;p.vy=-Math.abs(p.vy);p.hy=-Math.abs(p.hy)}
     for(const[cx,cy] of S.cols){const dx=p.x-cx,dy=p.y-cy,d=Math.hypot(dx,dy)||1;if(d<12){const nx=dx/d,ny=dy/d,vn=p.vx*nx+p.vy*ny;if(vn<0){p.vx-=2*vn*nx;p.vy-=2*vn*ny;p.hx=p.vx;p.hy=p.vy}p.x=cx+nx*12;p.y=cy+ny*12}}}}
 function block21(S,x0,y0,x1,y1){for(const[cx,cy] of S.cols){const dx=x1-x0,dy=y1-y0,l=dx*dx+dy*dy||1,k=Math.max(0,Math.min(1,((cx-x0)*dx+(cy-y0)*dy)/l));if(Math.hypot(x0+dx*k-cx,y0+dy*k-cy)<8)return true}return false}
-function rad21(S,f){const a=f.t,R=S.R*(f.first?1.15:1),G=C21.GROW;if(a<G)return R*Math.sin(a/G*1.5708);if(a<G+S.hold)return R;return Math.max(0,R*(1-(a-G-S.hold)/.3))}
+function rad21(S,f){const a=f.t,R=S.R*1.35*(f.first?1.15:1),G=C21.GROW;if(a<G)return R*Math.sin(a/G*1.5708);if(a<G+S.hold)return R;return Math.max(0,R*(1-(a-G-S.hold)/.3))}
 const LT21=['#ffffff','#fff4b0','#ffe66b','#cfe8ff'];
 function shine21(){const Q=L21,F=Q.fl;if(Q.ph!=='fire'||F.tapped||F.res||Q.pt<C21.READY)return;F.tapped=true;
   const J=Q.J;Q.F.push({x:J.x,y:J.y-5,t:0,first:true});Q.shake=.14;Q.flash=.16;burst21(J.x,J.y-8,22,75,LT21);
