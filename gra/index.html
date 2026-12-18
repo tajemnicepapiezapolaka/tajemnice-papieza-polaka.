@@ -6089,16 +6089,16 @@ function update21(dt){const Q=L21;if(!Q)return;if(dt>.05)dt=.05;if(state!=='play
       if(e<C21.SHOW&&B.res.end>=C21.SHOW)reveal21();
       if(B.res.end>=C21.CEND){if(Q.turn<2)fire21(Q.turn+1);else{Q.ph='outro';Q.pt=0;Q.fx=[]}}}return}
   if(Q.ph==='outro'){if(Q.pt>1.2&&Q.pt-dt<=1.2)[523,659,784,1047].forEach((f,i)=>tone(f,1.6,'sine',.05,0,i*.09));if(Q.pt>=C21.OUT)finish21()}}
-function skip21(){const Q=L21;if(Q.ph==='intro'&&Q.pt>.8&&Q.pt<C21.FADE)Q.pt=C21.FADE}
+function skip21(){const Q=L21;if(Q.ph==='intro'&&Q.pt>.3&&Q.pt<C21.FADE)Q.pt=C21.FADE;else if(Q.ph==='outro'&&Q.pt>.5&&Q.pt<C21.OUT)Q.pt=C21.OUT}
 function rst21(){reset21();L21.pt=C21.FADE;sfx.click()}
 function down21(id,p){const Q=L21;if(p.y>=0&&p.y<=13&&p.x<=22){toHub();return}
   if((Q.ph==='fire'||Q.ph==='cut')&&p.y>=0&&p.y<=13&&p.x>=21&&p.x<=53){rst21();return}
-  if(Q.ph==='intro'){skip21();return}
+  if(Q.ph==='intro'||Q.ph==='outro'){skip21();return}
   if(Q.ph==='fire'){if(in21(LIGHT21,p)){shine21();return}if(p.y>13)H21.p.set(id,{joy:true,ox:p.x,oy:p.y,x:p.x,y:p.y});return}
   if(Q.ph==='cut'){if(in21(CUT21,p)){cut21();return}const b=BTN21.find(b2=>in21(b2,p));if(b){H21.p.set(id,b.id);nudge21(b.id)}}}
 function move21(id,p){const v2=H21.p.get(id);if(v2&&v2.joy){v2.x=p.x;v2.y=p.y;const dx=p.x-v2.ox,dy=p.y-v2.oy,d=Math.hypot(dx,dy);if(d>22){v2.ox+=dx/d*(d-22);v2.oy+=dy/d*(d-22)}}}
 function up21(e){H21.p.delete(e.pointerId)}
-function key21(code){if(code==='Escape'){toHub();return}if(L21.ph==='intro'){skip21();return}
+function key21(code){if(code==='Escape'){toHub();return}if(L21.ph==='intro'||L21.ph==='outro'){skip21();return}
   H21.k.add(code);if(code==='Space'||code==='Enter'){if(L21.ph==='fire')shine21();else if(L21.ph==='cut')cut21();return}
   const n={ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',ArrowLeft:'rl',KeyA:'rl',ArrowRight:'rr',KeyD:'rr'}[code];if(n)nudge21(n)}
 addEventListener('keyup',e=>{H21.k.delete(e.code)});
@@ -6210,8 +6210,8 @@ function hud21(){const Q=L21;if(!Q)return;v.setTransform(S,0,0,S,OX,OY);
     if(Q.pt>.4&&Q.pt<2.8)text('Papież wchodzi do Wieczernika',W/2,153,7,'#fff4d6','center','#1a0c06');
     else if(Q.pt>=2.8&&Q.pt<4.4)text('Rozpoczyna mszę świętą',W/2,153,7,'#ffe66b','center','#1a0c06');
     else if(Q.pt>=4.4&&Q.pt<C21.FADE)bubble21(160,72,'W imię Ojca i Syna, i Ducha Świętego.',160);
-    if(Q.pt>.8&&Q.pt<C21.FADE&&Math.floor(t*2)%2)text('Stuknij, aby pominąć',W-6,7,5,'#fff4d6','right','#1a0c06');return}
-  if(Q.ph==='outro'){back18();if(Q.pt>1.1&&Q.pt<3.7)bubble21(160,72,'Idźcie w pokoju Chrystusa.',160);else if(Q.pt>=3.7&&Q.pt<5.8)bubble21(160,134,'Bogu niech będą dzięki.',96);return}
+    if(Q.pt>.3&&Q.pt<C21.FADE&&Math.floor(t*2)%2)text('Stuknij, aby pominąć',W-6,7,5,'#fff4d6','right','#1a0c06');return}
+  if(Q.ph==='outro'){back18();if(Q.pt>1.1&&Q.pt<3.7)bubble21(160,72,'Idźcie w pokoju Chrystusa.',160);else if(Q.pt>=3.7&&Q.pt<5.8)bubble21(160,134,'Bogu niech będą dzięki.',96);if(Q.pt>.5&&Q.pt<C21.OUT&&Math.floor(t*2)%2)text('Stuknij, aby pominąć',W-6,7,5,'#fff4d6','right','#1a0c06');return}
   const F=Q.fl,live=Q.ph==='fire'&&!F.res?F.pts:0;
   box(0,0,W,12,'rgba(24,14,8,.9)');back18();box(21,1,31,10,'#5a4030');frame(21,1,31,10,'#e8d4b0');text('RESTART',36.5,6,4.6,'#f4ead4');text(fmtPts21(Q.pts+live),57,6,7,'#ffe66b','left');
   text('TURA '+(Q.turn+1)+'/3',103,6,5.5,'#cbd5ee','left');
