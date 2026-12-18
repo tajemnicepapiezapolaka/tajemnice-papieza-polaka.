@@ -12263,6 +12263,9 @@ function kqTick(){try{if(state!==KQ.ps){KQ.ps=state;if(!KW){if(state==='win'){if
 {const _u=update;update=function(dt){_u(dt);kqTick()}}
 {const _h=kwHud;kwHud=function(){_h();try{const q=RPG.kq;if(q&&q.tq&&q.tq.length&&KW&&KW.msgT<=0)kqI(q.tq.shift(),'#ffe66b')}catch(e){}}}
 /* --- przyjmowanie, opuszczanie, odbiór --- */
+function kqReroll(n){const q=RPG.kq,h=n.ch&&q.ch[n.ch];if(!h||h.note!==n||n.rr||n.st>=2){sfx.deny();return}
+  const key=x=>x.ty+'|'+(x.l||'')+'|'+(x.k||'')+'|'+(x.N||'');let m=null;for(let i=0;i<30;i++){m=kqChainNote(n.ch,n.stp);if(key(m)!==key(n))break}
+  m.rr=1;h.note=m;rpgZapisz();sfx.click();if(KW){KW.td=m.id;KW.pewne=null;KW.rrP=null}kqI('Wylosowano nowe zadanie','#ffe66b')}
 function kqAktywne(){return kqAll().filter(n=>n.st===1).length}
 function kqAccept(n){if(kqAktywne()>=3){sfx.deny();kqI('Masz już 3 przyjęte zlecenia','#ff9a9a');return}n.st=1;n.c=0;if(n.ty==='mar')n.d=[0,0,0];if(KW)KW.qSeen=0;rpgZapisz();sfx.click();if(KW)KW.td=null;kqI('Przyjęto: '+kqText(n).t,'#8f8')}
 function kqAbandon(n){const q=RPG.kq;if(n.ch){n.st=0;n.c=0;if(n.d)n.d=[0,0,0]}else{q.b=q.b.filter(x=>x!==n);kqFill()}rpgZapisz();sfx.click();if(KW){KW.td=null;KW.pewne=null}}
@@ -12302,7 +12305,8 @@ function kqStrip(n,x,y,w,h){const C=KCH[n.ch],it=rzecz(C.id),T=kqText(n),hv=KW.h
   const tl=zawin(T.t+'. '+T.o,w-h-62,3.5).slice(0,2);tl.forEach((l,j)=>text(l,x+h+3,y+13+j*5,3.5,'#e0cfa2','left','none'));
   box(x+w-52,y+h-12,49,9,'#0a0604');cenaSrodek(x+w-27.5,y+h-9,n.rw,4,'#ffd23f');
   if(n.st===1)kqTag(x+w-42,y+3,'PRZYJĘTE','#1d3a6a','#cfe0ff');if(n.st===2)kqTag(x+w-35,y+3,'GOTOWE','#1f6a2a','#d8ffd8');
-  KW.hits.push({x,y,w,h,f:()=>{KW.td=n.id;KW.pewne=null;sfx.click()}})}
+  if(n.st<2){const tg=n.rr?'ZMIANA WYKORZYSTANA':'1 ZMIANA ZADANIA',tw_=szer(tg,3.2)+4;kqTag(x+w-(n.st===1?46:4)-tw_,y+3,tg,n.rr?'#3a2a1a':'#7a4a06',n.rr?'#a08a6a':'#ffe9a0')}
+  KW.hits.push({x,y,w,h,f:()=>{KW.td=n.id;KW.pewne=null;KW.rrP=null;sfx.click()}})}
 function kqDetal(n){const T=kqText(n),x=30,y=24,w=260,h=132,ch=!!n.ch;
   KW.hits.push({x:-999,y:-999,w:3000,h:3000,f:()=>{KW.td=null;sfx.click()}});box(-999,-999,3000,3000,'rgba(6,4,2,.72)');
   KW.hits.push({x,y,w,h,f:()=>{}});kDrewno(x-3,y-3,w+6,h+6,true);kPerg(x,y,w,h,true);
@@ -12312,7 +12316,12 @@ function kqDetal(n){const T=kqText(n),x=30,y=24,w=260,h=132,ch=!!n.ch;
   let yy=y+34+dl.length*6.2+4;text('Cele:',x+8,yy,4.2,'#4a2208','left','none');yy+=7;
   T.c.forEach(([s,ok],j)=>{const ty=yy+j*7.5;box(x+8,ty-3,6,6,'#2a1a0c');box(x+9,ty-2,4,4,ok?'#58a04c':'#cdbb92');text(s,x+17,ty,4,ok?'#2f5a2c':'#2a1a0c','left','none')});
   if(ch){const C=KCH[n.ch],it=rzecz(C.id);kSlot(x+w-44,y+8,34,34,3,false,kSeed(it));ikonka(ikonaRz(it),x+w-42,y+10,1.1);
-    text('Etap '+(n.stp+1)+' z '+C.N,x+w-27,y+47,3.6,'#4a2208','center','none');text('Nagroda końcowa:',x+w-27,y+53,3.3,'#4a3a22','center','none');zawin(C.n,56,3.6).forEach((l,j)=>text(l,x+w-27,y+58.5+j*4.6,3.6,'#7a2a08','center','none'))}
+    text('Etap '+(n.stp+1)+' z '+C.N,x+w-27,y+47,3.6,'#4a2208','center','none');text('Nagroda końcowa:',x+w-27,y+53,3.3,'#4a3a22','center','none');zawin(C.n,56,3.6).forEach((l,j)=>text(l,x+w-27,y+58.5+j*4.6,3.6,'#7a2a08','center','none'));
+    if(n.st<2){const bx=x+w-55,by=y+70,pw=KW.rrP===n.id;
+      if(!n.rr){przycisk(bx,by,50,12,pw?'Na pewno?':'Zmień zadanie',()=>{if(KW.rrP===n.id)kqReroll(n);else{KW.rrP=n.id;sfx.click()}},pw?'cz':'zl',4);
+        ['Możesz wylosować','inne zadanie','TYLKO 1 RAZ','na ten etap'].forEach((l,j)=>text(l,bx+27,by+17+j*4.6,3.3,j===2?'#a01a0a':'#4a3a22','center','none'));
+        if(n.st===1&&pw)text('Postęp przepadnie',bx+27,by+36,3.2,'#a01a0a','center','none')}
+      else ['Zmiana zadania','wykorzystana','(1 na etap)'].forEach((l,j)=>text(l,bx+27,by+5+j*4.6,3.3,'#6a5a42','center','none'))}}
   box(x+8,y+h-20,92,12,'#2a1a0a');text('Nagroda:',x+12,y+h-13.5,4,'#e0cfa2','left','none');cenaSrodek(x+80,y+h-13.5,n.rw,4.6,'#ffd23f');
   przycisk(x+w-52,y+h-19,46,12,'Zamknij',()=>{KW.td=null;sfx.click()},'ok',4.2);
   if(n.st===0)przycisk(x+w-108,y+h-19,52,12,'Przyjmij',()=>kqAccept(n),kqAktywne()>=3?'nie':'zl',4.4);
