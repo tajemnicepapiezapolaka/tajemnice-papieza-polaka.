@@ -2707,7 +2707,7 @@ function update12(dt){const Q=L12;if(!Q)return;if(dt>.05)dt=.05;
   if(Q.dev<=0){Q.lost=1;Q.why='Wierni są oburzeni';sfx.deny();tone(220,.5,'sawtooth',.09,-120,.05);return}
   if(Q.songT>Q.end){Q.done=1;Q.doneT=0;Q.acc=acc12(Q)}}
 function finish12(){const Q=L12;const a=acc12(Q);Q.acc=a;
-  if(a<C12.PASS){Q.lost=1;Q.why='Wierni są oburzeni: za mało trafień, '+Math.round(a*100)+'% z '+Math.round(C12.PASS*100)+'%';sfx.deny();return}
+  if(Math.round(a*100)<Math.round(C12.PASS*100)){Q.lost=1;Q.why='Wierni są oburzeni: za mało trafień, '+Math.round(a*100)+'% z '+Math.round(C12.PASS*100)+'%';sfx.deny();return}
   const sc=a>=C12.ST[2]?3:a>=C12.ST[1]?2:a>=C12.ST[0]?1:0;
   state='win';endT=0;stars=sc;passed=true;
   sfx.win();for(let i=save.stars[12]||0;i<sc;i++)fly.push({i,at:1+fly.length*.45,done:false});
