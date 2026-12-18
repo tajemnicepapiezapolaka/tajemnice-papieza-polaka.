@@ -2648,7 +2648,7 @@ function win11(){
   if(ready()){button(WIN_AGAIN,'Zagraj ponownie',true);button(WIN_MENU,'Menu')}
   }
 /* ===== POZIOM 12: PIERWSZA MSZA — rytm przy ołtarzu ===== */
-const C12={STEP:.2,FALL:.95,LEAD:2.4,GAP:2,LX:[110,160,210],HY:150,TOP:40,PERF:.075,GOOD:.15,OKW:.22,PASS:.74,ST:[.86,.89,.93],
+const C12={STEP:.2,FALL:.95,LEAD:2.4,GAP:2,LX:[110,160,210],HY:150,TOP:40,PERF:.075,GOOD:.15,OKW:.22,PASS:.74,ST:[.78,.80,.84],
   PARTS:[
     {n:'WEJŚCIE',s:'3..13.21.22.1.23.....2.11.21132.1...3.1.'},
     {n:'CZYTANIE',s:'.3.23.113c2.1.2.312.121..311.y3.1132..21c311.321'},
@@ -2708,7 +2708,7 @@ function update12(dt){const Q=L12;if(!Q)return;if(dt>.05)dt=.05;
   if(Q.songT>Q.end){Q.done=1;Q.doneT=0;Q.acc=acc12(Q)}}
 function finish12(){const Q=L12;const a=acc12(Q);Q.acc=a;
   if(Math.round(a*100)<Math.round(C12.PASS*100)){Q.lost=1;Q.why='Wierni są oburzeni: za mało trafień, '+Math.round(a*100)+'% z '+Math.round(C12.PASS*100)+'%';sfx.deny();return}
-  const sc=a>=C12.ST[2]?3:a>=C12.ST[1]?2:a>=C12.ST[0]?1:0;
+  const ap=Math.round(a*100),sc=ap>=Math.round(C12.ST[2]*100)?3:ap>=Math.round(C12.ST[1]*100)?2:ap>=Math.round(C12.ST[0]*100)?1:0;
   state='win';endT=0;stars=sc;passed=true;
   sfx.win();for(let i=save.stars[12]||0;i<sc;i++)fly.push({i,at:1+fly.length*.45,done:false});
   save.done[12]=1;save.stars[12]=Math.max(save.stars[12]||0,sc);save.r3lv=Math.max(save.r3lv||1,4);store();
@@ -12183,7 +12183,7 @@ const KMET={
  9:{n:'Droga do wolności',u:'%',st:[78,83,85],cap:89,tm:120,val:()=>L9.S.blood},
  10:{n:'Zasłużona nagroda',u:' kr',st:[42,48,53],cap:58,tm:100,val:()=>L10.S.left},
  11:{n:'Seminarium',lo:1,u:' ruchów',st:[48,42,38],cap:33,tm:150,val:()=>L11.finalM},
- 12:{n:'Pierwsza msza',u:'%',st:[86,89,93],cap:96,tm:90,val:()=>Math.round(L12.acc*100)},
+ 12:{n:'Pierwsza msza',u:'%',st:[78,80,84],cap:96,tm:90,val:()=>Math.round(L12.acc*100)},
  13:{n:'Przepowiednia',u:' zdań',st:[6,7,9],cap:11,tm:120,val:()=>L13.finalN},
  14:{n:'Piotrowy tron',u:'%',st:[80,85,90],cap:94,tm:140,val:()=>L14.fin},
  15:{n:'Bliżej Pana',u:' pkt',st:[25,29,35],cap:41,tm:60,val:()=>L15.score},
