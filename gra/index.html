@@ -9091,7 +9091,7 @@ function atak(mocny,ile){const A=ARENA,p=A.p;if(!wolny()||p.blok)return;const W_
 function skokPoCiosie(){const p=ARENA.p,a=p.atk;return !!a&&p.szarza<=0&&p.unik<=0&&p.jem<=0&&p.ran<=0&&a.t>a.wind+a.akt+a.rec*.3}
 function unik(){const p=ARENA.p,K=ARENA.keys;const a=p.atk,mie=ARENA.W.k==='miecz';if(!wolny()&&!(a&&a.t>a.wind+a.akt+(mie?0:a.rec*.3)))return;if(p.dead>0)return;
   if(p.st<12){afx(p.x,p.y-38,'ZMĘCZENIE','#ff3b3b');sfx.deny();bs('p-zmeczenie',1,900);return}
-  stZuzyj(25*(ARENA.P.szata==='s3'?.7:1)*(RPG.buty==='but2'?.85:1));p.atk=null;p.blok=false;p.unik=(ARENA.P.szata==='s2'?.28:.36)+ARENA.P.unikEx;p.udir=K.has('KeyD')?1:K.has('KeyA')?-1:-p.dir;noise(.12,700,.22);bs('p-unik')}
+  stZuzyj(25*(ARENA.P.szata==='s3'?.7:1)*(RPG.buty==='but2'?.85:RPG.buty==='legb'?.75:1));p.atk=null;p.blok=false;p.unikZw=0;p.unik=(ARENA.P.szata==='s2'?.28:.36)+ARENA.P.unikEx;p.udir=K.has('KeyD')?1:K.has('KeyA')?-1:-p.dir;noise(.12,700,.22);bs('p-unik')}
 function kremowka(){const p=ARENA.p;if(!wolny()||p.y<AF)return;if(p.krem<=0){afx(p.x,p.y-38,'BRAK KREMÓWEK','#ffd0d0');sfx.deny();return}
   if(p.hp>=p.max){afx(p.x,p.y-38,'PEŁNE HP','#fff');return}p.krem--;p.jem=.55;p.blok=false;tone(420,.08,'square',.04,60);bs('k-jedzenie')}
 function guardStart(){const p=ARENA.p;if(p.dead>0||p.jem>0)return;if(p.atk&&p.atk.t<p.atk.wind+p.atk.akt)return;
@@ -9122,7 +9122,8 @@ function arenaKey(c){const A=ARENA,p=A.p;
   if(c==='KeyT'&&!A.boss){A.ataki=!A.ataki;A.waves=[];A.d.st='czeka';A.d.tm=1.2;sfx.click()}}
 function arenaPusc(c){const A=ARENA;A.keys.delete(c);if(c==='KeyJ'){A.kbb&=~1;arenaPrzyc()}if(c==='KeyK'){A.kbb&=~2;arenaPrzyc()}}
 function oberwij(dmg,typ,zx){const A=ARENA,p=A.p,d=A.d,P=A.P;
-  if(p.dead>0||(p.unik>.08&&p.unik<(P.szata==='s2'?.26:.34)+P.unikEx))return false;
+  if(p.dead>0)return false;
+  if(p.unik>.08&&p.unik<(P.szata==='s2'?.26:.34)+P.unikEx){if(RPG.peleryna==='legp'&&!p.unikZw){p.unikZw=1;p.st=Math.min(P.maxSt,p.st+15);afx(p.x,p.y-38,'+15 STAMINY','#9be89b')}return false}
   const E_=A.ef;if(E_.cud>0||E_.noc>0){afx(p.x,p.y-38,'NIETYKALNY','#fff3a0');return false}
   const przodem=(zx-p.x)*p.dir>=0;dmg*=1-P.red;
   if((typ==='sierp'||typ==='pocisk')&&p.blok&&przodem){
@@ -9130,7 +9131,7 @@ function oberwij(dmg,typ,zx){const A=ARENA,p=A.p,d=A.d,P=A.P;
     if(p.par>0){A.serie++;if(A.serie>A.rek){A.rek=A.serie;try{localStorage.setItem('kukla-parowania',String(A.rek))}catch(e){}}
       if(A.bron==='jasna')p.poU=1.5;postawa(25);if(d.st!=='zachwiany'&&!(d.kolejka&&d.kolejka.length)){d.st='ogluszona';d.tm=(d.parStun||1.3)+(P.tarcza==='t4'?BAL.t4:0);if(d.poOdparciu)d.poOdparciu()}p.par=0;if(P.szata==='s4'){const h=Math.min(Math.round(p.max*BAL.s4),p.max-p.hp);if(h>0){p.hp+=h;afx(p.x,p.y-30,'+'+h+' HP','#7dff8a')}}p.parCd=0;p.st=P.tarcza==='t3'?P.maxSt:Math.min(P.maxSt,p.st+20);afx(p.x+p.dir*12,p.y-40,'ODPARCIE!','#ffe66b');sfx.perfect();bs('p-odparcie');if(A.boss)setTimeout(()=>{if(ARENA===A)bs('b-ogluszony',.6)},180);A.shake=.15;
       if(A.bron==='pio'){A.fala={x:p.x,dir:p.dir,t:0,typ:'swiatlo'};if(Math.abs(d.x-p.x)<160)zran(BAL.pio,' ŚWIATŁO')}return false}
-    if(p.st>=15){stZuzyj(15);dmg*=1-P.blk;tone(240,.1,'square',.07,-80);noise(.08,2400,.25);bs('p-blok')}
+    const bk=RPG.buty==='legb'?11:15;if(p.st>=bk){stZuzyj(bk);dmg*=1-P.blk;tone(240,.1,'square',.07,-80);noise(.08,2400,.25);bs('p-blok')}
     else{p.blok=false;afx(p.x,p.y-46,'BLOK PRZEŁAMANY','#ff9a9a');bs('p-blok-pekniecie')}}
   if(E_.modl&&dmg>=10){E_.modl=false;const z=Math.min(dmg,20);dmg-=z;afx(p.x,p.y-40,'MODLITWA: -'+Math.round(z),'#9fd0ff');tone(880,.2,'triangle',.06,-200);bs('u-pochloniecie');if(dmg<1)return false}
   dmg=Math.max(1,Math.round(dmg));p.hp-=dmg;A.serie=0;A.combo=0;afx(p.x,p.y-34,'-'+dmg,'#ff7a7a');sfx.hit();bs(dmg>=28?'p-oberwanie-ciezkie':'p-oberwanie');A.shake=.2;
@@ -13038,12 +13039,12 @@ function jzBack(){const J=JAZDA;JAZDA=null;jzLbSet(false);JZ_OK=1;try{toHub()}fi
 {const _th=toHub;toHub=function(){if(JAZDA!==null&&!JZ_OK&&!KW){jzBack();return}_th()}}
 {const _b=button;button=function(b,label,hi){if(JAZDA!==null&&!KW&&(b===WIN_MENU||b===LOSE_MENU)){box(b.x,b.y,b.w,b.h,'#2f7d3c');frame(b.x,b.y,b.w,b.h,'#8f8');text('Pojedź do Kwatery',b.x+b.w/2,b.y+b.h/2,5.2);return}return _b(b,label,hi)}}
 /* ===== BALANS (v4): statystyki postaci przeliczone od nowa, ładowane na końcu ===== */
-const BAL={leiri:.04,dim:.5,krem:.3,wado:.45,sk6:10,sk7:350,sk8:3,el3:8,hpPt:3,dmgPt:.015,stPt:1.5,regPt:.008,wiaPt:.03,bd:1.4,s4:.015,t4:.5,pio:20,pel:{pel0:.05,pel1:.1,pel2:.15},but:{but0:5,but1:10,but2:15}};
+const BAL={leiri:.04,dim:.5,krem:.3,wado:.45,sk6:10,sk7:350,sk8:3,el3:8,hpPt:3,dmgPt:.015,stPt:1.5,regPt:.008,wiaPt:.03,bd:1.4,s4:.015,t4:.5,pio:20,pel:{pel0:.05,pel1:.1,pel2:.15,legp:.25},but:{but0:5,but1:10,but2:15,legb:25}};
 const balEf=n=>Math.min(n,10)+Math.max(0,n-10)*BAL.dim;
 postac=function(){const s0=RPG.st,s={hp:balEf(s0.hp),dmg:balEf(s0.dmg),zw:balEf(s0.zw),wia:balEf(s0.wia)},a=RPG.amulet,pl=RPG.peleryna,bt=RPG.buty,M=RPG.mam;
   return{maxHp:Math.round((100+BAL.hpPt*s.hp)*(a==='a1'?1.15:1)*(a==='a4'?1.1:1)),
     maxSt:Math.round(100+BAL.stPt*s.zw+(BAL.but[bt]||0)),regen:34*(1+BAL.regPt*s.zw)*(1+(BAL.pel[pl]||0)),
-    sila:(1+BAL.dmgPt*s.dmg)*(a==='a4'?1.1:1),unikEx:pl==='pel2'?.036:0,parEx:.01*s.zw,wiara:1+BAL.wiaPt*s.wia,
+    sila:(1+BAL.dmgPt*s.dmg)*(a==='a4'?1.1:1),unikEx:pl==='pel2'?.036:pl==='legp'?.054:0,parEx:.01*s.zw,wiara:1+BAL.wiaPt*s.wia,
     krem:(M.k1?1:0)+(M.k2?1:0)+(M.k3?1:0)+(M.k4?1:0)+(a==='a3'?1:0),
     red:RPG.szata?rzecz(RPG.szata).red:0,blk:RPG.tarcza?rzecz(RPG.tarcza).blk:.5,szata:RPG.szata,tarcza:RPG.tarcza}};
 /* teksty statystyk zawsze zgodne z liczbami z BAL */
@@ -13063,8 +13064,9 @@ balTeksty();
     e.d='Pasek STAMINA. Zużywają ją ataki (lekki 12, mieczem 9, mocny 28), unik (25) i blok (15 za cios). Bazowo 100, każdy punkt Zwinności dodaje '+(B.stPt+'').replace('.',',')+'.'}
   if(e=by('reg')){e.pts=s.zw?'+'+balP(B.regPt*balEf(s.zw))+'% ze Zwinności (poz. '+s.zw+')':'';e.ex=BAL.pel[RPG.peleryna]?'+'+balP(BAL.pel[RPG.peleryna])+'% z peleryny':'';
     e.d='Ile staminy odzyskujesz na sekundę. Bazowo 34, każdy punkt Zwinności dodaje '+balP(B.regPt)+'%. Odnawianie zaczyna się pół sekundy po ostatniej akcji.'}
+  if(e=by('oun')&&P.unikEx){const sz=RPG.szata,b=sz==='s2'?.18:.26;e.v=Math.round((b+P.unikEx)*1000)+' ms';e.pos=sz==='s2'?0:1;e.ex=(e.ex?e.ex+', ':'')+'+'+Math.round(P.unikEx*1000)+' ms z peleryny'}
   if(e=by('opa'))e.d='Okno idealnego bloku: cios sierpa w tym czasie od podniesienia bloku zostaje odparty, a pocisk odbity. Boss jest ogłuszony, a ty odzyskujesz 20 staminy. Bazowo 200 ms, pastorał +25%, każdy punkt Zwinności +1%.';
-  if(e=by('kun')){const k=25*(RPG.szata==='s3'?.7:1)*(RPG.buty==='but2'?.85:1);e.v=balP(k/100).replace(',0','');}
+  if(e=by('kun')){const k=25*(RPG.szata==='s3'?.7:1)*(RPG.buty==='but2'?.85:RPG.buty==='legb'?.75:1);e.v=balP(k/100).replace(',0','');}
   return L}}
 /* opisy przedmiotów zgodne z działaniem w walce */
 /* boss i przedmioty: wartości ze strojenia symulacją */
@@ -13091,6 +13093,8 @@ function balOpisy(){const R=id=>RZECZY.find(i=>i.id===id)||{},S=id=>SKILLS.find(
   R('a2').o='Umiejętności wracają o 20% szybciej';
   R('pel0').o='Stamina odnawia się o '+pc(B.pel.pel0)+' szybciej';R('pel1').o='Stamina odnawia się o '+pc(B.pel.pel1)+' szybciej';
   R('pel2').o='Stamina odnawia się o '+pc(B.pel.pel2)+' szybciej, unik o 10% dłuższy';
+  R('legp').o='Stamina odnawia się o '+pc(B.pel.legp)+' szybciej, unik o 15% dłuższy. Unik przed ciosem oddaje 15 staminy';
+  R('legb').o='+'+B.but.legb+' maksymalnej staminy. Unik kosztuje o 25% mniej, blok 11 staminy zamiast 15';
   R('but0').o='+'+B.but.but0+' maksymalnej staminy';R('but1').o='+'+B.but.but1+' maksymalnej staminy';R('but2').o='+'+B.but.but2+' maksymalnej staminy, unik kosztuje o 15% mniej';
   for(const k of ['k1','k2','k3','k4'])R(k).o='Przywraca '+pc(B.krem)+' HP';
   const su=(id,o,u)=>{const s=S(id);s.o=o;s.u=u};
