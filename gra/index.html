@@ -14848,6 +14848,113 @@ const DOMF=new Audio('dom/muchy.mp3');DOMF.loop=true;DOMF.preload='auto';
   },true);
   addEventListener('keyup',e=>{if(O){e.stopImmediatePropagation()}},true);
 })();
+/* ===== STATYSTYKI: ciche zbieranie danych o grze (od wersji ze statystykami). Lekkie: co klatkę tylko kilka dodawań, reszta co 0,5 s ===== */
+(()=>{
+  const KEY='statystyki-v1',dzis=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+  let ST=null;try{ST=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  if(!ST||typeof ST!=='object')ST={};
+  const D=(o,k,v)=>(o[k]==null&&(o[k]=v),o[k]);
+  D(ST,'od',Date.now());D(ST,'ver',1);D(ST,'sesje',0);D(ST,'czas',{});D(ST,'dni',{});D(ST,'poz',{});D(ST,'kasa',{zar:{},wyd:{},zarN:{},wydN:{},max:0,najWyg:0,najWyd:0});
+  D(ST,'przedm',{});D(ST,'boss',{walki:0,wyg:0,przeg:0,zPunktu:0,nagiWyg:0,najHp:null,najHpPr:null,najCzas:null,najPostep:null,czas:0,zadane:0,otrzymane:0});
+  D(ST,'walka',{trening:0,ciosy:0,zadane:0,trafiony:0,otrzymane:0,uniki:0,bloki:0,kremowki:0,umiej:{},smierci:0});
+  D(ST,'zlec',{przyjete:0,odebrane:0,nagrody:0,typy:{},zmiany:0,lancuchy:0,porzucone:0});
+  D(ST,'kwat',{wejscia:{},czas:{}});D(ST,'inne',{klik:0,klaw:0,wyjscia:0,najdluzszaSesja:0,artefaktCzas:0,lvlMax:0});
+  ST.sesje++;const sesja0=performance.now();ST.ostatnio=Date.now();
+  window.STATY=ST;
+  let brud=1,zap=0;const zapisz=()=>{if(!brud)return;brud=0;try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
+  const off=()=>typeof GOD!=='undefined'&&GOD; // w trybie boga nic nie liczymy
+  const add=(o,k,n)=>{o[k]=(o[k]||0)+n;brud=1};
+  const poz=l=>{const P=ST.poz[l]||(ST.poz[l]={g:0,w:0,p:0,a:0,s:[0,0,0,0],t:0,tw:0,best:null,sum:0,n:0,last:null,fast:null,rs:0,falls:0,pierwsze:null});return P};
+
+  /* ---------- podejścia do poziomów ---------- */
+  const GET={};const lvObj=l=>{const n=l===5?4:l;if(!(n in GET)){try{GET[n]=(0,eval)('()=>typeof L'+n+"!=='undefined'?L"+n+':null')}catch(e){GET[n]=()=>null}}try{return GET[n]()}catch(e){return null}};
+  const przegral=l=>{if(state==='lose')return true;const Q=lvObj(l);return !!(Q&&(Q.lost||(Q.S&&Q.S.res==='lose')))};
+  let A=null; // bieżące podejście
+  const wynik=l=>{try{const M=KMET[l];if(M&&M.val){const v=M.val();return typeof v==='number'&&isFinite(v)?v:null}}catch(e){}return null};
+  function koniec(jak){if(!A)return;const P=poz(A.l),dt=A.t;P.t+=dt;
+    if(jak==='w'){P.w++;P.s[Math.max(0,Math.min(3,stars|0))]++;P.tw+=dt;if(P.fast==null||dt<P.fast)P.fast=Math.round(dt*10)/10;if(!P.pierwsze)P.pierwsze=Date.now();
+      const v=wynik(A.l);if(v!=null){const M=KMET[A.l];P.last=v;P.sum+=v;P.n++;if(P.best==null||(M.lo?v<P.best:v>P.best))P.best=v}}
+    else if(jak==='p')P.p++;else P.a++
+    try{const Q=lvObj(A.l);if(Q&&typeof Q.falls==='number')P.falls+=Q.falls}catch(e){}
+    A.done=1;brud=1}
+  function poczatek(){const P=poz(lvl);P.g++;A={l:lvl,t:0};brud=1}
+  // restart wewnątrz poziomu (przycisk RESTART, klawisz R, Spróbuj ponownie)
+  window.w_tmp=null;let RSP=null;
+  for(const n of ['reset','reset19','reset20','reset21']){try{const f=(0,eval)(n);if(typeof f!=='function')continue;window.w_tmp=function(){let l=null;if(A&&!off()){if(!A.done&&state==='play'){l=A.l;koniec(przegral(A.l)?'p':'a')}A=null}if(l!=null)RSP=l;return f.apply(this,arguments)};(0,eval)(n+'=window.w_tmp')}catch(e){}}
+
+  /* ---------- pieniądze: każda zmiana salda przypisana do miejsca ---------- */
+  let ctxT=null;const ctx=()=>{if(ctxT)return ctxT;if(typeof ARENA!=='undefined'&&ARENA)return ARENA.boss?'boss':'trening';if(typeof KW!=='undefined'&&KW)return 'kw:'+(KW.s||'?');if(state==='play'||state==='win'||state==='lose'||state==='menu')return 'poziom';return 'mapa'};
+  const tot=()=>{try{return total()}catch(e){return 0}};
+  let mW=RPG.wyd||0,mB=RPG.bonus||0,mT=tot(),mM=Object.keys(RPG.mam||{}).length;
+  function kasaSpr(){if(off()){mW=RPG.wyd||0;mB=RPG.bonus||0;mT=tot();mM=Object.keys(RPG.mam||{}).length;return}
+    const K=ST.kasa,c=ctx(),dW=(RPG.wyd||0)-mW,dB=(RPG.bonus||0)-mB,dT=tot()-mT,nm=Object.keys(RPG.mam||{}).length;
+    if(dW>0){add(K.wyd,c,dW);add(K.wydN,c,1);if(dW>K.najWyd)K.najWyd=dW}
+    if(dW<0){add(K.zar,c,-dW);add(K.zarN,c,1);if(-dW>K.najWyg)K.najWyg=-dW}
+    if(dB>0){add(K.zar,c,dB);add(K.zarN,c,1)}
+    if(dT>0)add(K.zar,'gwiazdki',dT*100);
+    if(nm>mM)add(ST.przedm,c,nm-mM);
+    mW=RPG.wyd||0;mB=RPG.bonus||0;mT=tot();mM=nm;
+    try{const k=kasa();if(k>K.max){K.max=k;brud=1}}catch(e){}
+    try{const lv=kLvl();if(lv>ST.inne.lvlMax){ST.inne.lvlMax=lv;brud=1}}catch(e){}}
+  const _rz=rpgZapisz;rpgZapisz=function(){const r=_rz.apply(this,arguments);try{kasaSpr()}catch(e){}return r};
+  const tag=(n,t)=>{try{const f=(0,eval)(n);if(typeof f!=='function')return;window.w_tmp=function(){const o=ctxT;kasaSpr();ctxT=t;try{return f.apply(this,arguments)}finally{try{kasaSpr()}catch(e){}ctxT=o}};(0,eval)(n+'=window.w_tmp')}catch(e){}};
+  tag('krdStart','nagrody za poziomy');tag('kqClaim','zlecenia');
+
+  /* ---------- zlecenia ---------- */
+  const po=(n,f)=>{try{const g=(0,eval)(n);if(typeof g!=='function')return;window.w_tmp=function(){const r=g.apply(this,arguments);try{if(!off())f.apply(this,arguments)}catch(e){}return r};(0,eval)(n+'=window.w_tmp')}catch(e){}};
+  const przed=(n,f)=>{try{const g=(0,eval)(n);if(typeof g!=='function')return;window.w_tmp=function(){try{if(!off())f.apply(this,arguments)}catch(e){}return g.apply(this,arguments)};(0,eval)(n+'=window.w_tmp')}catch(e){}};
+  przed('kqClaim',n=>{if(!n||n.st!==2)return;const Z=ST.zlec;Z.odebrane++;Z.nagrody+=n.rw||0;add(Z.typy,n.ty,1);if(n.ch&&n.stp>=(KCH[n.ch].N-1))Z.lancuchy++;brud=1});
+  przed('kqAccept',n=>{if(n&&n.st===0){ST.zlec.przyjete++;brud=1}});
+  przed('kqAbandon',n=>{ST.zlec.porzucone++;brud=1});
+  przed('kqReroll',n=>{if(n&&!n.rr&&n.st<2){ST.zlec.zmiany++;brud=1}});
+
+  /* ---------- walki: boss i ćwiczenia ---------- */
+  const B=ST.boss,Wk=ST.walka;
+  po('bossStart',()=>{if(typeof ARENA!=='undefined'&&ARENA&&ARENA.boss){B.walki++;brud=1}});
+  po('arenaStart',()=>{if(typeof ARENA!=='undefined'&&ARENA){Wk.trening++;brud=1}});
+  przed('bossWygrana',()=>{const A_=ARENA,p=A_.p;B.wyg++;if(A_.nagi)B.nagiWyg++;const hp=Math.round(p.hp),pr=Math.round(p.hp/p.max*100);
+    if(B.najHp==null||hp>B.najHp)B.najHp=hp;if(B.najHpPr==null||pr>B.najHpPr)B.najHpPr=pr;const c=Math.round(A_.czas*100)/100;if(B.najCzas==null||c<B.najCzas)B.najCzas=c;B.najPostep=0;brud=1});
+  przed('bossPrzegrana',()=>{const d=ARENA.d,pr=Math.max(1,Math.round(d.hp/d.max*100));B.przeg++;if(B.najPostep==null||pr<B.najPostep)B.najPostep=pr;brud=1});
+  przed('bossZPunktu',()=>{B.zPunktu++;brud=1});
+  try{const g=oberwij;oberwij=function(){const A_=ARENA,p=A_&&A_.p,h0=p?p.hp:0,ub=p&&p.unik>0,bl=p&&p.blok;const r=g.apply(this,arguments);
+    try{if(p&&!off()){const d=h0-p.hp;if(d>0){Wk.trafiony++;Wk.otrzymane+=d;if(A_.boss)B.otrzymane+=d;if(bl)Wk.bloki++;if(p.hp<=0)Wk.smierci++}else if(r===false&&ub)Wk.uniki++;else if(bl)Wk.bloki++;brud=1}}catch(e){}return r}}catch(e){}
+  try{const g=zran;zran=function(){const A_=ARENA,d=A_&&A_.d,h0=d?d.hp:0;const r=g.apply(this,arguments);
+    try{if(d&&!off()){const x=h0-d.hp;if(x>0){Wk.ciosy++;Wk.zadane+=x;if(A_.boss)B.zadane+=x;brud=1}}}catch(e){}return r}}catch(e){}
+  try{const g=kremowka;kremowka=function(){const p=ARENA&&ARENA.p,k0=p?p.krem:0;const r=g.apply(this,arguments);try{if(p&&p.krem<k0&&!off()){Wk.kremowki++;brud=1}}catch(e){}return r}}catch(e){}
+  try{const g=skUzyj;skUzyj=function(i){const s=ARENA&&ARENA.sk&&ARENA.sk[i],c0=s?JSON.stringify([s.cd,s.t,s.cz]):'';const r=g.apply(this,arguments);
+    try{if(s&&!off()&&JSON.stringify([s.cd,s.t,s.cz])!==c0){add(Wk.umiej,s.id||('u'+i),1)}}catch(e){}return r}}catch(e){}
+
+  /* ---------- wejścia i klawisze ---------- */
+  addEventListener('pointerdown',()=>{ST.inne.klik++;brud=1},{passive:true,capture:true});
+  addEventListener('keydown',e=>{if(!e.repeat){ST.inne.klaw++;brud=1}},{passive:true,capture:true});
+
+  /* ---------- czas i przejścia stanów (co klatkę) ---------- */
+  let ps=null,pl=null,pkw=null,acc=0,dzien=dzis();
+  const Cz=ST.czas,Kw=ST.kwat;
+  function tick(dt){if(off()){ps=state;return}
+    if(document.hidden)return;
+    // czas łączny i w miejscach
+    add(Cz,'razem',dt);ST.dni[dzien]=(ST.dni[dzien]||0)+dt;
+    let gdzie;if(typeof ARENA!=='undefined'&&ARENA){gdzie=ARENA.boss?'boss':'trening';if(ARENA.boss)B.czas+=dt}
+    else if(typeof KW!=='undefined'&&KW){gdzie='kwatera';const s=KW.s||'?';Kw.czas[s]=(Kw.czas[s]||0)+dt;if(s!==pkw){add(Kw.wejscia,s,1);pkw=s}}
+    else{pkw=null;gdzie=state==='play'?'poziomy':state==='hub'?'mapa regionu':state==='menu'?'ekran poziomu':state==='win'||state==='lose'?'ekran wyniku':state}
+    Cz[gdzie]=(Cz[gdzie]||0)+dt;
+    try{if(typeof nisOn==='function'&&nisOn())ST.inne.artefaktCzas+=dt}catch(e){}
+    // podejścia
+    const st=state;if(RSP!=null){if(st==='play'){poz(RSP).rs++;brud=1}RSP=null}
+    if(st==='play'&&!(typeof KW!=='undefined'&&KW)&&!(typeof ARENA!=='undefined'&&ARENA)){if(A&&A.l!==lvl){if(!A.done)koniec(przegral(A.l)?'p':'a');A=null}if(!A)poczatek();if(!A.done){A.t+=dt;if(przegral(A.l))koniec('p')}}
+    else if(A){if(!A.done){if(st==='win')koniec(passed?'w':'p');else if(st==='lose')koniec('p');else koniec(przegral(A.l)?'p':'a')}A=null}
+    ps=st;
+    acc+=dt;if(acc>=.5){acc=0;try{kasaSpr()}catch(e){}const ses=(performance.now()-sesja0)/1000;if(ses>ST.inne.najdluzszaSesja){ST.inne.najdluzszaSesja=Math.round(ses)}
+      const dz=dzis();if(dz!==dzien)dzien=dz;zap+=.5;if(zap>=10){zap=0;zapisz()}}}
+  const _u=update;update=function(dt){_u(dt);try{tick(dt)}catch(e){}};
+  // zapis przy zamykaniu / chowaniu
+  const flush=()=>{try{kasaSpr()}catch(e){}zapisz()};
+  addEventListener('pagehide',flush);addEventListener('beforeunload',flush);document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
+  // zamknięcie gry przez okno Esc
+  try{const c=window.close.bind(window);window.close=function(){try{ST.inne.wyjscia++;brud=1;flush()}catch(e){}return c()}}catch(e){}
+  window.statyZapisz=flush;
+})();
 
 let last=performance.now();
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;update(dt);render();requestAnimationFrame(loop)}
