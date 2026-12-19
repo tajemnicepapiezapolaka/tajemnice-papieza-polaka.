@@ -12198,15 +12198,22 @@ const KMET={
  14:{n:'Piotrowy tron',u:'%',st:[80,85,90],cap:94,tm:140,val:()=>L14.fin},
  15:{n:'Bliżej Pana',u:' pkt',st:[25,29,35],cap:41,tm:60,val:()=>L15.score},
  16:{n:'Bóle brzucha',u:' pkt',st:[380,410,440],cap:480,tm:90,val:()=>L16.tot},
- 17:{n:'Lądowanie',u:' pkt',st:[85,92,100],cap:108,tm:90,val:()=>L17.sc.tot},
+ 17:{n:'Lądowanie',u:' pkt',st:[85,92,100],cap:100,tm:90,val:()=>L17.sc.tot},
  18:{n:'Grota narodzin',nox:1,tm:120},
  19:{n:'Śladami Chrystusa',lo:1,t:1,st:[150,130,90],cap:82,tm:130,val:()=>Math.floor(L19.time)},
  20:{n:'Golgota',lo:1,t:1,st:[300,210,155],cap:146,tm:250,val:()=>Math.floor(L20.time)},
  21:{n:'Wieczernik',u:' pkt',st:[220,280,330],cap:375,tm:150,val:()=>L21.pts}};
 const KQLV=Object.keys(KMET).map(Number);
+/* twarde maksima wyników (więcej się nie da zdobyć); sufit zleceń nigdy ich nie przekracza */
+const KQMAX={6:8,8:180,9:100,12:100,13:129,14:100,16:500,17:100,21:524};
+for(const l in KQMAX)if(KMET[l]&&!KMET[l].lo&&KMET[l].cap>KQMAX[l])KMET[l].cap=KQMAX[l];
+/* czy zlecenie z rekordem / progiem da się jeszcze wykonać */
+function kqMozliwe(n){const M=n&&n.l?KMET[n.l]:null;if(!M||M.lo)return true;const mx=Math.min(M.cap,KQMAX[n.l]!=null?KQMAX[n.l]:1e9);
+  if(n.ty==='rec')return n.b+(M.step||1)<=mx+1e-9;if(n.ty==='thr')return n.tg<=mx+1e-9;return true}
 const KCH={cape:{id:'legp',n:'Santo Subito',at:5,N:4},boots:{id:'legb',n:'Sandały Stwórcy',at:10,N:4}};
 const kqRnd=a=>a[Math.floor(Math.random()*a.length)],kqR10=x=>Math.max(10,Math.round(x/10)*10),kqBL=l=>KMET[l].tm*1.7,kqSt=l=>(typeof save!=='undefined'&&save.stars[l])||0;
-function kqInit(){const q=RPG.kq||(RPG.kq={});if(!q.b)q.b=[];if(!q.done)q.done=0;if(!q.best)q.best={};if(!q.ch)q.ch={};if(!q.nid)q.nid=1;if(!q.tq)q.tq=[];if(q.b.length<6)kqFill();kqSync();return q}
+function kqInit(){const q=RPG.kq||(RPG.kq={});if(!q.b)q.b=[];if(!q.done)q.done=0;if(!q.best)q.best={};if(!q.ch)q.ch={};if(!q.nid)q.nid=1;if(!q.tq)q.tq=[];
+  if(!q.fixMax){q.fixMax=1;const zle=n=>n&&n.st<2&&!kqMozliwe(n);q.b=q.b.filter(n=>!zle(n));for(const c in q.ch){const h=q.ch[c];if(h&&zle(h.note)){const rr=h.note.rr;h.note=kqChainNote(c,h.step);if(rr)h.note.rr=1}}}if(q.b.length<6)kqFill();kqSync();return q}
 function kqAll(){const q=RPG.kq;if(!q)return[];const L=[];for(const c in KCH){const h=q.ch&&q.ch[c];if(h&&h.note)L.push(h.note)}return L.concat(q.b)}
 function kqF(l,v){const M=KMET[l];if(M.t){if(M.dec)return String(Math.round(v*10)/10).replace('.',',')+' s';const s=Math.round(v);return s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):s+' s'}return String(Math.round(v*10)/10).replace('.',',')+(M.u||'')}
 function kqBest(l){const M=KMET[l],q=RPG.kq,a=kqSt(l),b=q.best[l],seed=a>0&&M.st?M.st[a-1]:null;if(b==null)return seed;if(seed==null)return b;return M.lo?Math.min(b,seed):Math.max(b,seed)}
@@ -12217,9 +12224,11 @@ function kqMkStars(l){const a=kqSt(l),k=kqRnd(a>=3?[2,3,3]:a===2?[2,3]:a===1?[1,
 function kqMkThr(l){const M=KMET[l];if(!M.val||M.nox||kqSt(l)<3)return null;const B=kqBest(l),hi=!M.lo,un=M.step||1,base=hi?Math.max(M.st[2],B):Math.min(M.st[2],B),rng=Math.abs(M.cap-base);if(rng<un*4)return null;
   const ix=Math.floor(Math.random()*3),f=[.35,.65,.95][ix];let tg=hi?base+f*rng:base-f*rng;tg=hi?Math.ceil(tg/un)*un:Math.floor(tg/un)*un;tg=Math.round(tg*10)/10;
   if(hi&&tg>M.cap)tg=M.cap;if(!hi&&tg<M.cap)tg=M.cap;if(hi?tg<=B+un*.4:tg>=B-un*.4)return null;
+  if(!kqMozliwe({ty:'thr',l,tg}))return null;
   return{ty:'thr',l,tg,tier:ix+2,rw:kqR10(kqBL(l)*[2.5,4,6][ix]*KQK)}}
 function kqMkRec(l){const M=KMET[l];if(!M.val||M.nox||kqSt(l)<2)return null;const B=kqBest(l),hi=!M.lo,un=M.step||1,rng=Math.abs(M.cap-B);if(rng<un*3||(hi?B>=M.cap:B<=M.cap))return null;
   let d=(.15+Math.random()*.15)*rng;d=Math.max(un,Math.round(d/un)*un);let tg=hi?B+d:B-d;tg=Math.round(tg*10)/10;if(hi&&tg>M.cap)tg=M.cap;if(!hi&&tg<M.cap)tg=M.cap;
+  if(!kqMozliwe({ty:'rec',l,b:B}))return null;
   return{ty:'rec',l,tg,b:B,tier:3,rw:kqR10(kqBL(l)*4.5*KQK)}}
 function kqMkSer(l){const a=kqSt(l);if(a<1)return null;const k=kqRnd(a>=3?[2,3,3]:a===2?[2,3]:[1,2]),N=k===3?kqRnd([2,3]):kqRnd([3,4]),tier=k===1?1:k===2?(N===3?2:3):(N===2?3:4);
   return{ty:'ser',l,k,N,c:0,tier,rw:kqR10(N*kqBL(l)*(.7+.9*k)*KQK)}}
