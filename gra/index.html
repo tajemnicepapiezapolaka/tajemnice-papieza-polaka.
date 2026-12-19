@@ -327,7 +327,7 @@ addEventListener('pointerdown',e=>{e.preventDefault();audio();const p=toGame(e);
   if(lvl===8){down8(e.pointerId,p);return}
   if(lvl===4||lvl===5){down4(e.pointerId,p,e.pointerType==='mouse');return}
   if(lvl===3){P3.x=p.x;P3.y=p.y;P3.down=true;P3.m=e.pointerType==='mouse';tap3(p);return}
-  if(lvl===2){btnDown(e.pointerId,p);if(e.pointerType==='mouse'&&!btnPtr.has(e.pointerId))btnPtr.set(e.pointerId,'S');return}
+  if(lvl===2){if(p.x>=2&&p.x<=38&&p.y>=1&&p.y<=14){reset();btnPtr.clear();windSet(0);sfx.click();return}btnDown(e.pointerId,p);if(e.pointerType==='mouse'&&!btnPtr.has(e.pointerId))btnPtr.set(e.pointerId,'S');return}
   const back=e.pointerType==='mouse'?(p.x<80&&p.y>148):e.clientX<innerWidth/2;
   if(back)backPointers.add(e.pointerId);else{pullHeld=true;pull()}
 },{passive:false});
@@ -7055,7 +7055,7 @@ function update2(dt){
       G.phase+=dt*6.283*(GF0+(GF1-GF0)*k);
       wd=(GA0+(GA1-GA0)*k*k)*Math.sin(G.phase+1)*(c.S?.8:1);
       sway=(SA0+(SA1-SA0)*Math.pow(k,1.5))*Math.sin(G.phase)*(c.S?.85:1);
-      if(G.gt>=G.len){Q.gust=null;Q.nextGust=(Q.D>75?2.5:4)+Math.random()*3}}}
+      if(G.gt>=G.len*.9){Q.gust=null;Q.nextGust=(Q.D>75?2.5:4)+Math.random()*3}}}
   if(Q.gust){const G=Q.gust;windSet(G.ph==='warn'?.25:.5+.5*Math.min(1,G.gt/G.len))}
   // bieg: im dłużej biegniesz, tym mocniej belka się buja (jak przy wietrze)
   const run=c.F&&!c.S&&Q.stun<=0;
@@ -7157,6 +7157,7 @@ function draw2(){
 }
 function hud2(){
   const Q=L2,c=ctl();
+  box(3,2,34,11,'#101528');frame(3,2,34,11,'#cbd5ee');text('RESTART',20,7.5,4.6,'#fff','center','none');
   text('DROGA',W/2,7,6);box(W/2-62,13,124,8,'#101528');box(W/2-60,15,Math.round(progress*1.2),4,'#c9955c');
   text(elapsed.toFixed(1)+' s',W-8,10,8,'#fff','right');
   const bx=90,bw=140,by=27;box(bx-2,by-2,bw+4,12,'#101528');box(bx,by,bw,8,'#a33');box(bx+Math.round(bw*.15),by,Math.round(bw*.7),8,'#c9a227');box(bx+Math.round(bw*.325),by,Math.round(bw*.35),8,'#4caf50');
