@@ -915,7 +915,7 @@ function draw8(){
   else{ // bliższy kadr bramki: wycinek 1,5x
     if(!ZT8){ZT8=document.createElement('canvas');ZT8.width=W;ZT8.height=H}
     ZT8.getContext('2d').drawImage(buf,0,0);
-    g.save();g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;g.drawImage(ZT8,53,58,214,120,0,0,W,H);g.restore()}
+    g.save();g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;g.drawImage(ZT8,53,58,214,120,0,0,W,H);g.restore();if(typeof nisZoomMask==='function')nisZoomMask(53,58,214,120)}
   rain8(Q.u);
   if(Q.boom>0)r(0,0,W,H,'rgba(255,170,90,'+(Q.boom*.14).toFixed(2)+')');
   let a=0;if(Q.ph==='swap')a=1-Math.abs(Q.pt-.45)/.45;else if(Q.ph==='back')a=1-Math.abs(Q.pt-.4)/.4;else if(Q.ph==='intro'&&state==='play')a=Math.max(0,1-Q.pt/.35);
@@ -13776,7 +13776,11 @@ function papaWrap(f,warunek){if(typeof f!=='function'||f._pw)return f;const w=fu
     const M=maskOf(cv);M.x.setTransform(1,0,0,1,0,0);_diP.call(M.x,PMK.L,0,0);M.d=1;M.t=performance.now();PMK.n=(PMK.n||0)+1;
     if(r instanceof HTMLCanvasElement)r._pope=1;return r};w._pw=1;return w}
 function papa19(f){return f()}
-for(const n of ['lolek','lolekJ','lolek10','karol14','lolekKid','pope16','pope20','lolekWalk','lolekRoll','lolekLose3','lolekY3','lolekS3','kPope','graczRys','walkaRysPapiez','kPopeDoll','kPlayerDraw','kSprGracza','popeHD','priest12','lie9','papa19']){
+/* poziom 8: kadr bramki jest powiększany po narysowaniu, więc maskę papieża trzeba powiększyć tak samo */
+function nisZoomMask(sx,sy,sw,sh){if(!nisOn()||!PMK.d)return;if(!PMK.z){PMK.z=document.createElement('canvas');PMK.z.width=W;PMK.z.height=H;PMK.zx=PMK.z.getContext('2d')}
+  PMK.zx.setTransform(1,0,0,1,0,0);PMK.zx.clearRect(0,0,W,H);_diP.call(PMK.zx,PMK.c,0,0);
+  PMK.x.setTransform(1,0,0,1,0,0);PMK.x.clearRect(0,0,W,H);PMK.x.imageSmoothingEnabled=false;_diP.call(PMK.x,PMK.z,sx,sy,sw,sh,0,0,W,H)}
+for(const n of ['lolek','lolekJ','lolek10','karol14','lolekKid','pope16','pope20','lolekWalk','lolekRoll','lolekLose3','lolekY3','lolekS3','kPope','graczRys','walkaRysPapiez','kPopeDoll','kPlayerDraw','kSprGracza','popeHD','priest12','lie9','papa19','keeper8']){
   try{const f=(0,eval)(n);if(typeof f==='function')(0,eval)(n+'=papaWrap('+n+')')}catch(e){}}
 try{skier4=papaWrap(skier4,function(x,y,a,p,pal){return pal===PAL4[3]})}catch(e){}
 try{man7=papaWrap(man7,function(x,y,d,pal){return pal===PAL7.lolek})}catch(e){}
