@@ -6408,7 +6408,7 @@ function lose19(){const Q=L19;box(34,34,252,122,'rgba(36,24,16,.94)');
   text('CZAS MINĄŁ!',W/2,48,11,'#ff8a7a');text('Na obejście jeziora masz '+fmt20(C19.LIM),W/2,66,6.5,'#fff');
   if(ready()){button(LOSE_AGAIN,'Spróbuj ponownie',true);button(LOSE_MENU,'Menu')}
   text('Ślady Chrystusa: '+Q.i+' / '+(P19.F.length-1),W/2,114,6.5,'#cbd5ee');text('Wpadki: '+Q.falls,W/2,130,6.5,'#cbd5ee')}
-function down19(p){if(p.y>=0&&p.y<=13&&p.x<=22){toHub();return}press19()}
+function down19(p){if(p.y>=0&&p.y<=13&&p.x<=22){toHub();return}if(state==='play'&&p.y>=0&&p.y<=13&&p.x>=21&&p.x<=53){reset19();sfx.click();return}press19()}
 function key19(code){if(code==='Escape'){toHub();return}if(['Space','Enter','ArrowUp','ArrowRight','KeyW','KeyD'].includes(code))press19()}
 /* --- rysowanie --- */
 function foot19(x,y,ang,side,fill,edge){const c=Math.cos(ang),s=Math.sin(ang),X=Math.round(x),Y=Math.round(y),M=[];
@@ -6549,7 +6549,8 @@ function hud19(){const Q=L19;if(!Q)return;
   v.setTransform(S,0,0,S,OX,OY);
   box(0,0,W,12,'rgba(24,14,8,.6)');
   {box(2,1,16,10,'#5a4030');frame(2,1,16,10,'#e8d4b0');const P=(x,y)=>box(x,y,1,1,'#e8eef8');for(let k=0;k<4;k++){P(6+k,6-k);P(6+k,5+k)}for(let x=7;x<=14;x++){P(x,5);P(x,6)}}
-  {const left=C19.LIM+1-Q.time;text(fmt20(Q.time),70,6,7,left<30&&(left>10||Math.floor(t*4)%2)?'#ff6a5a':'#ffe66b')}
+  box(21,1,31,10,'#5a4030');frame(21,1,31,10,'#e8d4b0');text('RESTART',36.5,6,4.6,'#f4ead4');
+  {const left=C19.LIM+1-Q.time;text(fmt20(Q.time),77,6,7,left<30&&(left>10||Math.floor(t*4)%2)?'#ff6a5a':'#ffe66b')}
   text('ŚLADY CHRYSTUSA '+Q.i+' / '+(P19.F.length-1),166,6,6.2,'#f4ead4');
   text('WPADKI '+Q.falls,W-4,6,6,Q.falls?'#ff9a7a':'#cbd5ee','right');
   mini19();
