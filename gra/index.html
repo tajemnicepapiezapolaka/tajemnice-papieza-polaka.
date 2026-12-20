@@ -11310,9 +11310,11 @@ function betLbSet(on){if(on){if(BET_LBSAVE)return;BET_LBSAVE=BET_LBS.map(a=>a.sl
   else if(BET_LBSAVE){BET_LBS.forEach((a,i)=>a.splice(0,a.length,...BET_LBSAVE[i]));BET_LBSAVE=null}}
 const BET_LQ={6:()=>L6,7:()=>L7,9:()=>L9,10:()=>L10,11:()=>L11,12:()=>L12,13:()=>L13,14:()=>L14,15:()=>L15,16:()=>L16,17:()=>L17};
 function betLostNow(){const f=BET_LQ[lvl];try{return !!(f&&f().lost)}catch(e){return false}}
+let BET_NOHIDE=0;
+{const _h8=hud8;hud8=function(){BET_NOHIDE=1;try{_h8()}finally{BET_NOHIDE=0}}}
 function betLock(){return BETRUN!==null&&!KW&&lvl===BETRUN&&state!=='hub'}
 function betRects(){return [{x:0,y:0,w:54,h:13},BAG,BAG4]}
-function betHid(x,y,w,h){for(const r of betRects())if(x>=r.x-1&&y>=r.y-1&&x+w<=r.x+r.w+1&&y+h<=r.y+r.h+1)return true;return false}
+function betHid(x,y,w,h){if(BET_NOHIDE)return false;for(const r of betRects())if(x>=r.x-1&&y>=r.y-1&&x+w<=r.x+r.w+1&&y+h<=r.y+r.h+1)return true;return false}
 function betBack(){kzTick();BETRUN=null;betLbSet(false);BET_OK=1;try{toHub()}finally{BET_OK=0}KAS_QUIET=1;kwStart();kwIdz('kasyno');KAS.tab='zaklady'}
 {const _th=toHub;toHub=function(){if(betLock()&&!BET_OK){if(state==='win'||state==='lose'||betLostNow())betBack();return}_th()}}
 {const _st=start;start=function(){if(betLock()&&(state==='win'||state==='lose'))return;_st()}}
