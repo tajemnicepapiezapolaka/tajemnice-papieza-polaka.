@@ -15153,9 +15153,19 @@ function runaOkno(){const K=KW,R=K.runaW;if(!R)return;const L=runaBronie(),w=236
 const GOD_KILL={x:118,y:2,w:84,h:11};
 {const _h=bossHud;bossHud=function(){_h();try{const A=ARENA;if(typeof GOD!=='undefined'&&GOD&&A&&A.boss&&!A.koniec&&!A.intro&&A.d&&A.d.dead<=0){const b=GOD_KILL;
   box(b.x-1,b.y-1,b.w+2,b.h+2,'#0a0204');box(b.x,b.y,b.w,b.h,'#7a1f1a');box(b.x,b.y,b.w,1,'#ff6a5a');text('GOD: ZABIJ BOSSA',b.x+b.w/2,b.y+b.h/2+.3,3.8,'#ffd23f','center','#1a0202')}}catch(e){}}}
-{const _d=arenaDown;arenaDown=function(p,e){const A=ARENA;if(typeof GOD!=='undefined'&&GOD&&A&&A.boss&&!A.koniec&&!A.intro&&A.d&&A.d.dead<=0&&inside(p,GOD_KILL)){bossSmierc();sfx.click();return}return _d(p,e)}}
+{const _d=arenaDown;arenaDown=function(p,e){const A=ARENA;if(typeof GOD!=='undefined'&&GOD&&A&&A.boss&&!A.koniec&&!A.intro&&A.d&&A.d.dead<=0&&inside(p,GOD_KILL)){A.godKill=1;bossSmierc();sfx.click();return}return _d(p,e)}}
 /* runa mieni się sama — bez ogólnego połysku legendarnych */
 {const _b=kIkB;kIkB=function(i,x,y,sc,al,sd){if(i&&i.id==='runa'){ikonka(runaIkona(),x,y,sc,al);return}return _b(i,x,y,sc,al,sd)}}
+/* nagroda 500 JP za każdy pobity rekord czasu z bossem; zabicie przyciskiem boga nie rusza rekordów */
+const REK_NAGRODA=500;
+{const _w=bossWygrana;bossWygrana=function(){const A=ARENA,st=BREK.get('boss-rekord'),sn=BREK.get('boss-rekord-nagi'),god=!!(A&&A.godKill);
+  const r=_w.apply(this,arguments);try{const K=A&&A.koniec;if(!K)return r;
+    if(god){if(st==null)BREK.del?BREK.del('boss-rekord'):BREK.set('boss-rekord',null);else BREK.set('boss-rekord',st);
+      if(A.nagi){if(sn==null)BREK.del?BREK.del('boss-rekord-nagi'):BREK.set('boss-rekord-nagi',null);else BREK.set('boss-rekord-nagi',sn)}K.nowy=K.nowyN=false;K.god=1;return r}
+    if(K.nowy&&st!=null){const f=()=>{RPG.bonus=(RPG.bonus||0)+REK_NAGRODA;rpgZapisz()};if(typeof statyCtx==='function')statyCtx('rekord bossa',f);else f();K.rekJP=REK_NAGRODA;sfx.coin&&sfx.coin()}}catch(e){console.error(e)}return r}}
+{const _o=bossOverlay;bossOverlay=function(){_o();try{const A=ARENA,K=A&&A.koniec;if(!K||!K.wyg||A.pauza)return;v.globalAlpha=Math.min(1,K.t*2);
+  if(K.rekJP){const p=.5+.5*Math.sin(t*5);text('+'+K.rekJP+' JP za pobity rekord!',160,A.nagi?106:97,5.5,p>.5?'#ffe66b':'#ffd23f')}
+  else if(K.god)text('Tryb boga: rekord nie liczy się',160,A.nagi?106:97,4.5,'#9aa');v.globalAlpha=1}catch(e){}}}
 /* ===== WYJŚCIE Z GRY (tylko wersja na komputer): Esc na mapie regionu lub Kwatery ===== */
 (()=>{
   const APP=()=>location.protocol==='gra:'||window.__APP;
