@@ -15166,6 +15166,57 @@ const REK_NAGRODA=500;
 {const _o=bossOverlay;bossOverlay=function(){_o();try{const A=ARENA,K=A&&A.koniec;if(!K||!K.wyg||A.pauza)return;v.globalAlpha=Math.min(1,K.t*2);
   if(K.rekJP){const p=.5+.5*Math.sin(t*5);text('+'+K.rekJP+' JP za pobity rekord!',160,A.nagi?106:97,5.5,p>.5?'#ffe66b':'#ffd23f')}
   else if(K.god)text('Tryb boga: rekord nie liczy się',160,A.nagi?106:97,4.5,'#9aa');v.globalAlpha=1}catch(e){}}}
+/* ---------- aura zaklętej broni: czerwona poświata + żółte iskry (Kwatera, studnia, walka) ---------- */
+const RA={P:6,wc:null,wq:null,ac:null,aq:null,pts:[]};
+function raHash(a,b){let h=(a*374761393+b*668265263)|0;h=(h^(h>>>13))*1274126177|0;return((h^(h>>>16))>>>0)/4294967296}
+function raMa(o){return !!(o&&o.wp&&o.wp.id&&!o.noWp&&RPG&&RPG.runy&&RPG.runy[o.wp.id])}
+const RA_C=new Map();
+function raPrep(dir,fr,mv,o){const P=RA.P,W2=HW+P*2,H2=HH+P*2;
+  if(!RA.ac){RA.ac=document.createElement('canvas');RA.ac.width=W2;RA.ac.height=H2;RA.aq=RA.ac.getContext('2d')}
+  const key=[dir,fr,mv?1:0,o.wp.id,o.wp.k,o.ride?1:0,o.wpOnly?1:0].join('|');let E=RA_C.get(key);
+  if(!E){if(RA_C.size>160)RA_C.clear();const c=popeHD(dir,fr,mv,Object.assign({},o,{wpOnly:1})),wc=document.createElement('canvas');wc.width=W2;wc.height=H2;const wq=wc.getContext('2d',{willReadFrequently:true});wq.drawImage(c,P,P);
+    const d=wq.getImageData(0,0,W2,H2).data,pts=[];for(let i=3,n=0;i<d.length;i+=4,n++)if(d[i]>40&&(n&1)===0)pts.push(n);
+    const mk=(R,col)=>{const k=document.createElement('canvas');k.width=W2;k.height=H2;const q=k.getContext('2d');for(let dy=-R;dy<=R;dy++)for(let dx=-R;dx<=R;dx++)if(dx*dx+dy*dy<=R*R+1)q.drawImage(wc,dx,dy);q.globalCompositeOperation='source-in';q.fillStyle=col;q.fillRect(0,0,W2,H2);return k};
+    E=pts.length?{pts,a:mk(5,'#a80c0a'),b:mk(3,'#e8200f'),c:mk(1,'#ff4a2a')}:{pts};RA_C.set(key,E)}
+  if(!E.pts.length)return false;const aq=RA.aq,pts=E.pts,T=performance.now()/1000,pu=.5+.5*Math.sin(T*3.2);
+  aq.clearRect(0,0,W2,H2);aq.globalAlpha=.26+.14*pu;aq.drawImage(E.a,0,0);aq.globalAlpha=.4+.18*pu;aq.drawImage(E.b,0,0);aq.globalAlpha=.5+.2*pu;aq.drawImage(E.c,0,0);
+  const N=14;for(let i=0;i<N;i++){const ph=T*.9+i/N,cyc=Math.floor(ph),u=ph-cyc,n=pts[Math.floor(raHash(i,cyc)*pts.length)],px=n%W2,py=Math.floor(n/W2);
+    const x=Math.round(px+Math.sin(u*6+i)*1.5),y=Math.round(py-u*12),al=u<.15?u/.15:1-(u-.15)/.85;
+    aq.globalAlpha=Math.max(0,al);aq.fillStyle=u<.4?'#fff6a0':'#ffd23f';aq.fillRect(x,y,2,2);if(i%3===0&&u<.5){aq.fillRect(x-1,y+1,1,1);aq.fillRect(x+2,y,1,1)}}
+  aq.globalAlpha=1;return true}
+{const _p=kPope;kPope=function(x,y,dir,fr,mv,o){o=o||kOutfit();
+  if(raMa(o)){try{const xx=Math.round(x),yy=Math.round(y),f2=mv?Math.floor(fr*4)/4:0;
+    if(raPrep(dir,f2,mv,o)){const T=g.getTransform(),sc=T.a/3,P=RA.P,X=Math.round(T.a*xx+T.e)-Math.round((HFX+P)*sc),Y=Math.round(T.d*yy+T.f)-Math.round((HFY+P)*sc);
+      g.save();g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;g.drawImage(RA.ac,X,Y,Math.round((HW+P*2)*sc),Math.round((HH+P*2)*sc));g.restore()}}catch(e){}}
+  return _p(x,y,dir,fr,mv,o)}}
+/* walka (trening i boss): poświata wzdłuż broni w dłoni */
+let RA_GR=0;
+{const _g=graczRys;graczRys=function(){const A=ARENA;RA_GR=!!(A&&RPG.runy&&RPG.runy[A.bron]);try{return _g.apply(this,arguments)}finally{RA_GR=0}}}
+{const _b=bronRys;bronRys=function(x,y,k,ang,dir,rz){if(!RA_GR)return _b.apply(this,arguments);
+  const c=Math.cos(ang)*dir,s=Math.sin(ang),L={pastoral:20,miecz:15,ciupaga:16,dzida:27,dzwon:15,rozaniec:22}[k]||18,T=performance.now()/1000,pu=.5+.5*Math.sin(T*3.2);
+  const x0=x-c*3,y0=y-s*3,x1=x+c*(L+(k==='dzida'?6:2)),y1=y+s*(L+(k==='dzida'?6:2)),n=Math.ceil(Math.hypot(x1-x0,y1-y0)/2);
+  g.save();g.globalAlpha=.16+.1*pu;for(let i=0;i<=n;i++){const q=i/n;disc(Math.round(x0+(x1-x0)*q),Math.round(y0+(y1-y0)*q),4,4,'#b0100c')}
+  g.globalAlpha=.3+.15*pu;for(let i=0;i<=n;i++){const q=i/n;disc(Math.round(x0+(x1-x0)*q),Math.round(y0+(y1-y0)*q),2,2,'#ff2a14')}g.restore();
+  _b.apply(this,arguments);
+  g.save();for(let i=0;i<8;i++){const ph=T*1.1+i/8,cyc=Math.floor(ph),u=ph-cyc,q=raHash(i,cyc),px=x0+(x1-x0)*q+Math.sin(u*6+i)*1.5,py=y0+(y1-y0)*q-u*10;
+    g.globalAlpha=Math.max(0,u<.15?u/.15:1-(u-.15)/.85);r(Math.round(px),Math.round(py),1,1,u<.4?'#fff6a0':'#ffd23f')}g.restore()}}
+
+/* walka w grafice HD: poświata wokół obrazka broni */
+const RA_AU={};
+function raAura(id,im){if(RA_AU[id])return RA_AU[id];const P=4,w=im.width+P*2,h=im.height+P*2,mk=(R,col)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const q=c.getContext('2d');
+    for(let dy=-R;dy<=R;dy++)for(let dx=-R;dx<=R;dx++)if(dx*dx+dy*dy<=R*R+1)q.drawImage(im,P+dx,P+dy);q.globalCompositeOperation='source-in';q.fillStyle=col;q.fillRect(0,0,w,h);return c};
+  return RA_AU[id]={P,a:mk(4,'#a80c0a'),b:mk(2,'#e8200f'),c:mk(1,'#ff4a2a')}}
+{const _a=arenaHD;arenaHD=function(){const A=ARENA,h=A&&A.hd;
+  try{if(h&&!h.dead&&!h.rzut&&RPG.runy&&RPG.runy[A.bron]){const id=A.bron,m=KHM('W_'+id),im=khi('W_'+id);
+    if(m&&im){const d=AK*S,f=h.f,a0=Math.atan2(m[5]-m[1],m[4]-m[0]),au=raAura(id,im),T=performance.now()/1000,pu=.5+.5*Math.sin(T*3.2),hx=h.hx*S+OX+h.sx*S,hy=h.hy*S+OY;
+      v.save();v.setTransform(1,0,0,1,0,0);v.imageSmoothingEnabled=false;
+      v.save();v.translate(hx,hy);v.scale(f,1);v.rotate(h.ang-a0);v.scale(d,d);
+      v.globalAlpha=.28+.14*pu;v.drawImage(au.a,-m[0]-au.P,-m[1]-au.P);v.globalAlpha=.42+.18*pu;v.drawImage(au.b,-m[0]-au.P,-m[1]-au.P);v.globalAlpha=.5+.2*pu;v.drawImage(au.c,-m[0]-au.P,-m[1]-au.P);v.restore();
+      v.restore()}}}catch(e){}
+  _a.apply(this,arguments);
+  try{if(h&&!h.dead&&!h.rzut&&RPG.runy&&RPG.runy[A.bron]){const id=A.bron,m=KHM('W_'+id);if(m){const d=AK*S,f=h.f,L=Math.hypot(m[4]-m[0],m[5]-m[1])*d,hx=h.hx*S+OX+h.sx*S,hy=h.hy*S+OY,ca=Math.cos(h.ang)*f,sa=Math.sin(h.ang),T=performance.now()/1000,px=Math.max(1,Math.round(d*1.6));
+    v.save();v.setTransform(1,0,0,1,0,0);for(let i=0;i<12;i++){const ph=T*1.1+i/12,cyc=Math.floor(ph),u=ph-cyc,q=.1+raHash(i,cyc)*.95,x=hx+ca*L*q+Math.sin(u*6+i)*3*d,y=hy+sa*L*q-u*14*d;
+      v.globalAlpha=Math.max(0,u<.15?u/.15:1-(u-.15)/.85);v.fillStyle=u<.4?'#fff6a0':'#ffd23f';v.fillRect(Math.round(x),Math.round(y),px,px)}v.restore()}}}catch(e){}}}
 /* ===== WYJŚCIE Z GRY (tylko wersja na komputer): Esc na mapie regionu lub Kwatery ===== */
 (()=>{
   const APP=()=>location.protocol==='gra:'||window.__APP;
