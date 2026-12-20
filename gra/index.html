@@ -12156,6 +12156,7 @@ function kwEkwip(){naglowek('Ekwipunek');const P=postac();if(KW.ekSc==null)KW.ek
     {const DF=opisFit(S_.o+(S_.u?' ('+S_.u+')':''),120,25.5,1.37,3.8);DF.L.forEach((l,j)=>text(l,190,DY+22+j*DF.st,DF.sz,'#2a1a0c','left','none'))}
     if(S_.typ!=='krem'&&S_.typ!=='inne'){const nos=kEkNaSobie(S_),lab=S_.typ==='nis'?(nos?'Zgaś':'Odpal'):S_.typ==='kon'?(nos?'Zsiądź':'Dosiądź'):S_.typ==='umiej'?(nos?'Zdejmij':'Przypisz'):jestBron(S_)?(nos?'Zdejmij':'Weź'):(nos?'Zdejmij':'Załóż');
       przycisk(154,DY+36,34,9,lab,()=>kEkAkcja(S_),nos?'cz':'zl',3.8)}
+    else if(S_.id==='runa'){przycisk(154,DY+36,34,9,'Użyj',()=>runaUzyj(),'zl',3.8)}
     else if(S_.typ==='inne')text(S_.junk?'Wartość: '+Math.floor(S_.cena*.65)+' JP (1 szt.)':'Masz: '+skrIle(S_)+' szt.',154,DY+40.5,3.8,'#2a1a0c','left','none');else text('Masz: '+P.krem,171,DY+40,4,'#2a1a0c','center','none')}}
 function kEkSlotOk(k,i){if(k==='krem')return false;if(k==='skQ'||k==='skE')return i.typ==='umiej';if(i.typ==='umiej')return false;return k==='bron'?jestBron(i):i.typ===k}
 function kEkDrop(k,i){if(k==='skQ'||k==='skE'){if(RPG[k]!==i.id)kSkSlot(i,k);else sfx.click();return}
@@ -12356,19 +12357,23 @@ function kQuestLog(K,LL,RR,T0,BB,CX){K.qSeen=1;const w=230,h=132,x=Math.round(CX
   K.hits.push({x:-999,y:-999,w:3000,h:3000,f:()=>{K.qlog=false;sfx.click()}});
   box(-999,-999,3000,3000,'rgba(8,5,3,.62)');K.hits.push({x,y,w,h,f:()=>{}});kDrewno(x,y,w,h,true);kPerg(x+4,y+14,w-8,h-32);
   text('ZADANIA',x+w/2,y+8,5.5,'#ffe9b0');
-  const L=[];Object.keys(RPG.qz||{}).filter(k=>KQUEST[k]&&RPG.qz[k]!==2).forEach(k=>L.push({n:KQUEST[k].n,o:KQUEST[k].o,c:KQUEST[k].c.map(([s,f])=>[s,!!f()]),done:RPG.qz[k]===2}));
+  const L=[];Object.keys(RPG.qz||{}).filter(k=>KQUEST[k]&&RPG.qz[k]!==2).sort((a,b)=>(KQUEST[b].main?1:0)-(KQUEST[a].main?1:0)).forEach(k=>L.push({n:KQUEST[k].n,o:KQUEST[k].o,c:KQUEST[k].c.map(([s,f])=>[s,!!f()]),done:RPG.qz[k]===2,main:KQUEST[k].main,rwt:k==='komunizm'?'Nagroda: '+RUNA_NAGRODA+' JP i Magiczna runa':null}));
   try{kqAll().filter(n=>n.st>=1).forEach(n=>{const T=kqText(n);L.push({n:T.t,o:T.o,c:T.c,done:n.st===2,rw:n.rw,lv:n.ls?n.ls.slice():(n.l?[n.l]:[])})})}catch(e){}
   if(K.bsel>=L.length)K.bsel=0;
-  L.slice(0,8).forEach((e,i)=>przycisk(x+8,y+18+i*13,70,12,e.n.length>15?e.n.slice(0,14)+'.':e.n,()=>{K.bsel=i;sfx.click()},K.bsel===i?'wyb':'ok',4));
+  L.slice(0,8).forEach((e,i)=>{const by=y+18+i*13;if(e.main){const on=K.bsel===i,p=.5+.5*Math.sin(t*3);przycisk(x+8,by,70,12,'',()=>{K.bsel=i;sfx.click()},on?'wyb':'cz',4);
+      box(x+8,by,70,1,'rgba(255,220,120,'+(.4+.4*p).toFixed(2)+')');star(x+14,by+6,7,true);text(e.n,x+46,by+6.3,fitZ(e.n,54,4),on?'#fff0a8':'#ffd23f','center')}
+    else przycisk(x+8,by,70,12,e.n.length>15?e.n.slice(0,14)+'.':e.n,()=>{K.bsel=i;sfx.click()},K.bsel===i?'wyb':'ok',4)});
   box(x+82,y+18,1,h-40,'#8a6a42');
   const Qd=L[K.bsel];
-  if(Qd){text(Qd.n+(Qd.done?(Qd.rw?' (gotowe)':' (ukończone)'):''),x+88,y+22,4.8,'#4a2a0a','left','none');
-    const ol=zawin(Qd.o,w-96,4.2);ol.forEach((l,j)=>text(l,x+88,y+31+j*6.4,4.2,'#2a1a0c','left','none'));
-    const y0=y+31+ol.length*6.4+4;text('Cele:',x+88,y0,4.5,'#4a2a0a','left','none');
+  if(Qd){const mo=Qd.main?6:0;if(Qd.main){star(x+91,y+20,6,true);text('ZADANIE GŁÓWNE',x+96,y+20.3,3.6,'#a01a10','left','none')}
+    text(Qd.n+(Qd.done?(Qd.rw?' (gotowe)':' (ukończone)'):''),x+88,y+22+mo,4.8,Qd.main?'#8a1a10':'#4a2a0a','left','none');
+    const ol=zawin(Qd.o,w-96,4.2);ol.forEach((l,j)=>text(l,x+88,y+31+mo+j*6.4,4.2,'#2a1a0c','left','none'));
+    const y0=y+31+mo+ol.length*6.4+4;text('Cele:',x+88,y0,4.5,'#4a2a0a','left','none');
     Qd.c.forEach(([s,ok],j)=>{const yy=y0+8+j*8;box(x+88,yy-3,6,6,'#2a1a0c');box(x+89,yy-2,4,4,ok?'#58a04c':'#cdbb92');text(s,x+98,yy,4,ok?'#2f5a2c':'#2a1a0c','left','none')});
     if(Qd.lv&&Qd.lv.length&&!Qd.done){const kon=typeof kMaKonia==='function'&&kMaKonia(),yy=y+h-42;
       if(kon){Qd.lv.forEach((l,j)=>przycisk(x+88+j*44,yy,Qd.lv.length>1?42:62,10,Qd.lv.length>1?'Jedź: '+l:'Jedź na poziom',()=>{K.qlog=false;kJedz(l)},'zl',3.8))}
       else text('Szybka podróż: wymaga konia',x+88,yy+6,3.8,'#8a2a22','left','none')}
+    if(Qd.rwt)text(Qd.rwt,x+88,y+h-24,4,'#6a3a08','left','none');
     if(Qd.rw)text(Qd.done?'Odbierz nagrodę na tablicy: '+Qd.rw+' JP':'Nagroda: '+Qd.rw+' JP',x+88,y+h-24,4,'#6a3a08','left','none')}
   przycisk(x+w-52,y+h-15,46,12,'Zamknij',()=>{K.qlog=false;sfx.click()},'ok',4.5)}
 /* dziennik zadań na mapie Kwatery także bez piekarza (same zlecenia z tablicy) */
@@ -14935,7 +14940,7 @@ const anPr=(a,b)=>b>0?Math.round(a/b*100)+'%':'—';
 const anST=()=>window.GSTAT||{};
 const AN_MIEJSCA={'gwiazdki':'Gwiazdki','nagrody za poziomy':'Nagrody','zlecenia':'Zlecenia','kw:kasyno':'Kasyno','kw:lombard':'Lombard','kw:sklep':'Sklep','kw:kaplica':'Kaplica',
   'kw:mag':'Pracownia maga','kw:piekarz':'Piekarnia','kw:piek':'Piekarnia','kw:stadnina':'Stadnina','kw:biblioteka':'Szemrany domek','kw:studnia':'Studnia','kw:tablica':'Tablica zleceń',
-  'kw:ekwip':'Ekwipunek','kw:mapa':'Dominik','mapa':'Mapa regionu','poziom':'Poziomy','boss':'Boss','trening':'Ćwiczenia','kw:analityk':'Analityk'};
+  'kw:ekwip':'Ekwipunek','kw:mapa':'Dominik','mapa':'Mapa regionu','poziom':'Poziomy','boss':'Boss','trening':'Ćwiczenia','kw:analityk':'Analityk','zadanie główne':'Zadanie główne'};
 const AN_BUD={mapa:'Dziedziniec',sklep:'Sklep',kaplica:'Kaplica',lombard:'Lombard',kasyno:'Kasyno',mag:'Pracownia maga',piek:'Piekarnia',piekarz:'Piekarz',stadnina:'Stadnina',studnia:'Studnia',
   tablica:'Tablica zleceń',biblioteka:'Szemrany domek',ekwip:'Ekwipunek',analityk:'Analityk'};
 const AN_KOL=['#e8b830','#5ab0e8','#d85a4a','#6ac060','#b87ae0','#e8884a','#8a8a9a','#4ad0c0'];
@@ -15056,6 +15061,99 @@ function kwAnalityk(){naglowek('Analityk');kNpcEkran('analityk');panelPrawy(88,2
   try{[anOgolne,anPoziomy,anWalka,anPieniadze,anInne][ANS.tab]()}catch(e){text('Liczę...',202,100,5,'#ffe9b0')}}
 {const _h=kwHud;kwHud=function(){if(KW&&KW.s==='analityk'){TSH='#0a0604';try{v.setTransform(S,0,0,S,OX,OY);KW.hits=[];kwAnalityk();
     if(KW.msgT>0){const w=Math.max(150,szer(KW.msg,5)+18),y=171;box(160-w/2-1,y-8,w+2,16,'#0e0805');kDrewno(160-w/2,y-7,w,14,true);text(KW.msg,160,y,5,KW.msgC)}}finally{TSH='#101528'}return}_h()}}
+/* ===== ZADANIE GŁÓWNE „Pokonaj komunizm” + MAGICZNA RUNA (wprawiana w broń) + przycisk boga w walce z bossem ===== */
+KQUEST.komunizm={n:'Pokonaj komunizm',main:1,
+  o:'Komunizm wciąż trzyma kraj w żelaznym uścisku. Przygotuj się w Kwaterze: zdobądź broń i ekwipunek, a potem stań do walki z Widmem Komunizmu.',
+  get c(){return[['Pokonaj Widmo Komunizmu',()=>RPG.qz&&RPG.qz.komunizm===2]]}};
+const RUNA_NAGRODA=4500,RUNA_L=2,RUNA_M=3;
+RZECZY.push(P_('runa','inne',3,'Magiczna runa',0,'Nagroda za pokonanie komunizmu. Użyj, aby na stałe wprawić ją w wybraną broń: +'+RUNA_L+' obrażeń lekkiego i +'+RUNA_M+' mocnego ciosu.',{nosklep:1,fab:1}));
+const bossJuzPokonany=()=>{try{return (BREK.get('boss-pokonany')||0)>0}catch(e){return false}};
+/* zadanie pojawia się przy wejściu do Kwatery (także w starszych zapisach) */
+{const _s=kwStart;kwStart=function(){_s();try{RPG.qz=RPG.qz||{};if(!RPG.qz.komunizm){RPG.qz.komunizm=1;rpgZapisz();if(KW)KW.qSeen=0;if(bossJuzPokonany())RUNA.zaleg=t+2.4}}catch(e){}}}
+const RUNA={zaleg:0,info:0};
+function runaUkoncz(){if(!RPG.qz||RPG.qz.komunizm===2)return;
+  const f=()=>{RPG.qz.komunizm=2;RPG.bonus=(RPG.bonus||0)+RUNA_NAGRODA;RPG.mam.runa=(skrIle(rzecz('runa'))||0)+1;rpgZapisz()};
+  if(typeof statyCtx==='function')statyCtx('zadanie główne',f);else f();RUNA.info=1}
+function runaInfo(){if(!RUNA.info||!KW||KW.s!=='mapa'||(typeof ARENA!=='undefined'&&ARENA))return;RUNA.info=0;kwInfo('Zadanie główne ukończone! +'+RUNA_NAGRODA+' JP i Magiczna runa','#ffd23f');KW.msgT=4.5}
+{const _w=bossWygrana;bossWygrana=function(){const r=_w.apply(this,arguments);try{runaUkoncz()}catch(e){}return r}}
+{const _u=kmUpd;kmUpd=function(dt){_u(dt);if(RUNA.zaleg&&t>=RUNA.zaleg){RUNA.zaleg=0;runaUkoncz()}runaInfo()}}
+
+/* ---------- ikona runy: rozżarzony kamień z żółtym sierpem i młotem, w złotych płomieniach; mieni się ---------- */
+const RUNA_SYM=['...##..##....','..###....#...','.###......#..','###.......##.','.#.##.....##.','....##....##.','.....##...##.','......##.##..','.......###...','.....####....','....###..#...','..##......#..','.##........#.'];
+const RUNA_IK=[];
+function runaKlatka(k){const N=8,ph=k/N*Math.PI*2;return kcan(28,28,()=>{
+  const cx=14,cy=14,rx=7.3,ry=8.7,an=-.32,ca=Math.cos(an),sa=Math.sin(an);
+  const wn=(x,y)=>{const dx=x+.5-cx,dy=y+.5-cy,u=(dx*ca+dy*sa)/rx,w=(-dx*sa+dy*ca)/ry;return u*u+w*w};
+  /* płomienie dookoła */
+  for(let i=0;i<14;i++){const a=i/14*Math.PI*2+.2,fl=.5+.5*Math.sin(ph*2+i*1.7),L=1+Math.round(fl*2)+(i%3===0?1:0);
+    for(let j=0;j<L;j++){const rr=1.1+(j+1)/(rx+1.2),x=Math.round(cx+Math.cos(a)*(rx+1.5+j)*1.02+Math.sin(ph+i)*.6),y=Math.round(cy+Math.sin(a)*(ry+1.2+j*.9));
+      if(x<2||x>25||y<2||y>25)continue;r(x,y,1,1,j===L-1?'#ffd060':j>1?'#f0a020':'#d86010')}}
+  /* kamień */
+  for(let y=0;y<28;y++)for(let x=0;x<28;x++){const q=wn(x,y);if(q>1)continue;
+    const n=Math.sin(x*1.9+y*2.7)*Math.sin(x*.7-y*1.3+1.5),gl=.5+.5*Math.sin(ph-(x+y)*.35);
+    let c=q>.78?'#7a1008':n>.45?'#e8481e':n<-.5?'#9a180c':'#c82a14';
+    if(q<.78&&gl>.86&&n>-.2)c='#ff7a3a';if(q>.62&&q<.78&&(x+y)%5===0)c='#5a0a04';r(x,y,1,1,c)}
+  /* złota krawędź od góry i prawej */
+  for(let y=0;y<28;y++)for(let x=0;x<28;x++){const q=wn(x,y),dx=x-cx,dy=y-cy;if(q>.86&&q<=1.0&&(dy-dx)>4){const g2=.5+.5*Math.sin(ph*1.5+x*.6);r(x,y,1,1,g2>.5?'#ffd23f':'#e8a020')}}
+  /* sierp i młot */
+  const ox=8,oy=7,pu=.75+.25*Math.sin(ph);
+  RUNA_SYM.forEach((row,y)=>{for(let x=0;x<row.length;x++)if(row[x]==='#'){r(ox+x,oy+y+1,1,1,'#7a3008');}});
+  RUNA_SYM.forEach((row,y)=>{for(let x=0;x<row.length;x++)if(row[x]==='#'){r(ox+x,oy+y,1,1,pu>.9&&(x+y)%3===0?'#fff6b0':'#ffd23f')}});
+  /* iskry */
+  for(let i=0;i<3;i++){const a=ph+i*2.1,x=Math.round(cx+Math.cos(a)*11),y=Math.round(cy+Math.sin(a*1.3)*11);if(x>=2&&x<26&&y>=2&&y<26)r(x,y,1,1,'#fff2a0')}})}
+function runaIkona(){if(!RUNA_IK.length)for(let k=0;k<8;k++)RUNA_IK.push(runaKlatka(k));return RUNA_IK[Math.floor(performance.now()/110)%8]}
+{const _i=ikonaRz;ikonaRz=function(i){if(i&&i.id==='runa')return runaIkona();
+  const c=_i(i);if(i&&RPG&&RPG.runy&&RPG.runy[i.id]&&jestBron(i))return runaNaBroni(c);return c}}
+/* znaczek runy w rogu miniatury broni */
+const RUNA_BR=new WeakMap();
+function runaNaBroni(c){const f=Math.floor(performance.now()/160)%8;let L=RUNA_BR.get(c);if(!L){L=[];RUNA_BR.set(c,L)}if(L[f])return L[f];
+  const W=c.width,H=c.height,lw=c.lw||W,s=W/lw,o=document.createElement('canvas');o.width=W;o.height=H;const x=o.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(c,0,0);
+  if(!RUNA_IK.length)runaIkona();const sz=Math.round(11*s);x.drawImage(RUNA_IK[f],W-sz,H-sz,sz,sz);
+  o.lw=c.lw;o.lh=c.lh;o.hi=c.hi;o.px=c.px;L[f]=o;return o}
+/* opis broni z runą */
+function runaOpisy(){const f=x=>(Math.round(x*10)/10+'').replace('.',',');
+  for(const I of RZECZY){if(I._ro!=null){I.o=I._ro;}if(!(RPG&&RPG.runy&&RPG.runy[I.id])||!jestBron(I))continue;if(I._ro==null)I._ro=I.o;
+    I.o=I._ro.replace(/^Lekki ([\d,]+), mocny ([\d,]+)/,(m,a,b)=>'Lekki '+f(parseFloat(a.replace(',','.'))+RUNA_L)+', mocny '+f(parseFloat(b.replace(',','.'))+RUNA_M))+' Wprawiona magiczna runa: +'+RUNA_L+' lekki, +'+RUNA_M+' mocny cios.'}}
+try{runaOpisy()}catch(e){}
+{const _w=kwStart;kwStart=function(){_w();try{runaOpisy()}catch(e){}}}
+/* obrażenia w walce */
+{const _r=arenaReset;arenaReset=function(){const r=_r.apply(this,arguments);try{const A=ARENA;if(A&&RPG.runy&&RPG.runy[A.bron]){A.W.l+=RUNA_L;A.W.m+=RUNA_M}}catch(e){}return r}}
+
+/* ---------- użycie runy: wybór broni ---------- */
+function runaBronie(){return RZECZY.filter(i=>jestBron(i)&&(RPG.mam[i.id]||i.id==='start'))}
+function runaUzyj(){if(!skrIle(rzecz('runa')))return;KW.runaW={sel:null};sfx.click()}
+function runaWpraw(i){if(!skrIle(rzecz('runa'))||(RPG.runy&&RPG.runy[i.id]))return;RPG.runy=RPG.runy||{};RPG.runy[i.id]=1;
+  const n=skrIle(rzecz('runa'))-1;if(n>0)RPG.mam.runa=n;else delete RPG.mam.runa;rpgZapisz();runaOpisy();KW.runaW=null;
+  if(KW.eks==='runa')KW.eks=i.id;sfx.perfect();kwInfo('Runa wprawiona: '+i.n,'#ffd23f')}
+function runaOkno(){const K=KW,R=K.runaW;if(!R)return;const L=runaBronie(),w=236,h=150,x=160-w/2,y=24;
+  K.hits=[];K.hits.push({x:-999,y:-999,w:3000,h:3000,f:()=>{}});
+  box(0,0,320,180,'rgba(8,5,3,.7)');kDrewno(x,y,w,h,true);kPerg(x+4,y+16,w-8,h-38,true);
+  gotyk('Magiczna runa',160,y+8,4.6,'#ffd23f','center',false);
+  if(!R.sel){text('Wybierz broń, w którą na stałe wprawisz runę:',160,y+22,3.8,'#4a2a0a','center','none');
+    L.forEach((i,n)=>{const bx=x+8+(n%4)*55,by=y+28+Math.floor(n/4)*44,ma=!!(RPG.runy&&RPG.runy[i.id]),sd=kSeed(i);
+      kSlot(bx+13,by,27,27,i.rz,false,sd);ikonka(ikonaRz(i),bx+14,by+1,.9,ma?.45:1);
+      const nl=ma?['MA JUŻ RUNĘ']:zawin(i.n,52,3.2).slice(0,2);nl.forEach((l,j)=>text(l,bx+26.5,by+31+j*4.4,fitZ(l,54,3.2),ma?'#8a2a22':'#2a1a0c','center','none'));
+      if(!ma)K.hits.push({x:bx+13,y:by,w:27,h:27,f:()=>{R.sel=i.id;sfx.click()}})});
+    if(!L.length)text('Nie masz żadnej broni.',160,y+60,4,'#8a2a22','center','none')}
+  else{const i=rzecz(R.sel);kSlot(x+12,y+24,34,34,i.rz,false,kSeed(i));ikonka(ikonaRz(i),x+13,y+25,1.15);
+    gotyk(i.n,x+54,y+30,fitZ(i.n.toUpperCase(),w-62,4.2),RZD[i.rz],'left',false);
+    zawin('Runa zostanie w tej broni na zawsze i zniknie z ekwipunku. Broń zyska +'+RUNA_L+' obrażeń lekkiego i +'+RUNA_M+' mocnego ciosu.',w-66,3.8).forEach((l,j)=>text(l,x+54,y+40+j*5.6,3.8,'#2a1a0c','left','none'));
+    text('Na pewno?',160,y+76,5,'#6a3a08','center','none');
+    przycisk(x+40,y+84,70,14,'Wpraw runę',()=>runaWpraw(i),'zl',4.5);przycisk(x+w-110,y+84,70,14,'Inna broń',()=>{R.sel=null;sfx.click()},'ok',4.5)}
+  przycisk(x+w-52,y+h-17,46,12,'Anuluj',()=>{K.runaW=null;sfx.click()},'ok',4.5)}
+{const _h=kwHud;kwHud=function(){_h();try{if(KW&&KW.s==='ekwip'&&KW.runaW){v.setTransform(S,0,0,S,OX,OY);runaOkno()}}catch(e){}}}
+{const _k=kwKey;kwKey=function(c){if(KW&&KW.runaW){if(c==='Escape'){if(KW.runaW.sel)KW.runaW.sel=null;else KW.runaW=null;sfx.click()}return}_k(c)}}
+{const _i=kwIdz;kwIdz=function(s){if(KW)KW.runaW=null;_i(s)}}
+{const _e=kEkItems;kEkItems=function(sl){const L=_e(sl);if(!sl&&RPG.mam.runa&&!L.some(i=>i.id==='runa'))L.unshift(rzecz('runa'));return L}}
+{const _a=kEkAkcja;kEkAkcja=function(i){if(i&&i.id==='runa'){runaUzyj();return}return _a(i)}}
+
+/* ---------- tryb boga: zabij bossa jednym kliknięciem ---------- */
+const GOD_KILL={x:118,y:2,w:84,h:11};
+{const _h=bossHud;bossHud=function(){_h();try{const A=ARENA;if(typeof GOD!=='undefined'&&GOD&&A&&A.boss&&!A.koniec&&!A.intro&&A.d&&A.d.dead<=0){const b=GOD_KILL;
+  box(b.x-1,b.y-1,b.w+2,b.h+2,'#0a0204');box(b.x,b.y,b.w,b.h,'#7a1f1a');box(b.x,b.y,b.w,1,'#ff6a5a');text('GOD: ZABIJ BOSSA',b.x+b.w/2,b.y+b.h/2+.3,3.8,'#ffd23f','center','#1a0202')}}catch(e){}}}
+{const _d=arenaDown;arenaDown=function(p,e){const A=ARENA;if(typeof GOD!=='undefined'&&GOD&&A&&A.boss&&!A.koniec&&!A.intro&&A.d&&A.d.dead<=0&&inside(p,GOD_KILL)){bossSmierc();sfx.click();return}return _d(p,e)}}
+/* runa mieni się sama — bez ogólnego połysku legendarnych */
+{const _b=kIkB;kIkB=function(i,x,y,sc,al,sd){if(i&&i.id==='runa'){ikonka(runaIkona(),x,y,sc,al);return}return _b(i,x,y,sc,al,sd)}}
 /* ===== WYJŚCIE Z GRY (tylko wersja na komputer): Esc na mapie regionu lub Kwatery ===== */
 (()=>{
   const APP=()=>location.protocol==='gra:'||window.__APP;
@@ -15218,6 +15316,7 @@ function kwAnalityk(){naglowek('Analityk');kNpcEkran('analityk');panelPrawy(88,2
   // zamknięcie gry przez okno Esc
   try{const c=window.close.bind(window);window.close=function(){try{ST.inne.wyjscia++;brud=1;flush()}catch(e){}return c()}}catch(e){}
   window.statyZapisz=flush;
+  window.statyCtx=(tg,f)=>{const o=ctxT;try{kasaSpr()}catch(e){}ctxT=tg;try{f()}finally{try{kasaSpr()}catch(e){}ctxT=o}};
 })();
 
 let last=performance.now();
