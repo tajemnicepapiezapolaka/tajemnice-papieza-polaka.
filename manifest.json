@@ -1,5 +1,5 @@
 {
-"wersja": 48,
+"wersja": 49,
 "pliki": {
 "an/analityk.mp3": {
 "sha256": "96fe223ee9415d545ff46e97e6f08d70baed25236d7a3114d492edc50c96e799",
@@ -366,7 +366,7 @@
 "rozmiar": 1226
 },
 "index.html": {
-"sha256": "3e5984e92344b525317e207e13ff6be8fca0a28532eac786b350df006edfb8d5",
+"sha256": "59d698fcff6c940f585244107480d3ff5d1b2bfbb7b784714075a3320819d230",
 "rozmiar": 1743795
 },
 "intro.mp3": {

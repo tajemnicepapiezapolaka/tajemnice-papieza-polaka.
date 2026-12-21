@@ -2650,7 +2650,7 @@ function win11(){
   if(ready()){button(WIN_AGAIN,'Zagraj ponownie',true);button(WIN_MENU,'Menu')}
   }
 /* ===== POZIOM 12: PIERWSZA MSZA — rytm przy ołtarzu ===== */
-const C12={STEP:.2,FALL:.95,LEAD:2.4,GAP:2,LX:[110,160,210],HY:150,TOP:40,PERF:.075,GOOD:.15,OKW:.22,PASS:.74,ST:[.78,.80,.84],
+const C12={STEP:.2,FALL:.95,LEAD:2.4,GAP:2,LX:[110,160,210],HY:150,TOP:40,PERF:.075,GOOD:.15,OKW:.22,PASS:.74,ST:[.76,.78,.80],
   PARTS:[
     {n:'WEJŚCIE',s:'3..13.21.22.1.23.....2.11.21132.1...3.1.'},
     {n:'CZYTANIE',s:'.3.23.113c2.1.2.312.121..311.y3.1132..21c311.321'},
@@ -8316,7 +8316,7 @@ const RZECZY=[
  P_('dw1','dzwon',0,'Zardzewiały Dzwon',1200,'Mocny cios ogłusza na 1 s. Raz na 15 s'),
  P_('dw2','dzwon',1,'Dzwon Rozbicia',4000,'Rozbija czerwony pancerz',{pozniej:1}),
  P_('dw3','dzwon',2,'Żółty Dzwon',9500,'Mocny cios: fala wokół za 50. Raz na 12 s'),
- P_('dw4','dzwon',3,'Serce Zygmunta',30000,'Co trzeci mocny cios ogłusza na 3 s',{q:'95% celności na Pierwszej mszy',qf:()=>odczyt('msza-rekord')>=95}),
+ P_('dw4','dzwon',3,'Serce Zygmunta',30000,'Co trzeci mocny cios ogłusza na 3 s',{q:'83% celności na Pierwszej mszy',qf:()=>odczyt('msza-rekord')>=83}),
  P_('ro1','rozaniec',0,'Różaniec z Odpustu',600,'Zasięg o 24% większy niż pastorał, rośnie z Wiarą'),
  P_('ro2','rozaniec',1,'Różaniec po Babci',2800,'Trafienia przyspieszają umiejętności',{pozniej:1}),
  P_('ro3','rozaniec',2,'Różaniec Karola Paciorka',8000,'Za każde brakujące 10% HP: +7% obrażeń'),
@@ -12208,7 +12208,7 @@ const KMET={
  9:{n:'Droga do wolności',u:'%',st:[78,83,85],cap:89,tm:120,val:()=>L9.S.blood},
  10:{n:'Zasłużona nagroda',u:' kr',st:[42,48,53],cap:58,tm:100,val:()=>L10.S.left},
  11:{n:'Seminarium',lo:1,u:' ruchów',st:[48,42,38],cap:33,tm:150,val:()=>L11.finalM},
- 12:{n:'Pierwsza msza',u:'%',st:[78,80,84],cap:96,tm:90,val:()=>Math.round(L12.acc*100)},
+ 12:{n:'Pierwsza msza',u:'%',st:[76,78,80],cap:96,tm:90,val:()=>Math.round(L12.acc*100)},
  13:{n:'Przepowiednia',u:' zdań',st:[6,7,9],cap:11,tm:120,val:()=>L13.finalN},
  14:{n:'Piotrowy tron',u:'%',st:[80,85,90],cap:94,tm:140,val:()=>L14.fin},
  15:{n:'Bliżej Pana',u:' pkt',st:[25,29,35],cap:41,tm:60,val:()=>L15.score},
