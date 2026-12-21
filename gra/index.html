@@ -12157,11 +12157,11 @@ function kwEkwip(){naglowek('Ekwipunek');const P=postac();if(KW.ekSc==null)KW.ek
   /* szczegóły */
   const S_=M.find(z=>z.id===KW.eks),DY=127;kPerg(151,DY,162,47,true);
   if(S_){kSlot(155,DY+4,30,30,S_.rz,false,kSeed(S_));ikonka(ikonaRz(S_),155+(30-28*.93)/2,DY+4+(30-28*.93)/2,.93);
-    gotyk(S_.n,190,DY+8,4,RZD[S_.rz],'left',false);text(RZ_N[S_.rz]+(S_.typ==='umiej'?' - umiejętność':''),190,DY+15,3.6,'#4a3a22','left','none');
+    gotyk(S_.n,190,DY+8,4,RZD[S_.rz],'left',false);text((S_.rzN||RZ_N[S_.rz])+(S_.typ==='umiej'?' - umiejętność':''),190,DY+15,3.6,'#4a3a22','left','none');
     {const DF=opisFit(S_.o+(S_.u?' ('+S_.u+')':''),120,25.5,1.37,3.8);DF.L.forEach((l,j)=>text(l,190,DY+22+j*DF.st,DF.sz,'#2a1a0c','left','none'))}
     if(S_.typ!=='krem'&&S_.typ!=='inne'){const nos=kEkNaSobie(S_),lab=S_.typ==='nis'?(nos?'Zgaś':'Odpal'):S_.typ==='kon'?(nos?'Zsiądź':'Dosiądź'):S_.typ==='umiej'?(nos?'Zdejmij':'Przypisz'):jestBron(S_)?(nos?'Zdejmij':'Weź'):(nos?'Zdejmij':'Załóż');
       przycisk(154,DY+36,34,9,lab,()=>kEkAkcja(S_),nos?'cz':'zl',3.8)}
-    else if(S_.id==='ministrant'){przycisk(154,DY+36,40,9,RPG.minOn?'Odeślij':'Przyzwij',()=>minToggle(),RPG.minOn?'ok':'zl',3.8)}
+    else if(S_.id==='ministrant'){przycisk(154,DY+36,34,9,RPG.minOn?'Odeślij':'Przyzwij',()=>minToggle(),RPG.minOn?'ok':'zl',3.8)}
     else if(S_.id==='runa'){przycisk(154,DY+36,34,9,'Użyj',()=>runaUzyj(),'zl',3.8)}
     else if(S_.typ==='inne')text(S_.junk?'Wartość: '+Math.floor(S_.cena*.65)+' JP (1 szt.)':'Masz: '+skrIle(S_)+' szt.',154,DY+40.5,3.8,'#2a1a0c','left','none');else text('Masz: '+P.krem,171,DY+40,4,'#2a1a0c','center','none')}}
 function kEkSlotOk(k,i){if(k==='krem')return false;if(k==='skQ'||k==='skE')return i.typ==='umiej';if(i.typ==='umiej')return false;return k==='bron'?jestBron(i):i.typ===k}
@@ -15243,7 +15243,7 @@ function golasUkoncz(){RPG.qz=RPG.qz||{};RPG.qz.golas=2;const L=[];
 /* ===== MINISTRANT: przywaniec (zadanie „Na golasa”), chodzi za papieżem po Kwaterze i w studni, pomaga w walce ===== */
 const MIN_W=28,MIN_H=48,MIN_FX=14,MIN_FY=46; /* płótno sprite'a (piksele HD), punkt stóp */
 const MIN_DEF=.10,MIN_ATK=.18,MIN_CO=30,MIN_NIET=3,MIN_START=99;
-RZECZY.push(P_('ministrant','inne',3,'Ministrant',49442,'Chodzi za tobą. W walce: -10% obrażeń, +18% ataku, co 30 s 3 s nietykalności, boss na start -99 HP.',{nosklep:1,nopula:1,fab:1}));
+RZECZY.push(P_('ministrant','inne',3,'Ministrant',49442,'Wierny ministrant kroczący u twego boku. Na start walki rani bossa zaklęciem za 99 HP. Osłabia ciosy wrogów o 10%, twoje wzmacnia o 18%, a co 30 s otacza cię aurą nietykalności na 3 s.',{nosklep:1,nopula:1,fab:1,rzN:'Legendarny przyzwaniec'}));
 const minMa=()=>!!(RPG&&RPG.mam&&RPG.mam.ministrant);
 const minOn=()=>minMa()&&!!RPG.minOn;
 function minToggle(){if(!minMa())return;RPG.minOn=!RPG.minOn;rpgZapisz();MINM.tr=[];sfx.click();kwInfo(RPG.minOn?'Ministrant przyzwany':'Ministrant odesłany',RPG.minOn?'#ffd23f':'#e0cfa2')}
@@ -15292,7 +15292,7 @@ function minDym(cx,cy,sc,ctx,al){const T=performance.now()/1000;ctx.save();for(l
 /* ---------- ikona (28×28) ---------- */
 let MIN_IK=null;
 {const _i=ikonaRz;ikonaRz=function(i){if(i&&i.id==='ministrant'){if(!MIN_IK){MIN_IK=kcan(28,28,()=>{});const q=MIN_IK.getContext('2d');q.imageSmoothingEnabled=false;
-    const s=minSpr(0,0,false);q.drawImage(s,0,0,MIN_W,MIN_H,3,0,MIN_W*.6,MIN_H*.6)}return MIN_IK}return _i(i)}}
+    const s=minSpr(0,0,false);q.drawImage(s,0,0,MIN_W,MIN_H,Math.round(14-MIN_FX*.48),2,Math.round(MIN_W*.48),Math.round(MIN_H*.48))}return MIN_IK}return _i(i)}}
 {const _e=kEkItems;kEkItems=function(sl){const L=_e(sl);if(!sl&&minMa()&&!L.some(i=>i.id==='ministrant'))L.unshift(rzecz('ministrant'));return L}}
 {const _a=kEkAkcja;kEkAkcja=function(i){if(i&&i.id==='ministrant'){minToggle();return}return _a(i)}}
 
