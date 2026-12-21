@@ -15900,15 +15900,12 @@ function odkup(e){const i=RZECZY.find(r=>r.id===e.id),c=odkCena(e);if(!i)return;
   const n=skrIle(i);RPG.mam[i.id]=n>=1?n+1:1;RPG.wyd+=c;e.n--;odkLista();KW.pewne=null;rpgZapisz();sfx.perfect();
   kwInfo(['Bartek: Wiedziałem, że wrócisz','Bartek: Proszę, cała i zdrowa','Bartek: Trzymałem specjalnie dla ciebie'][Math.floor(Math.random()*3)],'#8f8')}
 /* ikonka: moneta ze strzałką powrotu */
-function odkIkona(x,y){/* 8x8: złota moneta + zielona strzałka "z powrotem" (siatka pół-pikseli) */
-  for(let j=0;j<16;j++)for(let k=0;k<16;k++){const d=Math.hypot(k-9.5,j-6.5);let c=null;
-    if(d<5.2)c=(k-9.5)+(j-6.5)<-3?'#fff2a0':d<3.4&&Math.abs(k-9.5)<1?'#c98a14':'#ffd23f';else if(d<6.4)c='#3a2408';
-    if(c)box(x+k/2,y+j/2,.5,.5,c)}
+function odkIkona(x,y){/* zielona strzałka "z powrotem", 6x3.5 (siatka pół-pikseli) */
   const A=['...k........','..kgk.......','.kggkkkkkkk.','kggggggggggk','.kggkkkkkkk.','..kgk.......','...k........'];
-  A.forEach((r,j)=>[...r].forEach((c,k)=>{if(c!=='.')box(x-.5+k/2,y+4.5+j/2,.5,.5,c==='g'?'#6fe06f':'#0e2a10')}))}
+  A.forEach((r,j)=>[...r].forEach((c,k)=>{if(c!=='.')box(x+k/2,y+j/2,.5,.5,c==='g'?'#6fe06f':'#0e2a10')}))}
 function odkTab(){const L=odkLista(),ile=L.reduce((a,z)=>a+z.n,0),on=!!KW.lo,x=205,y=21,w=38,h=12;
   przycisk(x,y,w,h,'',()=>{KW.lo=!KW.lo;KW.lr=false;KW.str=0;KW.sel=null;KW.osel=null;KW.pewne=null;sfx.click()},on?'wyb':'ok',4);
-  odkIkona(x+3.5,y+1.5);text('Odkup',x+24.5,y+6.3,4,on?'#fff0a8':'#f0e2bc');
+  {const tw=szer('Odkup',4),gx=x+(w-(6+2+tw))/2;odkIkona(gx,y+(h-3.5)/2);text('Odkup',gx+8,y+6.3,4,on?'#fff0a8':'#f0e2bc','left')}
   if(ile&&!on){const s=String(ile),bw=Math.max(7,szer(s,3.5)+4);box(x+w-bw+3,y-4,bw,7,'#0e0805');box(x+w-bw+4,y-3,bw-2,5,'#b03232');text(s,x+w-bw/2+3,y-.5,3.5,'#fff','center','none')}}
 function kwOdkup(){naglowek('Lombard u pana Bartka');kNpcEkran('lombard');panelPrawy(88,20,228,156);
   const L=odkLista(),str=Math.max(1,Math.ceil(L.length/8));KW.str=Math.min(KW.str||0,str-1);
