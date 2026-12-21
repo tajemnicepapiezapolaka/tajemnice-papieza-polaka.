@@ -15432,15 +15432,19 @@ let AUR_IK=null;
     q.lineWidth=.9;q.strokeStyle='#fff6c8';q.beginPath();q.ellipse(14,14,9.6,4.6,0,Math.PI*1.05,Math.PI*1.7);q.stroke();
     q.fillStyle='#fffbe0';for(const[x,y] of [[5,7],[23,9],[20,22]]){q.fillRect(x,y-1.5,1,4);q.fillRect(x-1.5,y,4,1)}}return AUR_IK}return _i(i)}}
 /* aureola nad głową (Kwatera, studnia, jazda konna) */
-function aurRys(ctx,cx,cy,sc,front){const T=performance.now()/1000,bob=Math.sin(T*2.2)*1.2*sc,y=cy+bob,rx=9.5*sc,ry=2.8*sc,a0=front?0:Math.PI,a1=front?Math.PI:Math.PI*2;
-  ctx.save();if(!front){ctx.globalCompositeOperation='lighter';const gr=ctx.createRadialGradient(cx,y,1,cx,y,16*sc);gr.addColorStop(0,'rgba(255,235,150,'+(.38+.1*Math.sin(T*3)).toFixed(2)+')');gr.addColorStop(1,'rgba(255,220,120,0)');ctx.fillStyle=gr;ctx.fillRect(cx-16*sc,y-16*sc,32*sc,32*sc);ctx.globalCompositeOperation='source-over'}
-  ctx.lineCap='round';ctx.lineWidth=Math.max(1,2.6*sc);ctx.strokeStyle='#b8860e';ctx.beginPath();ctx.ellipse(cx,y+.6*sc,rx,ry,0,a0,a1);ctx.stroke();
-  ctx.lineWidth=Math.max(1,1.6*sc);ctx.strokeStyle='#ffd23f';ctx.beginPath();ctx.ellipse(cx,y,rx,ry,0,a0,a1);ctx.stroke();
-  if(front){ctx.lineWidth=Math.max(1,.7*sc);ctx.strokeStyle='#fff8d0';ctx.beginPath();ctx.ellipse(cx,y-.3*sc,rx*.92,ry*.8,0,.4,1.3);ctx.stroke();
-    const s=(T*.7)%1,ax=cx+Math.cos(s*6.283)*rx,ay=y+Math.sin(s*6.283)*ry;if(Math.sin(s*6.283)>0){ctx.fillStyle='#fffbe0';ctx.fillRect(Math.round(ax-sc),Math.round(ay-sc),Math.max(1,Math.round(2*sc)),Math.max(1,Math.round(2*sc)))}}
+function aurRys(ctx,cx,cy,sc,front){const T=performance.now()/1000,bob=Math.sin(T*2.2)*.8*sc,y=cy+bob,rx=9.5*sc,ry=2.8*sc,a0=front?0:Math.PI,a1=front?Math.PI:Math.PI*2,pul=.5+.5*Math.sin(T*3),gl=(r,c,al,yy)=>{const gr=ctx.createRadialGradient(cx,yy,0,cx,yy,r);gr.addColorStop(0,'rgba('+c+','+al.toFixed(3)+')');gr.addColorStop(.45,'rgba('+c+','+(al*.35).toFixed(3)+')');gr.addColorStop(1,'rgba('+c+',0)');ctx.fillStyle=gr;ctx.fillRect(cx-r,yy-r,2*r,2*r)};
+  ctx.save();ctx.globalCompositeOperation='lighter';
+  if(!front){gl(54*sc,'255,210,115',.27+.06*pul,y+8*sc);gl(18*sc,'255,236,160',.5+.12*pul,y)}
+  else{gl(28*sc,'255,226,150',.13+.04*pul,y+14*sc);gl(8*sc,'255,250,215',.22+.08*pul,y)}
+  ctx.globalCompositeOperation='source-over';ctx.lineCap='round';ctx.shadowColor='rgba(255,226,110,.95)';ctx.shadowBlur=6*sc;
+  ctx.lineWidth=Math.max(1,2.6*sc);ctx.strokeStyle='#d9a01a';ctx.beginPath();ctx.ellipse(cx,y+.6*sc,rx,ry,0,a0,a1);ctx.stroke();
+  ctx.lineWidth=Math.max(1,1.6*sc);ctx.strokeStyle='#ffe066';ctx.beginPath();ctx.ellipse(cx,y,rx,ry,0,a0,a1);ctx.stroke();ctx.shadowBlur=0;
+  ctx.lineWidth=Math.max(1,.8*sc);ctx.strokeStyle='rgba(255,252,225,'+(.55+.35*pul).toFixed(2)+')';ctx.beginPath();ctx.ellipse(cx,y-.2*sc,rx*.95,ry*.85,0,a0,a1);ctx.stroke();
+  if(front){const s=(T*.7)%1,ax=cx+Math.cos(s*6.283)*rx,ay=y+Math.sin(s*6.283)*ry;if(Math.sin(s*6.283)>0){ctx.fillStyle='#ffffff';ctx.fillRect(Math.round(ax-sc),Math.round(ay-sc),Math.max(1,Math.round(2*sc)),Math.max(1,Math.round(2*sc)))}}
   ctx.restore()}
+const AUR_Y=29.5;
 {const _p=kPope;kPope=function(x,y,dir,fr,mv,o){o=o||kOutfit();if(!aurOn()||o.wpOnly)return _p(x,y,dir,fr,mv,o);
-  const xx=Math.round(x),yy=Math.round(y),T=g.getTransform(),sc=T.a/3,cx=Math.round(T.a*xx+T.e),cy=Math.round(T.d*yy+T.f)-Math.round((HFY-24)*sc);
+  const xx=Math.round(x),yy=Math.round(y),T=g.getTransform(),sc=T.a/3,cx=Math.round(T.a*xx+T.e),cy=Math.round(T.d*yy+T.f)-Math.round((HFY-AUR_Y)*sc);
   g.save();g.setTransform(1,0,0,1,0,0);aurRys(g,cx,cy,sc,false);g.restore();const r=_p(x,y,dir,fr,mv,o);g.save();g.setTransform(1,0,0,1,0,0);aurRys(g,cx,cy,sc,true);g.restore();return r}}
 
 /* ---------- zadania endgame ---------- */
@@ -15741,10 +15745,13 @@ function uberDusze(){const now=performance.now()/1000,dt=Math.min(.05,now-(UB_DM
     /* puste oczy i krzyczące usta */
     v.fillStyle='rgba(40,0,6,'+(.85*a).toFixed(2)+')';v.fillRect(x-1.8*s,y-2*s,1.1*s,1.4*s);v.fillRect(x+.7*s,y-2*s,1.1*s,1.4*s);v.beginPath();v.ellipse(x,y+1.3*s,.8*s,(d.kr?1.6:1)*s,0,0,7);v.fill()}}
 /* aureola w walce (papież HD) i na lalce w ekwipunku */
-{const _a=arenaHD;arenaHD=function(){_a();try{const A=ARENA,h=A&&A.hd;if(aurOn()&&h&&!h.dead){const d=AK*S,sq=h.duck?.86:1,X=h.x*S+OX+(h.sx||0)*S,Y=h.y*S+OY-(HFY-24)*d*sq;
+{const _a=arenaHD;arenaHD=function(){_a();try{const A=ARENA,h=A&&A.hd;if(aurOn()&&h&&!h.dead){const d=AK*S,sq=h.duck?.86:1,X=h.x*S+OX+(h.sx||0)*S,Y=h.y*S+OY-(HFY-AUR_Y)*d*sq;
   v.save();v.setTransform(1,0,0,1,0,0);aurRys(v,X,Y,d,false);aurRys(v,X,Y,d,true);v.restore()}}catch(e){}}}
 {const _d=kPopeDoll;const C=document.createElement('canvas');C.width=HW;C.height=HH;const Q=C.getContext('2d');
- kPopeDoll=function(){const c=_d();if(!aurOn())return c;Q.clearRect(0,0,HW,HH);aurRys(Q,HFX,24,1,false);Q.drawImage(c,0,0);aurRys(Q,HFX,24,1,true);return C}}
+ kPopeDoll=function(){const c=_d();if(!aurOn())return c;Q.clearRect(0,0,HW,HH);aurRys(Q,HFX,AUR_Y,1,false);Q.drawImage(c,0,0);aurRys(Q,HFX,AUR_Y,1,true);return C}}
+/* aureola na postaci w podglądzie ekwipunku */
+{const _e=kEkDoll;kEkDoll=function(cx,feet,sc){const r=_e.apply(this,arguments);try{if(aurOn()){const k=Math.max(1,Math.floor(sc/3*S)),fx=Math.round(cx*S+OX-HFX*k+Math.sin(t*.8)*.3*S),fy=Math.round((feet+2+Math.min(0,KW.hop||0))*S+OY-HFY*k);
+  v.save();v.setTransform(1,0,0,1,0,0);aurRys(v,fx+HFX*k,fy+AUR_Y*k,k,false);aurRys(v,fx+HFX*k,fy+AUR_Y*k,k,true);v.restore()}}catch(e){}return r}}
 /* w trybie Uber nie ma punktu kontrolnego */
 {const _f=bossFaza;bossFaza=function(f){const r=_f.apply(this,arguments);try{if(ubA()){ARENA.cpPend=0;ARENA.cp=null}}catch(e){}return r}}
 /* ===== KASYNO: zakłady na bossa (po zadaniu „Na golasa”) ===== */
