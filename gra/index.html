@@ -15243,7 +15243,7 @@ function golasUkoncz(){RPG.qz=RPG.qz||{};RPG.qz.golas=2;const L=[];
 /* ===== MINISTRANT: przywaniec (zadanie „Na golasa”), chodzi za papieżem po Kwaterze i w studni, pomaga w walce ===== */
 const MIN_W=28,MIN_H=48,MIN_FX=14,MIN_FY=46; /* płótno sprite'a (piksele HD), punkt stóp */
 const MIN_DEF=.10,MIN_ATK=.18,MIN_CO=30,MIN_NIET=3,MIN_START=99;
-RZECZY.push(P_('ministrant','inne',3,'Ministrant',0,'Chodzi za tobą. W walce: -10% obrażeń, +18% ataku, co 30 s 3 s nietykalności, boss na start -99 HP.',{nosklep:1,nopula:1,fab:1}));
+RZECZY.push(P_('ministrant','inne',3,'Ministrant',49442,'Chodzi za tobą. W walce: -10% obrażeń, +18% ataku, co 30 s 3 s nietykalności, boss na start -99 HP.',{nosklep:1,nopula:1,fab:1}));
 const minMa=()=>!!(RPG&&RPG.mam&&RPG.mam.ministrant);
 const minOn=()=>minMa()&&!!RPG.minOn;
 function minToggle(){if(!minMa())return;RPG.minOn=!RPG.minOn;rpgZapisz();MINM.tr=[];sfx.click();kwInfo(RPG.minOn?'Ministrant przyzwany':'Ministrant odesłany',RPG.minOn?'#ffd23f':'#e0cfa2')}
