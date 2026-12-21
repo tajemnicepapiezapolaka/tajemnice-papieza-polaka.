@@ -9789,7 +9789,7 @@ function kwLombard(){naglowek('Lombard u pana Bartka');
   kNpcEkran('lombard');panelPrawy(88,20,228,156);
   const L=RZECZY.filter(i=>RPG.mam[i.id]&&(i.cena>0||i.id==='start')&&i.typ!=='krem'&&(!KW.lr||i.junk)),str=Math.max(1,Math.ceil(L.length/8));KW.str=Math.min(KW.str,str-1);
   gotyk('Skup za 65% ceny',93,27,4,UI.g3,'left');
-  przycisk(166,21,60,12,'Rupiecie',()=>{KW.lr=!KW.lr;KW.str=0;KW.sel=null;KW.pewne=null;sfx.click()},KW.lr?'zl':'ok',4);
+  przycisk(163,21,40,12,'Rupiecie',()=>{KW.lr=!KW.lr;KW.lo=false;KW.str=0;KW.sel=null;KW.pewne=null;sfx.click()},KW.lr?'zl':'ok',4);
   if(!L.length)text(KW.lr?'Nie masz rupieci na sprzedaż':'Nie masz nic na sprzedaż',202,80,6,'#8a7a62');
   const pg=L.slice(KW.str*8,KW.str*8+8);if(pg.length&&!pg.find(z=>z.id===KW.sel))KW.sel=pg[0].id;
   pg.forEach((i,n)=>{const x=91+(n%4)*56,y=34+Math.floor(n/4)*52;kartaPrzedm(i,x,y,54,50,i.id===KW.sel,()=>{KW.sel=i.id;KW.pewne=null;sfx.click()},{cena:false});
@@ -13721,7 +13721,7 @@ function sprzedaj(i,wszystkie){if(i.cena>=3000&&KW.pewne!==i.id){KW.pewne=i.id;s
   if(n>k)RPG.mam[i.id]=n-k;else{delete RPG.mam[i.id];if(zalozone(i)){if(jestBron(i))RPG.bron=RPG.mam.start?'start':null;else RPG[i.typ]=null}}
   RPG.wyd-=z;KW.pewne=null;rpgZapisz();sfx.perfect();
   kwInfo(k>1?'Arek: Dobra, biorę wszystko hurtem. '+z+' JP':['Arek: No dobra, ale tracę na tym','Arek: Za tyle to tylko po znajomości','Arek: Porysowane, ale biorę'][Math.floor(Math.random()*3)])}
-{const _k=kartaPrzedm;kartaPrzedm=function(i,x,y,w,h,sel,f,o){_k(i,x,y,w,h,sel,f,o);const n=skrIle(i);if(n>1){const s='x'+n,bw=szer(s,4)+4;box(x+w-bw-2,y+2,bw,8,'rgba(10,6,4,.9)');text(s,x+w-bw/2-2,y+6,4,'#ffe9b0','center','none')}}}
+{const _k=kartaPrzedm;kartaPrzedm=function(i,x,y,w,h,sel,f,o){_k(i,x,y,w,h,sel,f,o);const n=skrIle(i);if(n>1&&!(o&&o.bezIle)){const s='x'+n,bw=szer(s,4)+4;box(x+w-bw-2,y+2,bw,8,'rgba(10,6,4,.9)');text(s,x+w-bw/2-2,y+6,4,'#ffe9b0','center','none')}}}
 {const _l=kwLombard;kwLombard=function(){_l();const S_=RZECZY.find(z=>z.id===KW.sel);if(S_&&skrIle(S_)>1)przycisk(203,150,45,15,'Wszystkie',()=>sprzedaj(S_,true),'cz',3.8)}}
 
 /* ekwipunek: przycisk "Inne" (rupiecie z skrzynek i przedmioty zadań) */
@@ -15887,6 +15887,47 @@ function zbEksDost(){return zbOdbl()&&KAS.tab==='zaklady'&&KAS.zkV===0&&!KAS.zkC
   box(x,y,w,1,'rgba(255,'+Math.round(150+100*pu)+',80,1)');text(String(ZB_EKS),x+w/2+.5,y+h/2+.8,5.2,'#3a0000','center','none');text(String(ZB_EKS),x+w/2,y+h/2+.3,5.2,on?'#fff6c8':'#ffe0b0','center','none')}}
 function K_hit(x,y,w,h,f){try{KW.hits.push({x,y,w,h,f})}catch(e){}}
 {const _b=kzBuy;kzBuy=function(l,s){if(KAS.bet===ZB_EKS){sfx.deny();kwInfo('Stawka '+ZB_EKS+' JP jest tylko dla zakładu bronią','#ff9a9a');return}return _b(l,s)}}
+/* ---------- LOMBARD: ODKUP zastawionych rzeczy (+15%) ---------- */
+const ODK_NARZUT=1.15;
+function odkLista(){if(!Array.isArray(RPG.zast))RPG.zast=[];RPG.zast=RPG.zast.filter(z=>z&&z.n>0&&RZECZY.find(r=>r.id===z.id));return RPG.zast}
+const odkCena=z=>Math.ceil(z.z*ODK_NARZUT);
+/* zapis każdej sprzedaży */
+{const _s=sprzedaj;sprzedaj=function(i,w){const n0=skrIle(i);_s(i,w);const d=n0-skrIle(i);
+  if(d>0&&i&&i.cena>0){const L=odkLista(),z=Math.floor(i.cena*.65);let e=L.find(q=>q.id===i.id&&q.z===z);
+    if(e){e.n+=d;L.splice(L.indexOf(e),1);L.unshift(e)}else L.unshift({id:i.id,z,n:d});rpgZapisz()}}}
+function odkup(e){const i=RZECZY.find(r=>r.id===e.id),c=odkCena(e);if(!i)return;
+  if(kasa()<c){sfx.deny();kwInfo('Brakuje Ci '+(c-kasa())+' JP','#ff9a9a');return}
+  const n=skrIle(i);RPG.mam[i.id]=n>=1?n+1:1;RPG.wyd+=c;e.n--;odkLista();KW.pewne=null;rpgZapisz();sfx.perfect();
+  kwInfo(['Bartek: Wiedziałem, że wrócisz','Bartek: Proszę, cała i zdrowa','Bartek: Trzymałem specjalnie dla ciebie'][Math.floor(Math.random()*3)],'#8f8')}
+/* ikonka: moneta ze strzałką powrotu */
+function odkIkona(x,y){/* 8x8: złota moneta + zielona strzałka "z powrotem" (siatka pół-pikseli) */
+  for(let j=0;j<16;j++)for(let k=0;k<16;k++){const d=Math.hypot(k-9.5,j-6.5);let c=null;
+    if(d<5.2)c=(k-9.5)+(j-6.5)<-3?'#fff2a0':d<3.4&&Math.abs(k-9.5)<1?'#c98a14':'#ffd23f';else if(d<6.4)c='#3a2408';
+    if(c)box(x+k/2,y+j/2,.5,.5,c)}
+  const A=['...k........','..kgk.......','.kggkkkkkkk.','kggggggggggk','.kggkkkkkkk.','..kgk.......','...k........'];
+  A.forEach((r,j)=>[...r].forEach((c,k)=>{if(c!=='.')box(x-.5+k/2,y+4.5+j/2,.5,.5,c==='g'?'#6fe06f':'#0e2a10')}))}
+function odkTab(){const L=odkLista(),ile=L.reduce((a,z)=>a+z.n,0),on=!!KW.lo,x=205,y=21,w=38,h=12;
+  przycisk(x,y,w,h,'',()=>{KW.lo=!KW.lo;KW.lr=false;KW.str=0;KW.sel=null;KW.osel=null;KW.pewne=null;sfx.click()},on?'wyb':'ok',4);
+  odkIkona(x+3.5,y+1.5);text('Odkup',x+24.5,y+6.3,4,on?'#fff0a8':'#f0e2bc');
+  if(ile&&!on){const s=String(ile),bw=Math.max(7,szer(s,3.5)+4);box(x+w-bw+3,y-4,bw,7,'#0e0805');box(x+w-bw+4,y-3,bw-2,5,'#b03232');text(s,x+w-bw/2+3,y-.5,3.5,'#fff','center','none')}}
+function kwOdkup(){naglowek('Lombard u pana Bartka');kNpcEkran('lombard');panelPrawy(88,20,228,156);
+  const L=odkLista(),str=Math.max(1,Math.ceil(L.length/8));KW.str=Math.min(KW.str||0,str-1);
+  gotyk('Odkup +15%',93,27,4,UI.g3,'left');
+  przycisk(163,21,40,12,'Rupiecie',()=>{KW.lr=true;KW.lo=false;KW.str=0;KW.sel=null;KW.pewne=null;sfx.click()},'ok',4);
+  odkTab();
+  if(!L.length){text('Nic nie zastawiłeś',202,74,6,'#8a7a62');text('Sprzedane rzeczy możesz tu odkupić',202,86,4.5,'#6a5a46')}
+  const pg=L.slice(KW.str*8,KW.str*8+8);if(pg.length&&!pg.includes(KW.osel))KW.osel=pg[0];
+  pg.forEach((e,n)=>{const i=RZECZY.find(r=>r.id===e.id),x=91+(n%4)*56,y=34+Math.floor(n/4)*52;
+    kartaPrzedm(i,x,y,54,50,e===KW.osel,()=>{KW.osel=e;KW.pewne=null;sfx.click()},{cena:false,bezIle:true});
+    cenaSrodek(x+27,y+43,odkCena(e),4.5,kasa()>=odkCena(e)?'#ffd23f':'#ff8a8a');
+    if(e.n>1){const s='x'+e.n,bw=szer(s,4)+4;box(x+54-bw-2,y+2,bw,8,'rgba(10,6,4,.9)');text(s,x+54-bw/2-2,y+6,4,'#ffe9b0','center','none')}});
+  const e=KW.osel&&pg.includes(KW.osel)?KW.osel:null;
+  if(e){const i=RZECZY.find(r=>r.id===e.id),c=odkCena(e),stac=kasa()>=c;kPerg(91,141,222,31,true);ikonka(ikonaRz(i),93,141.5,.9);gotyk(i.n,122,148,4,RZD[i.rz],'left',false);
+    text('Odkupisz za: '+c+' JP',122,158,4.5,stac?'#2a1a0c':'#9a2a1a','left','none');text('(sprzedałeś za '+e.z+')',122,165,3.5,'#6a5a46','left','none');
+    przycisk(250,150,58,15,KW.pewne===e?'Na pewno':'Odkup',()=>{if(c>=3000&&KW.pewne!==e&&stac){KW.pewne=e;sfx.click();kwInfo('Drogo. Kliknij jeszcze raz','#ffb347');return}odkup(e)},!stac?'nie':KW.pewne===e?'cz':'zl',4.5)}
+  if(str>1){przycisk(246,22,18,11,'←',()=>{KW.str=Math.max(0,KW.str-1);sfx.click()},'ok',4.5);text((KW.str+1)+'/'+str,278,27.5,4.5,'#e0cfa2');przycisk(292,22,18,11,'→',()=>{KW.str=Math.min(str-1,KW.str+1);sfx.click()},'ok',4.5)}}
+{const _l=kwLombard;kwLombard=function(){if(KW.lo)return kwOdkup();_l();odkTab()}}
+{const _w=kwIdz;kwIdz=function(s){const pv=KW&&KW.s;_w(s);if(s==='lombard'&&pv!=='lombard'&&KW){KW.lo=false;KW.osel=null}}}
 /* ===== WYJŚCIE Z GRY (tylko wersja na komputer): Esc na mapie regionu lub Kwatery ===== */
 (()=>{
   const APP=()=>location.protocol==='gra:'||window.__APP;
