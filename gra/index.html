@@ -15751,7 +15751,9 @@ function uberDusze(){const now=performance.now()/1000,dt=Math.min(.05,now-(UB_DM
  kPopeDoll=function(){const c=_d();if(!aurOn())return c;Q.clearRect(0,0,HW,HH);aurRys(Q,HFX,AUR_Y,1,false);Q.drawImage(c,0,0);aurRys(Q,HFX,AUR_Y,1,true);return C}}
 /* aureola na postaci w podglądzie ekwipunku */
 {const _e=kEkDoll;kEkDoll=function(cx,feet,sc){const r=_e.apply(this,arguments);try{if(aurOn()){const k=Math.max(1,Math.floor(sc/3*S)),fx=Math.round(cx*S+OX-HFX*k+Math.sin(t*.8)*.3*S),fy=Math.round((feet+2+Math.min(0,KW.hop||0))*S+OY-HFY*k);
-  v.save();v.setTransform(1,0,0,1,0,0);aurRys(v,fx+HFX*k,fy+AUR_Y*k,k,false);aurRys(v,fx+HFX*k,fy+AUR_Y*k,k,true);v.restore()}}catch(e){}return r}}
+  v.save();v.setTransform(1,0,0,1,0,0);aurRys(v,fx+HFX*k,fy+AUR_Y*k,k,false);aurRys(v,fx+HFX*k,fy+AUR_Y*k,k,true);v.restore();
+  /* napisy nad postacią zostają czytelne: rysujemy je jeszcze raz, nad aureolą */
+  if(KW&&KW.s==='ekwip'){text('PAPIEŻ',cx,30,3.6,'#d8c48a','center');text('Jan Paweł II',cx,38.5,6.4,'#ffe27a','center');text(kLvl()+' lvl',cx,46.5,4.4,'#fff0c0','center')}}}catch(e){}return r}}
 /* w trybie Uber nie ma punktu kontrolnego */
 {const _f=bossFaza;bossFaza=function(f){const r=_f.apply(this,arguments);try{if(ubA()){ARENA.cpPend=0;ARENA.cp=null}}catch(e){}return r}}
 /* ===== KASYNO: zakłady na bossa (po zadaniu „Na golasa”) ===== */
