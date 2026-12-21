@@ -15747,6 +15747,105 @@ function uberDusze(){const now=performance.now()/1000,dt=Math.min(.05,now-(UB_DM
  kPopeDoll=function(){const c=_d();if(!aurOn())return c;Q.clearRect(0,0,HW,HH);aurRys(Q,HFX,24,1,false);Q.drawImage(c,0,0);aurRys(Q,HFX,24,1,true);return C}}
 /* w trybie Uber nie ma punktu kontrolnego */
 {const _f=bossFaza;bossFaza=function(f){const r=_f.apply(this,arguments);try{if(ubA()){ARENA.cpPend=0;ARENA.cp=null}}catch(e){}return r}}
+/* ===== KASYNO: zakłady na bossa (po zadaniu „Na golasa”) ===== */
+const ZB={boss:{n:'Pokonaj Widmo',m:3,lim:15,o:'Pokonaj zwykłe Widmo Komunizmu.'},
+  nagi:{n:'Na golasa',m:8,lim:15,o:'Pokonaj zwykłe Widmo na golasa: bez szaty, tarczy, amuletu, peleryny i butów.'},
+  bron:{n:'Wybraną bronią',m:6,lim:2,o:'Pokonaj zwykłe Widmo bronią wybranego rodzaju. Każdy rodzaj: 2 wygrane.'},
+  czas:{n:'Poniżej 1:30',m:6,lim:5,o:'Pokonaj zwykłe Widmo w czasie krótszym niż 1:30.'}};
+const ZB_K=['boss','nagi','bron','czas'],ZB_BR=['pastoral','miecz','ciupaga','dzida','dzwon','rozaniec'];
+const ZB_KOL={boss:'#4fe06a',nagi:'#ff9a6a',bron:'#4fb0e8',czas:'#ffc83a'},ZB_RGB={boss:'80,225,110',nagi:'255,150,100',bron:'90,170,255',czas:'255,200,60'};
+const zbOdbl=()=>!!(RPG&&RPG.qz&&RPG.qz.golas===2);
+function zbInit(){if(!RPG.zb)RPG.zb={};if(!RPG.zbp)RPG.zbp=[]}
+const zbKlucz=(k,typ)=>k==='bron'?'bron:'+typ:k;
+const zbWyg=(k,typ)=>{zbInit();return RPG.zb[zbKlucz(k,typ)]||0};
+const zbZost=(k,typ)=>ZB[k].lim-zbWyg(k,typ);
+function zbNazwa(T){return T.k==='bron'?'Bronią: '+TYPY[T.typ].n.toLowerCase():ZB[T.k].n}
+function zbKup(k,typ){zbInit();if(RPG.zbt){sfx.deny();kwInfo('Masz już zakład na bossa','#ff9a9a');return}
+  if(zbZost(k,typ)<=0){sfx.deny();kwInfo('Krupier nie sprzedaje już tego zakładu','#ff9a9a');return}
+  if(!kasStawka())return;RPG.zbt={k,typ:k==='bron'?typ:null,bet:KAS.bet,m:ZB[k].m,on:0};rpgZapisz();sfx.click();tone(660,.05,'triangle',.06);tone(880,.08,'triangle',.06,0,.06);
+  kwInfo('Zakład przyjęty. Kliknij „Walcz”, gdy będziesz gotowy','#8f8')}
+function zbRozlicz(ok){const T=RPG.zbt;if(!T)return;zbInit();RPG.zbt=null;if(ok){const kl=zbKlucz(T.k,T.typ);RPG.zb[kl]=(RPG.zb[kl]||0)+1}
+  RPG.zbp.push({n:zbNazwa(T),k:T.k,bet:T.bet,m:T.m,win:ok?Math.floor(T.bet*T.m):0,ok:ok?1:0});rpgZapisz();return ok?Math.floor(T.bet*T.m):0}
+/* walka z biletem: zawsze zwykły boss, bez punktu kontrolnego, po wyniku tylko powrót do kasyna */
+function zbWalcz(){const T=RPG.zbt;if(!T)return;const W=rzecz(RPG.bron||'start');
+  if(!RPG.bron){sfx.deny();kwInfo('Nie masz żadnej broni','#ff9a9a');return}
+  if(T.k==='nagi'&&!bossNagi()){sfx.deny();kwInfo('Zdejmij szatę, tarczę, amulet, pelerynę i buty','#ff9a9a');return}
+  if(T.k==='bron'&&W.typ!==T.typ){sfx.deny();kwInfo('Weź do ręki broń typu: '+TYPY[T.typ].n.toLowerCase(),'#ff9a9a');return}
+  if(typeof maMysz==='function'&&!maMysz()){sfx.deny();kwInfo('Walka działa tylko na komputerze','#ff9a9a');return}
+  kasWyjscie();const u=RPG.uberTryb;RPG.uberTryb=false;try{bossStart()}finally{RPG.uberTryb=u}const A=ARENA;if(A&&A.boss)A.zak=T}
+function zbPowrot(){arenaKoniec();try{if(KW){KW.s='kasyno';KAS.tab='boss'}}catch(e){}}
+{const _u=arenaUpd;arenaUpd=function(dt){const A=ARENA;_u(dt);try{if(A&&A.zak&&!A.intro&&!A.zak.on&&RPG.zbt===A.zak){A.zak.on=1;rpgZapisz()}}catch(e){}}}
+{const _f=bossFaza;bossFaza=function(f){const r=_f.apply(this,arguments);try{if(ARENA&&ARENA.zak){ARENA.cpPend=0;ARENA.cp=null}}catch(e){}return r}}
+function zbWarunek(A){const T=A.zak;if(T.k==='boss')return true;if(T.k==='nagi')return !!A.nagi;if(T.k==='bron')return A.W&&A.W.k===T.typ;if(T.k==='czas')return A.czas<90;return false}
+{const _w=bossWygrana;bossWygrana=function(){const A=ARENA;const r=_w.apply(this,arguments);try{if(A&&A.zak&&RPG.zbt===A.zak){const ok=zbWarunek(A);A.zakW={ok,win:zbRozlicz(ok)}}}catch(e){console.error(e)}return r}}
+{const _p=bossPrzegrana;bossPrzegrana=function(){const A=ARENA;const r=_p.apply(this,arguments);try{if(A&&A.zak&&RPG.zbt===A.zak){zbRozlicz(false);A.zakW={ok:false,win:0}}if(A&&A.koniec&&A.zak)A.koniec.cp=false}catch(e){}return r}}
+/* bilet wykorzystany, a walka przerwana (np. zamknięta gra): przegrany */
+function zbStary(){try{if(RPG&&RPG.zbt&&RPG.zbt.on&&!(typeof ARENA!=='undefined'&&ARENA&&ARENA.zak===RPG.zbt))zbRozlicz(false)}catch(e){}}
+{const _s=kwStart;kwStart=function(){_s();zbStary()}}
+/* ekran końca walki z biletem */
+{const _o=bossOverlay;bossOverlay=function(){_o();const A=ARENA;if(!A||!A.boss||!A.zak||!A.koniec||A.pauza)return;const K=A.koniec,Z=A.zakW;A.btns=[];v.globalAlpha=Math.min(1,K.t*2);
+  const y0=K.wyg?111:96;box(32,y0,256,156-y0,'rgba(14,4,4,1)');
+  if(Z)text(Z.ok?'ZAKŁAD WYGRANY: +'+Z.win+' JP':'ZAKŁAD PRZEGRANY',160,y0+7,6,Z.ok?'#9be89b':'#ff7a6a');
+  if(K.t>.8)bBtn(90,y0+16,140,18,'Wróć do kasyna (Enter)',()=>zbPowrot(),'zl');v.globalAlpha=1}}
+{const _k=bossKey;bossKey=function(c){const A=ARENA;if(A&&A.zak&&A.koniec){if(A.koniec.t>=.8&&(c==='Enter'||c==='Space'||c==='Escape'))zbPowrot();return true}return _k(c)}}
+
+/* ---------- zakładka w kasynie ---------- */
+{const _z=kasZakladki;kasZakladki=function(){if(!zbOdbl()){if(KAS.tab==='boss')KAS.tab='zaklady';return _z()}
+  const T=[['plinko','Plinko'],['ruletka','Ruletka'],['automaty','Automat'],['zaklady','Zakłady'],['boss','Boss'],['skrzynki','Skrzynki']];
+  T.forEach(([id,n],i)=>{const x=91+i*37.5,on=KAS.tab===id;przycisk(x,23,36,13,'',()=>{KAS.tab=id;sfx.click()},on?'wyb':'ok',4);
+    if(id==='boss')zbIkona(x+2,26);else kasIkona(id,x+1,26);text(n,x+23,29.8,fitZ(n,24,3.6),on?'#fff0a8':'#f0e2bc')})}}
+function zbIkona(x,y){const c='#c81a22',g='#ffd23f';box(x+3,y,2,2,c);box(x+1,y+2,6,2,c);box(x,y+3,8,1,c);box(x+2,y+4,4,2,c);box(x+1,y+6,2,2,c);box(x+5,y+6,2,2,c);box(x+3,y+3,2,1,g);box(x+4,y+1,1,1,'#ff7a6a')}
+{const _s=kasSkrzynki;kasSkrzynki=function(){if(KAS.tab==='boss'&&zbOdbl()){kasBoss();kasStawki();return}return _s()}}
+function kasBoss(){zbInit();if(KAS.zbSel===undefined)KAS.zbSel=0;if(KAS.zbTyp===undefined)KAS.zbTyp='pastoral';
+  box(93,42,214,108,'#12080c');kRamka(93,42,214,108,'#6a4a1a','rgba(0,0,0,0)');
+  v.save();v.beginPath();v.rect(94,43,212,106);v.clip();kasGlowDraw();v.restore();
+  if(KAS.zbConf){const C=KAS.zbConf,nm=C.k==='bron'?'Bronią: '+TYPY[C.typ].n.toLowerCase():ZB[C.k].n;
+    box(120,56,160,70,'#0e0805');box(121,57,158,68,'#2a1810');box(121,57,158,1,'#6a4a1a');
+    text('Czy chcesz obstawić ten zakład?',200,66,4.6,'#ffe9b0','center','none');text(nm,200,79,fitZ(nm,150,4.8),ZB_KOL[C.k],'center','none');
+    text('x'+ZB[C.k].m+', stawka '+KAS.bet+' JP',200,92,4.2,'#e0cfa2','center','none');
+    przycisk(135,106,56,13,'Tak',()=>{const c=KAS.zbConf;KAS.zbConf=null;zbKup(c.k,c.typ)},'zl',5);przycisk(209,106,56,13,'Nie',()=>{KAS.zbConf=null;sfx.click()},'cz',5);return}
+  /* lista zakładów */
+  ZB_K.forEach((k,r)=>{const on=KAS.zbSel===r,y=45+r*14;kasBtn(95,y,95,12,on?'#8a6a14':'#4a2e16',on?'#e8c040':'#6a4424',on,()=>{KAS.zbSel=r;sfx.click()});
+    text(ZB[k].n,99,y+6.4,fitZ(ZB[k].n,66,4),on?'#fff0a8':'#f0e2bc','left','none');text('x'+ZB[k].m,186,y+6.4,4.2,ZB_KOL[k],'right','none')});
+  /* szczegóły wybranego */
+  const k=ZB_K[KAS.zbSel],Z=ZB[k],typ=k==='bron'?KAS.zbTyp:null,left=zbZost(k,typ),has=!!RPG.zbt,can=!has&&left>0;
+  text(Z.n,250,49,fitZ(Z.n,100,5),ZB_KOL[k],'center','none');
+  zawin(Z.o,104,3.6).slice(0,3).forEach((l,j)=>text(l,250,57+j*5,3.6,'#e0cfa2','center','none'));
+  if(k==='bron'){ZB_BR.forEach((ty,i)=>{const bx=197+(i%3)*36,by=72+Math.floor(i/3)*13,on=KAS.zbTyp===ty,lf=zbZost('bron',ty);
+      kasBtn(bx,by,34,11,on?'#2a4a6a':'#2a1c10',on?'#4fb0e8':'#3a2a1a',on,()=>{KAS.zbTyp=ty;sfx.click()});
+      text(TYPY[ty].n,bx+17,by+4,fitZ(TYPY[ty].n,31,3.2),lf>0?'#f0e2bc':'#7a6a4a','center','none');text(lf+'/'+ZB.bron.lim,bx+17,by+8.6,3,lf>0?'#9be89b':'#7a6a4a','center','none')})}
+  text(left+' z '+Z.lim+' do wygrania',250,k==='bron'?101:82,3.8,left>0?'#9be89b':'#8a7a62','center','none');
+  if(k!=='bron')text('Wygrana: stawka x'+Z.m,250,90,3.8,'#ffd23f','center','none');
+  box(95,104,210,1,'#6a4a1a');
+  /* twój zakład */
+  const T=RPG.zbt;text('Twój zakład na bossa',97,109,4,'#e0cfa2','left','none');
+  if(!T){przycisk(205,108,98,11,can?'Obstaw ('+KAS.bet+' JP)':left>0?'Obstaw':'Niedostępny',()=>{if(can){sfx.click();KAS.zbConf={k,typ}}else{sfx.deny();kwInfo(left>0?'Masz już zakład na bossa':'Ten zakład jest już niedostępny','#ff9a9a')}},can?'zl':'nie',3.8);
+    text('Brak obstawionego zakładu',200,131,4.4,'#8a7a62','center','none');text('Wynik liczy się z pierwszego podejścia',200,140,3.6,'#6a5a42','center','none')}
+  else{const nm=zbNazwa(T);text(nm,97,123,fitZ(nm,90,4.2),ZB_KOL[T.k],'left','none');text('x'+T.m,192,123,4.2,ZB_KOL[T.k],'left','none');text(T.bet+' JP',236,123,4.2,'#ffd23f','right','none');
+    przycisk(246,117,56,13,'Walcz',()=>zbWalcz(),'zl',4.6);text('Wygrana: '+Math.floor(T.bet*T.m)+' JP. Liczy się pierwsze podejście.',200,140,3.6,'#8a7a62','center','none')}}
+/* wynik zakładu w kasynie */
+function zbReveal(){zbInit();if(!RPG.zbp.length||t<(KAS.zkNext||0))return;const e=RPG.zbp.shift();rpgZapisz();KAS.zkNext=t+2.6;
+  if(e.ok){KAS.bn={t0:t,txt:'+'+e.win+' JP',sub:e.n,col:ZB_KOL[e.k],m:e.m,tab:KAS.tab,y:96};KAS.gl={x:200,y:96,r:130,t0:t,rgb:ZB_RGB[e.k],a:.45};
+    kasPlSnd(e.m>=8?10:e.m>=6?3:1.2);const n=10;let left=e.win;for(let i=0;i<n;i++){const part=i===n-1?left:Math.floor(e.win/n);left-=part;KAS.fly.push({t0:t+.55+i*.06,dur:.75,sx:200+(Math.random()-.5)*50,sy:96+(Math.random()-.5)*16,part,i})}}
+  else{kwInfo('Przegrany zakład: '+e.n+', stawka '+e.bet+' JP przepadła','#ff9a9a');tone(392,.09,'sine',.06);tone(349,.14,'sine',.05,0,.08)}}
+{const _kk=kwKasyno;kwKasyno=function(){_kk();zbStary();zbReveal()}}
+
+/* ---------- jednorazowa wiadomość o nowych zakładach ---------- */
+let ZB_MSG_T=0;
+function zbMsgCzy(){return zbOdbl()&&!RPG.zbInfo&&KW&&KW.s==='mapa'&&!(typeof ARENA!=='undefined'&&ARENA)}
+function zbMsgZamknij(){RPG.zbInfo=1;rpgZapisz();sfx.click()}
+{const _h=kmHud;kmHud=function(){_h();try{if(!zbMsgCzy()){ZB_MSG_T=0;return}if(!ZB_MSG_T)ZB_MSG_T=t;const a=t-ZB_MSG_T;if(a<1.2)return;
+  if(!KW.zbSnd){KW.zbSnd=1;try{if(!muted){const s=new Audio('zq/zadanie.mp3');s.volume=.8;const p=s.play();if(p)p.catch(()=>{})}}catch(e){}}
+  const K=KW,T0=-OY/S,BB=(view.height-OY)/S,CX=(view.width/2-OX)/S,CY=(T0+BB)/2,al=Math.min(1,(a-1.2)*4),w=200,h=78,x=Math.round(CX-w/2),y=Math.round(CY-h/2);
+  v.globalAlpha=al;K.hits.push({x:-999,y:-999,w:3000,h:3000,f:()=>{}});box(-999,-999,3000,3000,'rgba(8,5,3,.55)');
+  kDrewno(x,y,w,h,true);kPerg(x+4,y+14,w-8,h-34,true);text('NOWA WIADOMOŚĆ',CX,y+8,5.5,'#ffe9b0');
+  /* koperta */
+  const ex=x+14,ey=y+24;box(ex,ey,22,15,'#f4ead2');box(ex,ey,22,1,'#8a6a42');box(ex,ey+14,22,1,'#8a6a42');box(ex,ey,1,15,'#8a6a42');box(ex+21,ey,1,15,'#8a6a42');
+  for(let i=0;i<11;i++){box(ex+i,ey+i*.7,1,1,'#8a6a42');box(ex+21-i,ey+i*.7,1,1,'#8a6a42')}box(ex+9,ey+6,4,4,'#c81a22');box(ex+10,ey+7,2,2,'#ff6a5a');
+  zawin('W kasynie doszły nowe zakłady na bossa. Koniecznie je sprawdź!',w-58,4.6).forEach((l,j)=>text(l,x+44,y+26+j*7,4.6,'#2a1a0c','left','none'));
+  przycisk(Math.round(CX-30),y+h-17,60,13,'OK',zbMsgZamknij,'zl',5);v.globalAlpha=1}catch(e){}}}
+{const _k=kwKey;kwKey=function(c){if(zbMsgCzy()&&t-ZB_MSG_T>1.2&&ZB_MSG_T){if(c==='Enter'||c==='Space'||c==='KeyE'||c==='Escape')zbMsgZamknij();return}return _k(c)}}
+{const _u=kmUpd;kmUpd=function(dt){if(zbMsgCzy()&&ZB_MSG_T&&t-ZB_MSG_T>1.2){try{KW.keys.clear()}catch(e){}}return _u(dt)}}
 /* ===== WYJŚCIE Z GRY (tylko wersja na komputer): Esc na mapie regionu lub Kwatery ===== */
 (()=>{
   const APP=()=>location.protocol==='gra:'||window.__APP;
