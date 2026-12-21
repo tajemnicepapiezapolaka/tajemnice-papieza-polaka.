@@ -1,5 +1,5 @@
 {
-"wersja": 35,
+"wersja": 36,
 "pliki": {
 "an/analityk.mp3": {
 "sha256": "96fe223ee9415d545ff46e97e6f08d70baed25236d7a3114d492edc50c96e799",
@@ -366,8 +366,8 @@
 "rozmiar": 1226
 },
 "index.html": {
-"sha256": "7cb6509d35f2f1bbaed253abef57e407d29203a28d97ac2f2cdf0056f7b73e02",
-"rozmiar": 1682428
+"sha256": "e32e4e96e6e49fa4891e786e9ddf7c50a40e5307a01cc6f6dd5d8ca26f879577",
+"rozmiar": 1722157
 },
 "intro.mp3": {
 "sha256": "eef1ea5e5e1f9edd850564b5b1f9986df4ea3d0bb8d0de22fd4579891feb5822",
@@ -825,6 +825,54 @@
 "sha256": "8b58d12cd51b7351e0cc18367e122cec13d779b85f3b813d3730257758367e1e",
 "rozmiar": 13835
 },
+"sfx/sb-bieg.mp3": {
+"sha256": "94c0e536ecfa669603c0728d792e62840167c24aab206a1f109c7cceed00922c",
+"rozmiar": 40586
+},
+"sfx/sb-glos-1.mp3": {
+"sha256": "efa30683a4aa17df7f82b89596aa360a9745361d6fdf011602ef2098a018f006",
+"rozmiar": 13485
+},
+"sfx/sb-glos-2.mp3": {
+"sha256": "c5a39711300070c34a8dc932f83c8a923f54616806df74b12b22c52d08afb3e8",
+"rozmiar": 15405
+},
+"sfx/sb-glos-3.mp3": {
+"sha256": "efba5ff6e75701f063286fe28389bd191557b6d54b59fa44878593d9facc721d",
+"rozmiar": 43437
+},
+"sfx/sb-glos-4.mp3": {
+"sha256": "e9621a0e0d1f926447457f050039ea0d3a76b69e800d06221537fe39f95ac8fc",
+"rozmiar": 33837
+},
+"sfx/sb-glos-5.mp3": {
+"sha256": "1c9efa3f3dc94c09e79e1fccd7c3820860d46dc676a97364a54d564dafde0e6c",
+"rozmiar": 10797
+},
+"sfx/sb-pojaw.mp3": {
+"sha256": "e3c4cecdef734d5adf33bf3dc16c732132bf1c8bdaf96b4bad768285a3678f5d",
+"rozmiar": 15090
+},
+"sfx/sb-pudlo.mp3": {
+"sha256": "8b367515ae5f9dbd3ca8623bf53640f6569d19e48b6faa2c26e1fb03ddbe410f",
+"rozmiar": 8821
+},
+"sfx/sb-wezwanie.mp3": {
+"sha256": "9d9330c99f07db93ff8ddc1fa0cba9aa8966dbc3b98229a24df563f1c804257b",
+"rozmiar": 36406
+},
+"sfx/sb-zlapal.mp3": {
+"sha256": "0084540500d8b3f2ae13510750057f5bc7b49dcc1831aa82a6f213f7ac4758c3",
+"rozmiar": 13836
+},
+"sfx/sb-zrzut.mp3": {
+"sha256": "221303e279c7e9cc9b54a3a7084f5fe935cad0307216b55cfa148b401ac0d0c4",
+"rozmiar": 18434
+},
+"sfx/u-aureola.mp3": {
+"sha256": "b1218f689b87422c208516798ad295f9fa94a905c566219dce9991c73d5681f5",
+"rozmiar": 29301
+},
 "sfx/u-blogoslawienstwo.mp3": {
 "sha256": "27fc5cc06cb4bbd8a86726996da97893241f9bf3e28c20cc5c2b00fafdb9bb6b",
 "rozmiar": 29300
@@ -832,6 +880,14 @@
 "sfx/u-cud.mp3": {
 "sha256": "9b97d0875e7851fab4071fb9ff03194a0eb2e079c640a55f2419f48b57929cb4",
 "rozmiar": 33061
+},
+"sfx/u-dusze.mp3": {
+"sha256": "7d407aa14a777d53bc65014eaa74365c9fb4adacde31f25c0d6138dd86e144fd",
+"rozmiar": 129193
+},
+"sfx/u-dzwignia.mp3": {
+"sha256": "52c13dad726e35721f984d975cc5339256a3713b998c893d9d3a0746eac7b52c",
+"rozmiar": 23031
 },
 "sfx/u-golabek.mp3": {
 "sha256": "ef8ea66ce74257635ee3b9d1a16bf61c26f12451afc0ac27d6e3a9678c518d0c",
@@ -860,6 +916,10 @@
 "sfx/u-swiatlo.mp3": {
 "sha256": "f8cfa024151e7e46086877473b744ec93ab6a3438e71122d48502a29b336c55f",
 "rozmiar": 33061
+},
+"sfx/u-wejscie.mp3": {
+"sha256": "990ac57b2e3cee22cee3cbfc0d737aeb061bb01007f7cc97bf96e4a81794cd4b",
+"rozmiar": 40586
 },
 "sfx/u-wiatr.mp3": {
 "sha256": "548f2ceda34275da71dd6e5f2d11a10b3362923c89b27a3c866e222bdf6c2158",
@@ -912,6 +972,10 @@
 "studnia-muzyka.mp3": {
 "sha256": "2a09d3df0bcecfefd2f03917ecd52dd3489a57fdc30d5a0de037903cd9d5eeb6",
 "rozmiar": 4376912
+},
+"uber-muzyka.mp3": {
+"sha256": "05a2875eb00b1c5d1886989488ae6edcf1e7f845f3768e319b13097fa317274b",
+"rozmiar": 6640464
 },
 "zasuwa.mp3": {
 "sha256": "09ce505b3f99afb885c1a6f565c4bdd7eb6a22785c3b2100c3ee2df290eb0766",
