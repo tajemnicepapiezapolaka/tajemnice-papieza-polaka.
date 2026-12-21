@@ -9316,7 +9316,7 @@ function arenaHud0(){const A=ARENA,p=A.p,d=A.d,W_=A.W;
   v.setTransform(S,0,0,S,OX,OY);
   button(BACK_BTN,'X');
   text('HP',37,9,5.5,'#ff9a9a','left');pasek(52,6,86,6,p.hp/p.max,'#d8372c','#4a1612');
-  text('STAMINA',37,18,5.5,'#9be89b','left');pasek(62,16,76,4,p.st/A.P.maxSt,'#4fc25a','#16361c');
+  text('STAMINA',37,18,5.5,'#9be89b','left');{const sx=Math.ceil(37+szer('STAMINA',5.5)+3);pasek(sx,16,138-sx,4,p.st/A.P.maxSt,'#4fc25a','#16361c')}
   text('Kremówki: '+p.krem,37,27,5.5,'#ffd98a','left');
   if(A.boss)bossHud();else{text('Kukła',308,9,6,'#ffe66b','right');pasek(210,15,98,5,d.hp/d.max,'#c9962e','#3a2a10');pasek(210,22,98,2,d.st==='zachwiany'?1:d.pos/d.posMax,d.st==='zachwiany'?(Math.floor(t*8)%2?'#fff':'#ffd23f'):'#ffd23f','#3a3010');
   text('Odparcia: '+A.serie+'  Rekord: '+A.rek,308,31,5,'#fff','right')}
