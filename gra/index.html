@@ -9427,7 +9427,8 @@ const BOSS={hp:2400,progi:[.65,.35],
      {n:'Rewolucja',pos:220,mn:1.3,idle:[.5,.95],sp:58,wbity:.75,par:.85}],
   dmg:{sierp:20,mlot:32,fala:16,rzut:16,gwiazda:13,skok:34,spad:22,kurtyna:30}};
 const BREK={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-function bossNagi(){return (RPG.bron||'start')==='start'&&!RPG.szata&&!RPG.tarcza&&!RPG.amulet&&!RPG.peleryna&&!RPG.buty&&!RPG.skQ&&!RPG.skE&&!(RPG.eliksir&&RPG.mam[RPG.eliksir])&&!Object.values(RPG.st).some(n=>n>0)&&postac().krem===0}
+/* „na golasa”: dowolna broń, umiejętności, kremówki, statystyki i eliksiry — ale bez szaty, tarczy, amuletu, peleryny i butów */
+function bossNagi(){return !RPG.szata&&!RPG.tarcza&&!RPG.amulet&&!RPG.peleryna&&!RPG.buty}
 function bossStart(){
   if(!maMysz()){sfx.deny();if(KW)kwInfo('Walka działa tylko na komputerze','#ff9a9a');return}
   sfx.open();ARENA={intro:1,age:0,keys:new Set(),btn:0,mb:0,kbb:0,fx:[],serie:0,rek:0,ataki:true,bron:RPG.bron||'start',proba:false,boss:1,trening:0,czas:0,cpUz:0,cp:null,nagi:bossNagi()};
@@ -9662,7 +9663,7 @@ function bossOverlay(){const A=ARENA;if(!A||!A.boss)return;A.btns=[];
   box(30,22,260,136,'rgba(14,4,4,.95)');frame(30,22,260,136,K.wyg?'#ffd23f':'#a3141c');
   if(K.wyg){text('ZWYCIĘSTWO!',160,40,12,'#ffe66b');text('Widmo komunizmu przestało męczyć biedną Polskę,',160,53,4.8,'#f4ead2');text('a chwilę później opuściło całą Europę.',160,60,4.8,'#f4ead2');
     text('Czas: '+bossFmt(K.czas),160,74,8,'#fff');const rk=BREK.get('boss-rekord');text(K.nowy?'NOWY REKORD!':'Rekord: '+bossFmt(rk),160,87,6,K.nowy?'#9be89b':'#ffd98a');
-    if(A.nagi)text(K.nowyN?'Nowy rekord bez ekwipunku!':'Bez ekwipunku. Rekord: '+bossFmt(BREK.get('boss-rekord-nagi')),160,97,5,'#ff9a6a');
+    if(A.nagi)text(K.nowyN?'Nowy rekord na golasa!':'Na golasa. Rekord: '+bossFmt(BREK.get('boss-rekord-nagi')),160,97,5,'#ff9a6a');
     if(K.t>.8){bBtn(54,116,100,18,'Rewanż (Enter)',()=>bossStart(),'zl');bBtn(166,116,100,18,'Do Kwatery (ESC)',()=>arenaKoniec(),'ok')}}
   else{text('KOMUNIZM ZWYCIĘŻYŁ',160,42,10,'#ff5a4a');const d=A.d;text('Widmu zostało '+Math.round(d.hp/d.max*100)+'% sił. Czas: '+bossFmt(A.czas),160,58,5,'#f4ead2');
     text(A.cp&&!A.cpUz?'Możesz wrócić do punktu kontrolnego (raz).':'Lepszy ekwipunek i statystyki pomogą. Kwatera czeka.',160,72,4.8,'#e0cfa2');
@@ -9675,7 +9676,7 @@ function bossOverlay(){const A=ARENA;if(!A||!A.boss)return;A.btns=[];
   K.bramaT=t;sfx.click();bs('w-brama');kwInfo('Za bramą czeka Widmo Komunizmu. E jeszcze raz: walka','#ff9a9a');return}_a(T)}}
 /* tabliczka z rekordami pod Czerwoną Bramą */
 {const _h=kmHud;kmHud=function(){_h();const K=KW;if(!K||K.s!=='mapa')return;const rk=BREK.get('boss-rekord'),rn=BREK.get('boss-rekord-nagi');const po=BREK.get('boss-postep');if(rk==null&&po==null)return;
-  const k=ZD/S,sx=(320-K.cx)*k,sy=(143-K.cy)*k;if(sx<-60||sx>380||sy<-30||sy>200)return;const l1=rk==null?'Najdalszy postęp: '+po+'% HP bossa':'Rekord: '+bossFmt(rk),l2=rn!=null?'Bez ekwipunku: '+bossFmt(rn):'',w=Math.max(szer(l1,4.5),szer(l2,4))+12,h=l2?19:12;
+  const k=ZD/S,sx=(320-K.cx)*k,sy=(143-K.cy)*k;if(sx<-60||sx>380||sy<-30||sy>200)return;const l1=rk==null?'Najdalszy postęp: '+po+'% HP bossa':'Rekord: '+bossFmt(rk),l2=rn!=null?'Na golasa: '+bossFmt(rn):'',w=Math.max(szer(l1,4.5),szer(l2,4))+12,h=l2?19:12;
   box(sx-w/2+1,sy+1,w,h,'rgba(0,0,0,.4)');box(sx-w/2,sy,w,h,'#2a1a10');frame(sx-w/2,sy,w,h,'#b8892a');text(l1,sx,sy+6,4.5,'#ffd23f');if(l2)text(l2,sx,sy+13.5,4,'#ff9a6a')}}
 /* ===== UI v3: dark fantasy – ekrany wnętrz, ekwipunek, tabliczki, HUD mapy ===== */
 const KATS=['pastoral','miecz','ciupaga','dzida','dzwon','rozaniec','szata','tarcza','amulet','krem'];
@@ -15022,7 +15023,7 @@ function anWalka(){const S=anST(),B=S.boss||{},Wk=S.walka||{},X=92,Y=39;
   const pok=Math.max(B.wyg||0,bk('boss-pokonany')||0),rk=bk('boss-rekord'),rkn=bk('boss-rekord-nagi'),pst=bk('boss-postep');
   const fz=c=>c==null?'—':(typeof bossFmt==='function'?bossFmt(c):c+' s');let y=Y+16;const R=(a,b,k)=>{anWiersz(X+5,y,98,a,b,k);y+=6};
   R('Walki',anN(B.walki));R('Wygrane',anN(B.wyg),'#2f5a2c');R('Przegrane',anN(B.przeg),'#8a2a22');R('Skuteczność',anPr(B.wyg,B.walki));
-  R('Pokonany łącznie',anN(pok));R('Najszybsza wygrana',fz(rk),'#6a3a08');R('Bez ekwipunku',fz(rkn));
+  R('Pokonany łącznie',anN(pok));R('Najszybsza wygrana',fz(rk),'#6a3a08');R('Na golasa',fz(rkn));
   R('Max HP po wygranej',B.najHp!=null?B.najHp+' ('+B.najHpPr+'%)':'—','#2f5a2c');R('Najlepszy postęp',pok>0?'Pokonany':pst!=null?(100-pst)+'%':'—');
   R('Od punktu kontrolnego',anN(B.zPunktu));R('Czas walk',anCzas(B.czas));R('Zadane obrażenia',anN(B.zadane));R('Otrzymane obrażenia',anN(B.otrzymane));
   kPerg(X+110,Y,108,134,true);gotyk('Walka',X+164,Y+7,5,'#3a4a8a','center',false);y=Y+16;const R2=(a,b,k)=>{anWiersz(X+115,y,98,a,b,k);y+=6};
@@ -15157,14 +15158,18 @@ const GOD_KILL={x:118,y:2,w:84,h:11};
 /* runa mieni się sama — bez ogólnego połysku legendarnych */
 {const _b=kIkB;kIkB=function(i,x,y,sc,al,sd){if(i&&i.id==='runa'){ikonka(runaIkona(),x,y,sc,al);return}return _b(i,x,y,sc,al,sd)}}
 /* nagroda 500 JP za każdy pobity rekord czasu z bossem; zabicie przyciskiem boga nie rusza rekordów */
-const REK_NAGRODA=500;
+const REK_NAGRODA=500,GOL_PIERW=15000,GOL_REK=1500;
 {const _w=bossWygrana;bossWygrana=function(){const A=ARENA,st=BREK.get('boss-rekord'),sn=BREK.get('boss-rekord-nagi'),god=!!(A&&A.godKill);
   const r=_w.apply(this,arguments);try{const K=A&&A.koniec;if(!K)return r;
     if(god){if(st==null)BREK.del?BREK.del('boss-rekord'):BREK.set('boss-rekord',null);else BREK.set('boss-rekord',st);
       if(A.nagi){if(sn==null)BREK.del?BREK.del('boss-rekord-nagi'):BREK.set('boss-rekord-nagi',null);else BREK.set('boss-rekord-nagi',sn)}K.nowy=K.nowyN=false;K.god=1;return r}
-    if(K.nowy&&st!=null){const f=()=>{RPG.bonus=(RPG.bonus||0)+REK_NAGRODA;rpgZapisz()};if(typeof statyCtx==='function')statyCtx('rekord bossa',f);else f();K.rekJP=REK_NAGRODA;sfx.coin&&sfx.coin()}}catch(e){console.error(e)}return r}}
+    const L=[];let jp=0;
+    if(K.nowy&&st!=null){jp+=REK_NAGRODA;L.push('+'+REK_NAGRODA+' JP za rekord')}
+    if(A.nagi){if(sn==null&&!RPG.nagiNag){jp+=GOL_PIERW;L.unshift('+'+GOL_PIERW+' JP za pierwszą wygraną na golasa!');RPG.nagiNag=1}
+      else if(K.nowyN&&sn!=null){jp+=GOL_REK;L.unshift('+'+GOL_REK+' JP za rekord na golasa')}}
+    if(jp){const f=()=>{RPG.bonus=(RPG.bonus||0)+jp;rpgZapisz()};if(typeof statyCtx==='function')statyCtx('rekord bossa',f);else f();K.rekJP=jp;K.rekL=L.join(', ');sfx.coin&&sfx.coin()}}catch(e){console.error(e)}return r}}
 {const _o=bossOverlay;bossOverlay=function(){_o();try{const A=ARENA,K=A&&A.koniec;if(!K||!K.wyg||A.pauza)return;v.globalAlpha=Math.min(1,K.t*2);
-  if(K.rekJP){const p=.5+.5*Math.sin(t*5);text('+'+K.rekJP+' JP za pobity rekord!',160,A.nagi?106:97,5.5,p>.5?'#ffe66b':'#ffd23f')}
+  if(K.rekJP){const p=.5+.5*Math.sin(t*5),y=A.nagi?106:97;text(K.rekL,160,y,fitZ(K.rekL,250,5.5),p>.5?'#ffe66b':'#ffd23f')}
   else if(K.god)text('Tryb boga: rekord nie liczy się',160,A.nagi?106:97,4.5,'#9aa');v.globalAlpha=1}catch(e){}}}
 /* ---------- aura zaklętej broni: czerwona poświata + żółte iskry (Kwatera, studnia, walka) ---------- */
 const RA={P:6,wc:null,wq:null,ac:null,aq:null,pts:[]};
@@ -15217,6 +15222,12 @@ function raAura(id,im){if(RA_AU[id])return RA_AU[id];const P=4,w=im.width+P*2,h=
   try{if(h&&!h.dead&&!h.rzut&&RPG.runy&&RPG.runy[A.bron]){const id=A.bron,m=KHM('W_'+id);if(m){const d=AK*S,f=h.f,L=Math.hypot(m[4]-m[0],m[5]-m[1])*d,hx=h.hx*S+OX+h.sx*S,hy=h.hy*S+OY,ca=Math.cos(h.ang)*f,sa=Math.sin(h.ang),T=performance.now()/1000,px=Math.max(1,Math.round(d*1.6));
     v.save();v.setTransform(1,0,0,1,0,0);for(let i=0;i<12;i++){const ph=T*1.1+i/12,cyc=Math.floor(ph),u=ph-cyc,q=.1+raHash(i,cyc)*.95,x=hx+ca*L*q+Math.sin(u*6+i)*3*d,y=hy+sa*L*q-u*14*d;
       v.globalAlpha=Math.max(0,u<.15?u/.15:1-(u-.15)/.85);v.fillStyle=u<.4?'#fff6a0':'#ffd23f';v.fillRect(Math.round(x),Math.round(y),px,px)}v.restore()}}}catch(e){}}}
+
+/* kto pokonał bossa na golasa przed tą wersją: jednorazowo 15000 JP */
+{const _s=kwStart;kwStart=function(){_s();try{if(!RPG.nagiNag&&BREK.get('boss-rekord-nagi')!=null){RPG.nagiNag=1;const f=()=>{RPG.bonus=(RPG.bonus||0)+GOL_PIERW;rpgZapisz()};if(typeof statyCtx==='function')statyCtx('rekord bossa',f);else f();
+  setTimeout(()=>{try{kwInfo('Za wcześniejszą wygraną na golasa: +'+GOL_PIERW+' JP','#ffd23f');KW.msgT=4.5}catch(e){}},1500)}}catch(e){}}}
+/* znaczek „na golasa” w walce, pod czasem */
+{const _h=bossHud;bossHud=function(){_h();try{const A=ARENA;if(A&&A.boss&&A.nagi&&!A.koniec&&!A.intro)text('NA GOLASA',308,25,4,'#ff9a6a','right')}catch(e){}}}
 /* ===== WYJŚCIE Z GRY (tylko wersja na komputer): Esc na mapie regionu lub Kwatery ===== */
 (()=>{
   const APP=()=>location.protocol==='gra:'||window.__APP;
