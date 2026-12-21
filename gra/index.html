@@ -12289,7 +12289,7 @@ function kqClaim(n){const q=RPG.kq;if(n.st!==2)return;n.st=3;RPG.bonus+=n.rw;sfx
   else{q.b=q.b.filter(x=>x!==n);q.done++;kqFill();kqSync()}
   rpgZapisz();if(KW)KW.td=null;kqI(msg,'#ffd23f')}
 /* --- legendarne przedmioty z łańcuchów (poza sklepem) --- */
-RZECZY.push(P_('legp','peleryna',3,'Santo Subito',0,'Nagroda z tablicy zleceń. Efekt do ustalenia.',{nosklep:1}),P_('legb','buty',3,'Sandały Stwórcy',0,'Nagroda z tablicy zleceń. Efekt do ustalenia.',{nosklep:1}));
+RZECZY.push(P_('legp','peleryna',3,'Santo Subito',30000,'Nagroda z tablicy zleceń. Efekt do ustalenia.',{nosklep:1,nopula:1}),P_('legb','buty',3,'Sandały Stwórcy',30000,'Nagroda z tablicy zleceń. Efekt do ustalenia.',{nosklep:1,nopula:1}));
 {const _i=ikonaRz;ikonaRz=function(i){if(i&&i.id==='legp')return IKO.legp||(IKO.legp=kcan(28,28,()=>{
     r(7,25,16,2,'rgba(0,0,0,.3)');r(8,3,12,4,'#8a6410');r(9,3,10,3,'#ffd23f');r(9,3,10,1,'#fff0a8');r(12,4,4,4,'#a8252a');r(13,5,2,2,'#fff0a8');
     for(let y=7;y<26;y++){const w=10+Math.floor((y-7)*.7),x=14-Math.floor(w/2),wave=Math.round(Math.sin(y*.55)*1);r(x+wave,y,w,1,'#a01424');r(x+wave,y,2,1,'#d83446');r(x+wave+w-3,y,3,1,'#6a0a14');if(y%4===0)r(x+wave+Math.floor(w/2)-1,y,1,2,'#7a0c18')}
