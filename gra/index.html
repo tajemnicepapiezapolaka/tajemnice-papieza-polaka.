@@ -9025,6 +9025,7 @@ function kmDraw0(){kmDims();const K=KW,cx=K.cx,cy=K.cy,vw=view.width,vh=view.hei
   if(KM.stad)for(const e of kStadE(vis))E.push(e);
   if(KM.stn&&vis(KM.stn.x,KM.stn.y,40)){E.push({y:KM.stn.y+KM.stn.s*2,d:()=>kStoneDraw(KM.stn)});if(KM.stn.por>0)E.push({y:KM.stn.py,d:()=>kPortalDraw(KM.stn)})}
   E.push({y:162.4,d:()=>{if(cy>=200)return;const gs=kDx(320,162,130);const sp=kBeamSpr();v.save();v.translate(gs,0);v.imageSmoothingEnabled=true;v.globalCompositeOperation='lighter';v.globalAlpha=.8+.08*Math.sin(t*.7);v.drawImage(sp,290,66,60,98);v.globalAlpha=.5;v.drawImage(sp,305,66,30,98);v.globalAlpha=.95;v.fillStyle='#fff4c8';v.fillRect(319.5,68,1,96);v.restore()}});
+  if(typeof minE==='function')minE(E,vis);
   if(typeof AN!=='undefined'&&AN.on&&vis(AN.x,AN.y,40))E.push({y:AN.y,d:()=>kAnalityk(AN.x,AN.y)});
   E.sort((a,b)=>a.y-b.y);for(const e of E)e.d();dFl(true);
   if(KM.wp&&vis(KM.wp.x,KM.wp.y,30))kPigeonW(KM.wp);
@@ -10800,6 +10801,7 @@ function kStudScena(){const K=KW,T0=-OY/S,B0=(view.height-OY)/S,L0=-OX/S,R0=(vie
     box(tx-1,ty+6,3,9,'#3a2a1c');box(tx-3,ty+3,7,4,'#5a4a3a');box(tx-3,ty+3,7,1,'#9a8a72');box(tx-2,ty+6,5,1,'#2a1e14');
     const f=Math.round(2+Math.sin(t*9+sd)+Math.sin(t*14.3+sd*1.7)*.8);
     box(tx-2,ty,5,3,'#d8480e');box(tx-1,ty-2-f,3,3+f,'#ff8a1e');box(tx,ty-4-f,1,3,'#ffb830');box(tx-1,ty,3,2,'#ffd870');box(tx,ty,1,1,'#fff6c8')}
+  if(typeof minStud==='function')try{minStud(K,CX,sy)}catch(e){}
   /* gracz */
   {const pw=Math.round(CX+K.wx),py=Math.round(sy(K.P));const spr=kSprGracza(K.sdir,K.sfr,K.smv);
    const sc=2.15,w=48*sc,h=56*sc;ikonka(spr,Math.round(pw-w/2),Math.round(py-h*50/56),sc/3)}
@@ -12159,6 +12161,7 @@ function kwEkwip(){naglowek('Ekwipunek');const P=postac();if(KW.ekSc==null)KW.ek
     {const DF=opisFit(S_.o+(S_.u?' ('+S_.u+')':''),120,25.5,1.37,3.8);DF.L.forEach((l,j)=>text(l,190,DY+22+j*DF.st,DF.sz,'#2a1a0c','left','none'))}
     if(S_.typ!=='krem'&&S_.typ!=='inne'){const nos=kEkNaSobie(S_),lab=S_.typ==='nis'?(nos?'Zgaś':'Odpal'):S_.typ==='kon'?(nos?'Zsiądź':'Dosiądź'):S_.typ==='umiej'?(nos?'Zdejmij':'Przypisz'):jestBron(S_)?(nos?'Zdejmij':'Weź'):(nos?'Zdejmij':'Załóż');
       przycisk(154,DY+36,34,9,lab,()=>kEkAkcja(S_),nos?'cz':'zl',3.8)}
+    else if(S_.id==='ministrant'){przycisk(154,DY+36,40,9,RPG.minOn?'Odeślij':'Przyzwij',()=>minToggle(),RPG.minOn?'ok':'zl',3.8)}
     else if(S_.id==='runa'){przycisk(154,DY+36,34,9,'Użyj',()=>runaUzyj(),'zl',3.8)}
     else if(S_.typ==='inne')text(S_.junk?'Wartość: '+Math.floor(S_.cena*.65)+' JP (1 szt.)':'Masz: '+skrIle(S_)+' szt.',154,DY+40.5,3.8,'#2a1a0c','left','none');else text('Masz: '+P.krem,171,DY+40,4,'#2a1a0c','center','none')}}
 function kEkSlotOk(k,i){if(k==='krem')return false;if(k==='skQ'||k==='skE')return i.typ==='umiej';if(i.typ==='umiej')return false;return k==='bron'?jestBron(i):i.typ===k}
@@ -12360,7 +12363,7 @@ function kQuestLog(K,LL,RR,T0,BB,CX){K.qSeen=1;const w=230,h=132,x=Math.round(CX
   K.hits.push({x:-999,y:-999,w:3000,h:3000,f:()=>{K.qlog=false;sfx.click()}});
   box(-999,-999,3000,3000,'rgba(8,5,3,.62)');K.hits.push({x,y,w,h,f:()=>{}});kDrewno(x,y,w,h,true);kPerg(x+4,y+14,w-8,h-32);
   text('ZADANIA',x+w/2,y+8,5.5,'#ffe9b0');
-  const L=[];Object.keys(RPG.qz||{}).filter(k=>KQUEST[k]&&RPG.qz[k]!==2).sort((a,b)=>(KQUEST[b].main?1:0)-(KQUEST[a].main?1:0)).forEach(k=>L.push({n:KQUEST[k].n,o:KQUEST[k].o,c:KQUEST[k].c.map(([s,f])=>[s,!!f()]),done:RPG.qz[k]===2,main:KQUEST[k].main,rwt:k==='komunizm'?'Nagroda: '+RUNA_NAGRODA+' JP i Magiczna runa':null}));
+  const L=[];Object.keys(RPG.qz||{}).filter(k=>KQUEST[k]&&RPG.qz[k]!==2).sort((a,b)=>(KQUEST[b].main?1:0)-(KQUEST[a].main?1:0)).forEach(k=>L.push({n:KQUEST[k].n,o:KQUEST[k].o,c:KQUEST[k].c.map(([s,f])=>[s,!!f()]),done:RPG.qz[k]===2,main:KQUEST[k].main,rwt:KQUEST[k].rwt||(k==='komunizm'?'Nagroda: '+RUNA_NAGRODA+' JP i Magiczna runa':null)}));
   try{kqAll().filter(n=>n.st>=1).forEach(n=>{const T=kqText(n);L.push({n:T.t,o:T.o,c:T.c,done:n.st===2,rw:n.rw,lv:n.ls?n.ls.slice():(n.l?[n.l]:[])})})}catch(e){}
   if(K.bsel>=L.length)K.bsel=0;
   L.slice(0,8).forEach((e,i)=>{const by=y+18+i*13;if(e.main){const on=K.bsel===i,p=.5+.5*Math.sin(t*3);przycisk(x+8,by,70,12,'',()=>{K.bsel=i;sfx.click()},on?'wyb':'cz',4);
@@ -15075,7 +15078,7 @@ const bossJuzPokonany=()=>{try{return (BREK.get('boss-pokonany')||0)>0}catch(e){
 {const _s=kwStart;kwStart=function(){_s();try{RPG.qz=RPG.qz||{};if(!RPG.qz.komunizm){RPG.qz.komunizm=1;rpgZapisz();if(KW)KW.qSeen=0;if(bossJuzPokonany())RUNA.zaleg=t+2.4}}catch(e){}}}
 const RUNA={zaleg:0,info:0};
 function runaUkoncz(){if(!RPG.qz||RPG.qz.komunizm===2)return;
-  const f=()=>{RPG.qz.komunizm=2;RPG.bonus=(RPG.bonus||0)+RUNA_NAGRODA;RPG.mam.runa=(skrIle(rzecz('runa'))||0)+1;rpgZapisz()};
+  const f=()=>{RPG.qz.komunizm=2;if(!RPG.qz.golas)RPG.qz.golas=1;RPG.bonus=(RPG.bonus||0)+RUNA_NAGRODA;RPG.mam.runa=(skrIle(rzecz('runa'))||0)+1;rpgZapisz()};
   if(typeof statyCtx==='function')statyCtx('zadanie główne',f);else f();RUNA.info=1}
 function runaInfo(){if(!RUNA.info||!KW||KW.s!=='mapa'||(typeof ARENA!=='undefined'&&ARENA))return;RUNA.info=0;kwInfo('Zadanie główne ukończone! +'+RUNA_NAGRODA+' JP i Magiczna runa','#ffd23f');KW.msgT=4.5}
 {const _w=bossWygrana;bossWygrana=function(){const r=_w.apply(this,arguments);try{runaUkoncz()}catch(e){}return r}}
@@ -15165,9 +15168,9 @@ const REK_NAGRODA=500,GOL_PIERW=15000,GOL_REK=1500;
       if(A.nagi){if(sn==null)BREK.del?BREK.del('boss-rekord-nagi'):BREK.set('boss-rekord-nagi',null);else BREK.set('boss-rekord-nagi',sn)}K.nowy=K.nowyN=false;K.god=1;return r}
     const L=[];let jp=0;
     if(K.nowy&&st!=null){jp+=REK_NAGRODA;L.push('+'+REK_NAGRODA+' JP za rekord')}
-    if(A.nagi){if(sn==null&&!RPG.nagiNag){jp+=GOL_PIERW;L.unshift('+'+GOL_PIERW+' JP za pierwszą wygraną na golasa!');RPG.nagiNag=1}
+    if(A.nagi){if(RPG.qz.golas!==2){const z=golasUkoncz();if(z)L.unshift(z)}
       else if(K.nowyN&&sn!=null){jp+=GOL_REK;L.unshift('+'+GOL_REK+' JP za rekord na golasa')}}
-    if(jp){const f=()=>{RPG.bonus=(RPG.bonus||0)+jp;rpgZapisz()};if(typeof statyCtx==='function')statyCtx('rekord bossa',f);else f();K.rekJP=jp;K.rekL=L.join(', ');sfx.coin&&sfx.coin()}}catch(e){console.error(e)}return r}}
+    if(jp){const f=()=>{RPG.bonus=(RPG.bonus||0)+jp;rpgZapisz()};if(typeof statyCtx==='function')statyCtx('rekord bossa',f);else f()}if(L.length){K.rekJP=jp||1;K.rekL=L.join(', ');sfx.coin&&sfx.coin()}}catch(e){console.error(e)}return r}}
 {const _o=bossOverlay;bossOverlay=function(){_o();try{const A=ARENA,K=A&&A.koniec;if(!K||!K.wyg||A.pauza)return;v.globalAlpha=Math.min(1,K.t*2);
   if(K.rekJP){const p=.5+.5*Math.sin(t*5),y=A.nagi?106:97;text(K.rekL,160,y,fitZ(K.rekL,250,5.5),p>.5?'#ffe66b':'#ffd23f')}
   else if(K.god)text('Tryb boga: rekord nie liczy się',160,A.nagi?106:97,4.5,'#9aa');v.globalAlpha=1}catch(e){}}}
@@ -15223,11 +15226,141 @@ function raAura(id,im){if(RA_AU[id])return RA_AU[id];const P=4,w=im.width+P*2,h=
     v.save();v.setTransform(1,0,0,1,0,0);for(let i=0;i<12;i++){const ph=T*1.1+i/12,cyc=Math.floor(ph),u=ph-cyc,q=.1+raHash(i,cyc)*.95,x=hx+ca*L*q+Math.sin(u*6+i)*3*d,y=hy+sa*L*q-u*14*d;
       v.globalAlpha=Math.max(0,u<.15?u/.15:1-(u-.15)/.85);v.fillStyle=u<.4?'#fff6a0':'#ffd23f';v.fillRect(Math.round(x),Math.round(y),px,px)}v.restore()}}}catch(e){}}}
 
-/* kto pokonał bossa na golasa przed tą wersją: jednorazowo 15000 JP */
-{const _s=kwStart;kwStart=function(){_s();try{if(!RPG.nagiNag&&BREK.get('boss-rekord-nagi')!=null){RPG.nagiNag=1;const f=()=>{RPG.bonus=(RPG.bonus||0)+GOL_PIERW;rpgZapisz()};if(typeof statyCtx==='function')statyCtx('rekord bossa',f);else f();
-  setTimeout(()=>{try{kwInfo('Za wcześniejszą wygraną na golasa: +'+GOL_PIERW+' JP','#ffd23f');KW.msgT=4.5}catch(e){}},1500)}}catch(e){}}}
+/* zadanie „Na golasa”: pojawia się po pierwszym pokonaniu bossa; nagroda 15000 JP + Ministrant */
+KQUEST.golas={n:'Na golasa',rwt:'Nagroda: 15000 JP i Ministrant',
+  o:'Pokonaj Widmo Komunizmu na golasa. Zdejmij szatę, tarczę, amulet, pelerynę i buty. Wolno mieć dowolną broń (także z runą), umiejętności, kremówki, statystyki i eliksiry. Takie walki mają osobny rekord.',
+  get c(){return[['Wygraj z bossem na golasa',()=>RPG.qz&&RPG.qz.golas===2]]}};
+/* zwraca opis nagrody; nie dubluje 15000 JP dla tych, którzy dostali je w poprzedniej wersji */
+function golasUkoncz(){RPG.qz=RPG.qz||{};RPG.qz.golas=2;const L=[];
+  if(!RPG.nagiNag){RPG.nagiNag=1;const f=()=>{RPG.bonus=(RPG.bonus||0)+GOL_PIERW};if(typeof statyCtx==='function')statyCtx('zadanie',f);else f();L.push('+'+GOL_PIERW+' JP')}
+  if(!RPG.minNag){RPG.minNag=1;RPG.mam.ministrant=1;L.push('Ministrant')}rpgZapisz();
+  return L.length?L.join(' i ')+' za zadanie Na golasa!':''}
+{const _s=kwStart;kwStart=function(){_s();try{RPG.qz=RPG.qz||{};
+  if(RPG.qz.golas!==2&&(BREK.get('boss-rekord-nagi')!=null||RPG.nagiNag)){const z=golasUkoncz();if(z)setTimeout(()=>{try{kwInfo('Za wcześniejszą wygraną na golasa: '+z.replace(' za zadanie Na golasa!',''),'#ffd23f');KW.msgT=5}catch(e){}},1500)}
+  else if(!RPG.qz.golas&&RPG.qz.komunizm===2){RPG.qz.golas=1;rpgZapisz();KW.qSeen=0}}catch(e){}}}
 /* znaczek „na golasa” w walce, pod czasem */
 {const _h=bossHud;bossHud=function(){_h();try{const A=ARENA;if(A&&A.boss&&A.nagi&&!A.koniec&&!A.intro)text('NA GOLASA',308,25,4,'#ff9a6a','right')}catch(e){}}}
+/* ===== MINISTRANT: przywaniec (zadanie „Na golasa”), chodzi za papieżem po Kwaterze i w studni, pomaga w walce ===== */
+const MIN_W=28,MIN_H=48,MIN_FX=14,MIN_FY=46; /* płótno sprite'a (piksele HD), punkt stóp */
+const MIN_DEF=.10,MIN_ATK=.18,MIN_CO=30,MIN_NIET=3,MIN_START=99;
+RZECZY.push(P_('ministrant','inne',3,'Ministrant',0,'Chodzi za tobą. W walce: -10% obrażeń, +18% ataku, co 30 s 3 s nietykalności, boss na start -99 HP.',{nosklep:1,nopula:1,fab:1}));
+const minMa=()=>!!(RPG&&RPG.mam&&RPG.mam.ministrant);
+const minOn=()=>minMa()&&!!RPG.minOn;
+function minToggle(){if(!minMa())return;RPG.minOn=!RPG.minOn;rpgZapisz();MINM.tr=[];sfx.click();kwInfo(RPG.minOn?'Ministrant przyzwany':'Ministrant odesłany',RPG.minOn?'#ffd23f':'#e0cfa2')}
+
+/* ---------- sprite (piksele HD, z konturem) ---------- */
+const MIN_SPR={};
+function minSpr(dir,fr,mv,ak){const f=mv?((Math.floor(fr*4)%4)+4)%4:0,sw=ak||0,key=dir+'|'+f+'|'+sw;if(MIN_SPR[key])return MIN_SPR[key];
+  const c=document.createElement('canvas');c.width=MIN_W;c.height=MIN_H;const q=c.getContext('2d');
+  const R=(x,y,w,h,col)=>{q.fillStyle=col;q.fillRect(x,y,w,h)};
+  const bob=mv&&(f===1||f===3)?1:0,Y=bob; /* ciało podskakuje */
+  const HA='#5a3416',HA2='#7a4a22',SK='#f2c9a0',SK2='#d9a77c',WH='#f7f4ea',WH2='#d8d4c8',RD='#b3161a',RD2='#7e0c10',SH='#1c1414',GO='#ffd23f',GO2='#c9901c';
+  const side=dir===2||dir===3,fl=dir===2; /* lewo: odbicie lustrzane na końcu */
+  /* nogi / buty */
+  const lA=mv?(f===1?-1:f===3?1:0):0;
+  if(side){R(11+lA,42,5,3,SH);R(12-lA,42,5,3,'#2c2020')}else{R(9,42-(lA>0?1:0),4,3,SH);R(15,42-(lA<0?1:0),4,3,SH)}
+  /* sutanna (czerwona) */
+  R(8,32+Y,12,11-Y,RD);R(8,40,12,2,RD2);
+  /* komża (biała) — trapez z koronką */
+  for(let i=0;i<12;i++){const w=10+Math.round(i*.75);R(14-Math.ceil(w/2),20+Y+i,w,1,i%3===2?WH2:WH)}
+  for(let x=7;x<21;x+=2)R(x,32+Y,1,1,WH2);
+  /* rękawy */
+  if(!side){R(4,22+Y,4,9,WH);R(20,22+Y,4,9,WH);R(4,30+Y,4,1,WH2);R(20,30+Y,4,1,WH2);R(5,31+Y,3,2,SK);R(20,31+Y,3,2,SK)}
+  else{R(15,22+Y,5,9,WH);R(15,30+Y,5,1,WH2);R(16,31+Y,3,2,SK)}
+  /* kołnierz sutanny */
+  R(11,19+Y,6,2,RD);
+  /* głowa */
+  const hy=7+Y;R(9,hy,10,12,SK);R(9,hy+10,10,2,SK2);
+  if(dir===1){R(8,hy-2,12,13,HA);R(9,hy-3,10,2,HA);R(10,hy+3,8,1,HA2)}
+  else if(side){R(8,hy-3,11,5,HA);R(8,hy,4,8,HA);R(9,hy-3,8,1,HA2);R(16,hy+5,2,2,'#1a1010');R(19,hy+7,1,2,SK);R(15,hy+9,2,1,'#e89080')}
+  else{R(8,hy-3,12,5,HA);R(8,hy,2,6,HA);R(18,hy,2,6,HA);R(10,hy-3,7,1,HA2);R(11,hy+5,2,2,'#1a1010');R(15,hy+5,2,2,'#1a1010');R(10,hy+8,2,1,'#f0a090');R(16,hy+8,2,1,'#f0a090');R(13,hy+9,2,1,'#b05040')}
+  /* kadzielnica na łańcuszku */
+  if(dir!==1){const hx=side?18:22,hyy=32+Y,sx=sw?(side?4:2):((f===1?1:f===3?-1:0)),cx=hx+sx,cy=sw?hyy-10:hyy+6;
+    const n=Math.max(Math.abs(cx-hx),Math.abs(cy-hyy));for(let i=0;i<=n;i++)R(Math.round(hx+(cx-hx)*i/n),Math.round(hyy+(cy-hyy)*i/n),1,1,GO2);
+    R(cx-2,cy,5,4,GO);R(cx-2,cy+3,5,1,GO2);R(cx-1,cy-1,3,1,GO);R(cx,cy+1,1,1,'#fff6c8')}
+  /* kontur */
+  const d=q.getImageData(0,0,MIN_W,MIN_H),D=d.data,M=new Uint8Array(MIN_W*MIN_H);for(let i=0;i<M.length;i++)M[i]=D[i*4+3]>0?1:0;
+  for(let y=0;y<MIN_H;y++)for(let x=0;x<MIN_W;x++){const i=y*MIN_W+x;if(M[i])continue;
+    if((x>0&&M[i-1])||(x<MIN_W-1&&M[i+1])||(y>0&&M[i-MIN_W])||(y<MIN_H-1&&M[i+MIN_W])){D[i*4]=20;D[i*4+1]=12;D[i*4+2]=10;D[i*4+3]=255}}
+  q.putImageData(d,0,0);
+  let out=c;if(fl){out=document.createElement('canvas');out.width=MIN_W;out.height=MIN_H;const o=out.getContext('2d');o.translate(MIN_W,0);o.scale(-1,1);o.drawImage(c,0,0)}
+  return MIN_SPR[key]=out}
+/* dym z kadzielnicy (rysowany osobno, animowany) */
+function minDym(cx,cy,sc,ctx,al){const T=performance.now()/1000;ctx.save();for(let i=0;i<5;i++){const u=(T*.6+i/5)%1;ctx.globalAlpha=(1-u)*.45*(al==null?1:al);ctx.fillStyle=u<.3?'#f4efe4':'#c8c2b8';
+    const x=cx+Math.sin(u*5+i)*2*sc,y=cy-u*12*sc,s=Math.max(1,Math.round((1+u*2)*sc));ctx.fillRect(Math.round(x),Math.round(y),s,s)}ctx.restore()}
+
+/* ---------- ikona (28×28) ---------- */
+let MIN_IK=null;
+{const _i=ikonaRz;ikonaRz=function(i){if(i&&i.id==='ministrant'){if(!MIN_IK){MIN_IK=kcan(28,28,()=>{});const q=MIN_IK.getContext('2d');q.imageSmoothingEnabled=false;
+    const s=minSpr(0,0,false);q.drawImage(s,0,0,MIN_W,MIN_H,3,0,MIN_W*.6,MIN_H*.6)}return MIN_IK}return _i(i)}}
+{const _e=kEkItems;kEkItems=function(sl){const L=_e(sl);if(!sl&&minMa()&&!L.some(i=>i.id==='ministrant'))L.unshift(rzecz('ministrant'));return L}}
+{const _a=kEkAkcja;kEkAkcja=function(i){if(i&&i.id==='ministrant'){minToggle();return}return _a(i)}}
+
+/* ---------- podążanie po śladzie gracza ---------- */
+const MINM={tr:[],x:0,y:0,dir:0,mv:false,fr:0,ekr:null};
+function minSlad(px,py,D,ekr,dt){const M=MINM;if(M.ekr!==ekr||!M.tr.length||Math.hypot(M.tr[0][0]-px,M.tr[0][1]-py)>D*4){M.ekr=ekr;M.tr=[[px,py]];M.x=px;M.y=py+(ekr==='studnia'?0:2);M.dir=0}
+  const h=M.tr[0];if(Math.hypot(h[0]-px,h[1]-py)>=1)M.tr.unshift([px,py]);
+  /* punkt na śladzie w odległości D od gracza */
+  let acc=0,tx=M.x,ty=M.y,ok=false;
+  for(let i=1;i<M.tr.length;i++){const a=M.tr[i-1],b=M.tr[i],l=Math.hypot(a[0]-b[0],a[1]-b[1]);if(acc+l>=D){const k=(D-acc)/l;tx=a[0]+(b[0]-a[0])*k;ty=a[1]+(b[1]-a[1])*k;M.tr.length=Math.min(M.tr.length,i+2);ok=true;break}acc+=l}
+  const dx=tx-M.x,dy=ty-M.y,ds=Math.hypot(dx,dy);
+  if(ds>.05&&ok){M.mv=true;M.fr+=dt*Math.min(2.2,ds/dt/28+.6)*1.2;M.dir=Math.abs(dx)>Math.abs(dy)?(dx<0?2:3):(dy<0?1:0);M.x=tx;M.y=ty}
+  else{M.mv=false}}
+function minRysG(x,y,dir,fr,mv){/* świat Kwatery (g z transformacją, 1 piksel HD = 1/3 piksela świata) */
+  const s=minSpr(dir,fr,mv),T=g.getTransform(),sc=T.a/3,X=Math.round(T.a*x+T.e)-Math.round(MIN_FX*sc),Y=Math.round(T.d*y+T.f)-Math.round(MIN_FY*sc);
+  if(typeof kSoft==='function')kSoft(x,y,4);
+  g.save();g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;g.drawImage(s,X,Y,Math.round(MIN_W*sc),Math.round(MIN_H*sc));
+  if(dir!==1){const side=dir===2||dir===3,cx=X+((dir===2?MIN_W-1-(side?18:22):(side?18:22))+(mv?0:0))*sc,cy=Y+36*sc;minDym(cx,cy,sc,g)}g.restore()}
+/* Kwatera: aktualizacja i rysowanie (wywoływane z kmapa) */
+{const _u=kmUpd;kmUpd=function(dt){_u(dt);try{if(minOn()&&KW&&KW.s==='mapa')minSlad(KW.px,KW.py,15,'mapa',dt)}catch(e){}}}
+function minE(E,vis){if(!minOn()||!KW||KW.s!=='mapa'||MINM.ekr!=='mapa')return;const M=MINM;if(vis&&!vis(M.x,M.y,40))return;
+  E.push({y:M.y-.01,d:()=>minRysG(M.x,M.y,M.dir,M.fr,M.mv)})}
+{const _s=kmStart;kmStart=function(){_s();MINM.tr=[]}}
+/* studnia: rysowane z kStudScena przed papieżem */
+function minStud(K,CX,sy){if(!minOn())return;const dt=Math.min(.05,(performance.now()-(MINM.lt||0))/1000);MINM.lt=performance.now();
+  minSlad(K.wx,K.P,40,'studnia',dt||.016);const M=MINM;if((M.dir===0||M.dir===1)&&Math.abs(M.x)<=4)M.dir=1;const pw=Math.round(CX+M.x),py=Math.round(sy(M.y)),sc=2.15/3,s=minSpr(M.dir,M.fr,M.mv);
+  ikonka(s,Math.round(pw-MIN_FX*sc),Math.round(py-MIN_FY*sc*1.02),sc);
+  if(M.dir!==1){v.save();v.setTransform(1,0,0,1,0,0);const side=M.dir===2||M.dir===3,hx=M.dir===2?MIN_W-1-18:(side?18:22);minDym((pw-MIN_FX*sc+hx*sc)*S+OX,(py-MIN_FY*sc+36*sc)*S+OY,sc*S,v,.8);v.restore()}}
+
+/* ---------- walka ---------- */
+function minArena(){const A=ARENA;return !!(A&&A.min)}
+{const _r=arenaReset;arenaReset=function(){const r=_r.apply(this,arguments);try{const A=ARENA;if(A&&minOn()){if(!A.min)A.min={x:A.p.x-18,fr:0,mv:false,t:0,cast:null,blysk:0};A.min.x=A.p.x-18*(A.p.dir||1);A.minT=0;A.minNiet=0}else if(A)A.min=null}catch(e){}return r}}
+{const _m=mnoznik;mnoznik=function(){const m=_m();return minArena()?m*(1+MIN_ATK):m}}
+{const _o=oberwij;oberwij=function(dmg,typ,zx){const A=ARENA;if(minArena()&&A.p&&A.p.dead<=0){if(A.minNiet>0){afx(A.p.x,A.p.y-38,'NIETYKALNY','#fff3a0');return false}dmg*=1-MIN_DEF}return _o(dmg,typ,zx)}}
+{const _u=arenaUpd;arenaUpd=function(dt){_u(dt);try{const A=ARENA;if(!A||!A.min||A.pauza)return;const M=A.min,p=A.p,d=A.d;
+  /* pozycja: za plecami papieża */
+  const tx=Math.max(12,Math.min(308,p.x-(p.dir||1)*20)),dx=tx-M.x;if(Math.abs(dx)>1.5){M.x+=Math.sign(dx)*Math.min(Math.abs(dx),dt*Math.max(60,Math.abs(dx)*5));M.mv=true;M.fr+=dt*2.4}else M.mv=false;
+  M.f=d&&d.dead<=0?(d.x>M.x?1:-1):(p.x>M.x?1:-1);M.blysk=Math.max(0,M.blysk-dt);
+  if(A.minNiet>0)A.minNiet=Math.max(0,A.minNiet-dt);
+  if(A.intro||A.koniec||p.dead>0)return;
+  /* na start walki z bossem: jednorazowy cios w bossa */
+  if(A.boss&&!A.minCast&&d&&!d.nietyk&&d.dead<=0&&A.age>.3){A.minCast=1;M.cast={t:0,x0:M.x,y0:AF-22};M.blysk=.6;tone(660,.25,'triangle',.06,400);try{bs('u-swiatlo',.7)}catch(e){}}
+  if(M.cast){M.cast.t+=dt;if(M.cast.t>=.7&&!M.cast.hit){M.cast.hit=1;if(d&&d.dead<=0){d.hp-=MIN_START;d.flash=.15;afx(d.x,AF-56,'-'+MIN_START+' MINISTRANT','#ffe66b');A.shake=.2;sfx.perfect();
+      if(A.boss){bossPoTrafieniu();if(d.hp<=0)bossSmierc()}}}if(M.cast.t>1.1)M.cast=null}
+  /* co 30 s walki: 3 s nietykalności */
+  A.minT+=dt;if(A.minT>=MIN_CO){A.minT-=MIN_CO;A.minNiet=MIN_NIET;M.blysk=.6;afx(p.x,p.y-48,'AURA NIETYKALNOŚCI','#fff3a0');tone(880,.3,'sine',.06,300);try{bs('u-blogoslawienstwo',.7)}catch(e){}}}catch(e){}}}
+{const _a=arenaHD;arenaHD=function(){const A=ARENA;let M=null;try{M=A&&A.min}catch(e){}
+  const d=AK*S,sx=A&&A.hd&&A.hd.sx||0;
+  if(M){try{const s=minSpr(M.f>0?3:2,M.fr,M.mv,M.blysk>0||(M.cast&&M.cast.t<.7)?1:0),X=Math.round((M.x+sx)*S+OX-MIN_FX*d),Y=Math.round(AF*S+OY-MIN_FY*d);
+      v.save();v.setTransform(1,0,0,1,0,0);v.imageSmoothingEnabled=false;v.fillStyle='rgba(30,20,20,.35)';v.fillRect(Math.round((M.x+sx-6)*S+OX),Math.round((AF+1)*S+OY),Math.round(12*S),Math.round(1.5*S));
+      if(M.blysk>0){v.globalAlpha=M.blysk/.6*.6;v.fillStyle='#fff3a0';v.beginPath();v.ellipse((M.x+sx)*S+OX,(AF-10)*S+OY,10*S,14*S,0,0,6.283);v.fill();v.globalAlpha=1}
+      v.drawImage(s,X,Y,Math.round(MIN_W*d),Math.round(MIN_H*d));
+      const hx=M.f>0?(M.blysk>0?22:18):MIN_W-1-(M.blysk>0?22:18);minDym(X+hx*d,Y+(M.blysk>0?26:36)*d,d,v);v.restore()}catch(e){}}
+  _a.apply(this,arguments);
+  try{if(M&&A){const p=A.p,T=performance.now()/1000;v.save();v.setTransform(1,0,0,1,0,0);
+    /* aura nietykalności na papieżu */
+    if(A.minNiet>0&&p.dead<=0){const k=Math.min(1,A.minNiet/.4),cx=(p.x+sx)*S+OX,cy=(p.y-17)*S+OY,pu=.5+.5*Math.sin(T*10);
+      v.globalAlpha=(.18+.08*pu)*k;v.fillStyle='#fff3a0';v.beginPath();v.ellipse(cx,cy,17*S,24*S,0,0,6.283);v.fill();
+      v.globalAlpha=.75*k;v.strokeStyle='#ffd23f';v.lineWidth=Math.max(1,Math.round(S*.8));v.beginPath();v.ellipse(cx,cy,17*S,24*S,0,0,6.283);v.stroke();
+      for(let i=0;i<8;i++){const a=T*2+i*.785;v.globalAlpha=.9*k;v.fillStyle=i%2?'#fff6c8':'#ffd23f';const s2=Math.round(S*1.2);v.fillRect(Math.round(cx+Math.cos(a)*17*S),Math.round(cy+Math.sin(a)*24*S),s2,s2)}}
+    /* pocisk na starcie */
+    const c=M.cast;if(c&&c.t<.75&&A.d){const k=Math.min(1,c.t/.7),x0=(c.x0+sx)*S+OX,y0=c.y0*S+OY,x1=(A.d.x+sx)*S+OX,y1=(AF-40)*S+OY,x=x0+(x1-x0)*k,y=y0+(y1-y0)*k-Math.sin(k*Math.PI)*30*S;
+      for(let i=0;i<6;i++){const kk=Math.max(0,k-i*.04),xx=x0+(x1-x0)*kk,yy=y0+(y1-y0)*kk-Math.sin(kk*Math.PI)*30*S;v.globalAlpha=.5-i*.07;v.fillStyle='#ffd23f';const s3=Math.round((4-i*.5)*S);v.fillRect(Math.round(xx-s3/2),Math.round(yy-s3/2),s3,s3)}
+      v.globalAlpha=1;v.fillStyle='#fff6c8';const s4=Math.round(5*S);v.fillRect(Math.round(x-s4/2),Math.round(y-s4/2),s4,s4)}
+    if(c&&c.hit&&c.t<1.1&&A.d){v.globalAlpha=Math.max(0,1-(c.t-.7)/.4)*.7;v.fillStyle='#fff3a0';v.beginPath();v.arc((A.d.x+sx)*S+OX,(AF-40)*S+OY,(10+(c.t-.7)*60)*S,0,6.283);v.fill()}
+    v.restore()}}catch(e){}}}
+
+{const _b=kIkB;kIkB=function(i,x,y,sc,al,sd){if(i&&i.id==='ministrant'){ikonka(ikonaRz(i),x,y,sc,al);return}return _b(i,x,y,sc,al,sd)}}
 /* ===== WYJŚCIE Z GRY (tylko wersja na komputer): Esc na mapie regionu lub Kwatery ===== */
 (()=>{
   const APP=()=>location.protocol==='gra:'||window.__APP;
