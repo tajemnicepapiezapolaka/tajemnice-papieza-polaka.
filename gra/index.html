@@ -9682,7 +9682,7 @@ function bossOverlay(){const A=ARENA;if(!A||!A.boss)return;A.btns=[];
   K.bramaT=t;sfx.click();bs('w-brama');kwInfo('Za bramą czeka Widmo Komunizmu. E jeszcze raz: walka','#ff9a9a');return}_a(T)}}
 /* tabliczka z rekordami pod Czerwoną Bramą */
 {const _h=kmHud;kmHud=function(){_h();const K=KW;if(!K||K.s!=='mapa')return;const L=typeof bossTabLinie==='function'?bossTabLinie():[];if(!L.length)return;
-  const k=ZD/S,sx=(320-K.cx)*k,sy=(143-K.cy)*k;if(sx<-60||sx>380||sy<-30||sy>200)return;const w=Math.max(...L.map(l=>szer(l[0],l[1])))+12,h=5+L.length*7;
+  const k=ZD/S,h=5+L.length*7,sx=(320-K.cx)*k,sy=Math.max(2,(178-K.cy)*k-58-h);if(sx<-60||sx>380||(178-K.cy)*k<-30||(178-K.cy)*k>260)return;const w=Math.max(...L.map(l=>szer(l[0],l[1])))+12;
   box(sx-w/2+1,sy+1,w,h,'rgba(0,0,0,.4)');box(sx-w/2,sy,w,h,'#2a1a10');frame(sx-w/2,sy,w,h,'#b8892a');L.forEach((l,i)=>text(l[0],sx,sy+6+i*7,l[1],l[2]))}}
 /* ===== UI v3: dark fantasy – ekrany wnętrz, ekwipunek, tabliczki, HUD mapy ===== */
 const KATS=['pastoral','miecz','ciupaga','dzida','dzwon','rozaniec','szata','tarcza','amulet','krem'];
