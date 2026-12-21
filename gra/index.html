@@ -15246,7 +15246,7 @@ const MIN_DEF=.10,MIN_ATK=.18,MIN_CO=30,MIN_NIET=3,MIN_START=99;
 RZECZY.push(P_('ministrant','inne',3,'Ministrant',49442,'Wierny ministrant kroczący u twego boku. Na start walki rani bossa zaklęciem za 99 HP. Osłabia ciosy wrogów o 10%, twoje wzmacnia o 18%, a co 30 s otacza cię aurą nietykalności na 3 s.',{nosklep:1,nopula:1,fab:1,rzN:'Legendarny przyzwaniec'}));
 const minMa=()=>!!(RPG&&RPG.mam&&RPG.mam.ministrant);
 const minOn=()=>minMa()&&!!RPG.minOn;
-function minToggle(){if(!minMa())return;RPG.minOn=!RPG.minOn;rpgZapisz();MINM.tr=[];sfx.click();kwInfo(RPG.minOn?'Ministrant przyzwany':'Ministrant odesłany',RPG.minOn?'#ffd23f':'#e0cfa2')}
+function minToggle(){if(!minMa())return;RPG.minOn=!RPG.minOn;rpgZapisz();MINM.tr=[];if(typeof MNP!=="undefined")MNP.on=false;sfx.click();kwInfo(RPG.minOn?'Ministrant przyzwany':'Ministrant odesłany',RPG.minOn?'#ffd23f':'#e0cfa2')}
 
 /* ---------- sprite (piksele HD, z konturem) ---------- */
 const MIN_SPR={};
@@ -15311,11 +15311,46 @@ function minRysG(x,y,dir,fr,mv){/* świat Kwatery (g z transformacją, 1 piksel 
   if(typeof kSoft==='function')kSoft(x,y,4);
   g.save();g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;g.drawImage(s,X,Y,Math.round(MIN_W*sc),Math.round(MIN_H*sc));
   if(dir!==1){const side=dir===2||dir===3,cx=X+((dir===2?MIN_W-1-(side?18:22):(side?18:22))+(mv?0:0))*sc,cy=Y+36*sc;minDym(cx,cy,sc,g)}g.restore()}
-/* Kwatera: aktualizacja i rysowanie (wywoływane z kmapa) */
-{const _u=kmUpd;kmUpd=function(dt){_u(dt);try{if(minOn()&&KW&&KW.s==='mapa')minSlad(KW.px,KW.py,15,'mapa',dt)}catch(e){}}}
-function minE(E,vis){if(!minOn()||!KW||KW.s!=='mapa'||MINM.ekr!=='mapa')return;const M=MINM;if(vis&&!vis(M.x,M.y,40))return;
-  E.push({y:M.y-.01,d:()=>minRysG(M.x,M.y,M.dir,M.fr,M.mv)})}
-{const _s=kmStart;kmStart=function(){_s();MINM.tr=[]}}
+/* Kwatera: ministrant jak samodzielny NPC — trzyma się blisko papieża, ma własny chód, czasem się rozgląda i przestępuje */
+const MNP={on:false,x:0,y:0,vx:0,vy:0,dir:0,fr:0,mv:false,mvT:0,side:1,sideT:0,goal:null,idleT:0,stuck:0,tr:[],look:0};
+function mnpWolne(x,y){return typeof kBlocked!=='function'||!kBlocked(x,y)}
+function mnpSpawn(){const K=KW,M=MNP;let best=null;
+  for(const [ox,oy] of [[0,14],[-14,6],[14,6],[0,-12],[-10,12],[10,12],[-18,0],[18,0]]){const x=K.px+ox,y=K.py+oy;if(mnpWolne(x,y)){best=[x,y];break}}
+  if(!best)best=[K.px,K.py];M.x=best[0];M.y=best[1];M.vx=M.vy=0;M.on=true;M.tr=[[K.px,K.py]];M.goal=null;M.stuck=0;M.dir=K.dir}
+function mnpCel(){/* punkt docelowy: z boku i trochę za papieżem, wg kierunku patrzenia */
+  const K=KW,M=MNP,d=K.dir,bx=d===2?1:d===3?-1:0,by=d===0?-1:d===1?1:0,px=-by,py=bx; /* za plecami + na bok */
+  return[K.px+bx*13+px*M.side*9,K.py+by*10+py*M.side*7]}
+function mnpUpd(dt){const K=KW,M=MNP;if(!M.on||Math.hypot(M.x-K.px,M.y-K.py)>140){mnpSpawn();return}
+  /* ślad papieża (awaryjny powrót, gdy utknie) */
+  const h=M.tr[0];if(!h||Math.hypot(h[0]-K.px,h[1]-K.py)>2){M.tr.unshift([K.px,K.py]);if(M.tr.length>80)M.tr.length=80}
+  const dP=Math.hypot(K.px-M.x,K.py-M.y);
+  M.sideT-=dt;if(M.sideT<=0){M.sideT=4+Math.random()*5;if(Math.random()<.5)M.side=-M.side}
+  /* cel: gdy papież idzie — miejsce przy nim; gdy stoi — od czasu do czasu mały spacer obok */
+  if(K.mv){M.idleT=0;M.goal=mnpCel()}
+  else{M.idleT+=dt;if(!M.goal||(M.idleT>2.5&&Math.random()<dt*.35)){const c=mnpCel(),a=Math.random()*6.283,r=M.goal?6+Math.random()*8:0;const g2=[c[0]+Math.cos(a)*r,c[1]+Math.sin(a)*r*.6];if(mnpWolne(g2[0],g2[1]))M.goal=g2;M.idleT=M.goal?0:M.idleT}}
+  const gx=M.goal[0]-M.x,gy=M.goal[1]-M.y,gd=Math.hypot(gx,gy);
+  /* prędkość: spokojny chód blisko, przyspiesza gdy zostaje w tyle */
+  const vmax=gd<4?0:Math.min(K.mv?(RPG.dosiadl||KW.keys.has('ShiftLeft')||KW.keys.has('ShiftRight')?104:64):34,18+gd*3.2+(dP>28?(dP-28)*3:0));
+  const tvx=gd>0?gx/gd*vmax:0,tvy=gd>0?gy/gd*vmax:0,ac=1-Math.exp(-dt*(vmax>0?7:10));
+  M.vx+=(tvx-M.vx)*ac;M.vy+=(tvy-M.vy)*ac;
+  /* nie wchodzi na papieża */
+  if(dP<8&&dP>.01){M.vx+=(M.x-K.px)/dP*40*dt*8;M.vy+=(M.y-K.py)/dP*40*dt*8}
+  const ox=M.x,oy=M.y,nx=M.x+M.vx*dt,ny=M.y+M.vy*dt;
+  if(mnpWolne(nx,M.y))M.x=nx;else M.vx*=.3;if(mnpWolne(M.x,ny))M.y=ny;else M.vy*=.3;
+  const moved=Math.hypot(M.x-ox,M.y-oy);
+  if(vmax>0&&moved<dt*6&&gd>6)M.stuck+=dt;else M.stuck=Math.max(0,M.stuck-dt*2);
+  if(M.stuck>.8){/* utknął: przeskocz na ślad papieża kilka kroków za nim */let acc=0;for(let i=1;i<M.tr.length;i++){acc+=Math.hypot(M.tr[i][0]-M.tr[i-1][0],M.tr[i][1]-M.tr[i-1][1]);if(acc>=16){M.x=M.tr[i][0];M.y=M.tr[i][1];break}}M.stuck=0;M.vx=M.vy=0}
+  /* animacja: krok zależny od przebytej drogi, bez migania */
+  const sp=Math.hypot(M.vx,M.vy);if(sp>7){M.mvT=.15}else M.mvT=Math.max(0,M.mvT-dt);M.mv=M.mvT>0;
+  if(M.mv)M.fr+=moved/26;else M.fr=0;
+  /* kierunek z histerezą; w miejscu patrzy na papieża */
+  let fx=M.vx,fy=M.vy;if(!M.mv){fx=K.px-M.x;fy=(K.py-M.y)*1.4;if(Math.hypot(fx,fy)<3){fx=0;fy=0}}
+  if(Math.hypot(fx,fy)>.5){const hz=M.dir===2||M.dir===3,ax=Math.abs(fx),ay=Math.abs(fy);let nh=hz?!(ay>ax*1.4):(ax>ay*1.4);M.dir=nh?(fx<0?2:3):(fy<0?1:0)}}
+{const _u=kmUpd;kmUpd=function(dt){_u(dt);try{if(minOn()&&KW&&KW.s==='mapa'&&!KW.jmp)mnpUpd(Math.min(dt,.05));else if(!minOn())MNP.on=false}catch(e){}}}
+function minE(E,vis){if(!minOn()||!KW||KW.s!=='mapa'||!MNP.on)return;const M=MNP;if(vis&&!vis(M.x,M.y,40))return;
+  E.push({y:M.y,d:()=>minRysG(M.x,M.y,M.dir,M.fr,M.mv)})}
+{const _s=kmStart;kmStart=function(){_s();MNP.on=false}}
+
 /* studnia: rysowane z kStudScena przed papieżem */
 function minStud(K,CX,sy){if(!minOn())return;const dt=Math.min(.05,(performance.now()-(MINM.lt||0))/1000);MINM.lt=performance.now();
   minSlad(K.wx,K.P,40,'studnia',dt||.016);const M=MINM;if((M.dir===0||M.dir===1)&&Math.abs(M.x)<=4)M.dir=1;const pw=Math.round(CX+M.x),py=Math.round(sy(M.y)),sc=2.15/3,s=minSpr(M.dir,M.fr,M.mv);
