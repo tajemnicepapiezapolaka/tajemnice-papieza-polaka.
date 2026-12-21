@@ -15745,6 +15745,8 @@ function uberDusze(){const now=performance.now()/1000,dt=Math.min(.05,now-(UB_DM
   v.save();v.setTransform(1,0,0,1,0,0);aurRys(v,X,Y,d,false);aurRys(v,X,Y,d,true);v.restore()}}catch(e){}}}
 {const _d=kPopeDoll;const C=document.createElement('canvas');C.width=HW;C.height=HH;const Q=C.getContext('2d');
  kPopeDoll=function(){const c=_d();if(!aurOn())return c;Q.clearRect(0,0,HW,HH);aurRys(Q,HFX,24,1,false);Q.drawImage(c,0,0);aurRys(Q,HFX,24,1,true);return C}}
+/* w trybie Uber nie ma punktu kontrolnego */
+{const _f=bossFaza;bossFaza=function(f){const r=_f.apply(this,arguments);try{if(ubA()){ARENA.cpPend=0;ARENA.cp=null}}catch(e){}return r}}
 /* ===== WYJŚCIE Z GRY (tylko wersja na komputer): Esc na mapie regionu lub Kwatery ===== */
 (()=>{
   const APP=()=>location.protocol==='gra:'||window.__APP;
