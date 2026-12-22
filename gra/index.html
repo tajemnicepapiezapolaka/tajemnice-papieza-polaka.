@@ -9156,7 +9156,7 @@ function zran(baza,bonus,kolor){const A=ARENA,d=A.d;if(d.dead>0||d.nietyk)return
   if(d.hp<=0){d.hp=0;d.dead=2;d.st='pad';A.waves=[];sfx.perfect();afx(d.x,AF-62,'KUKŁA POKONANA!','#8f8')}}
 function postawa(n){const A=ARENA,d=A.d;if(d.dead>0||d.st==='zachwiany'||d.nietyk)return;d.pos+=n;d.posT=0;
   if(d.pos>=d.posMax){d.pos=0;d.st='zachwiany';d.tm=2.6;A.waves=[];A.pociski=[];afx(d.x,AF-(d.hgt||34)-30,'ZACHWIANIE!','#ffe66b');sfx.perfect();A.shake=.25;if(d.zachw)d.zachw()}}
-function oglusz(s){const d=ARENA.d;if(d.dead>0||d.st==='zachwiany')return;d.st='ogluszona';d.tm=s;afx(d.x,AF-70,'OGŁUSZENIE','#ffe66b')}
+function oglusz(s){const d=ARENA.d;if(d.dead>0||d.st==='zachwiany'||d.nietyk||['ryk','lot','intro','pad'].includes(d.st))return;d.st='ogluszona';d.tm=s;afx(d.x,AF-70,'OGŁUSZENIE','#ffe66b')}
 function bij(){const A=ARENA,p=A.p,d=A.d,W_=A.W,a=p.atk,id=A.bron;
   if(a.mocny&&id==='dz4'){p.rzut={x0:p.x,dir:p.dir,t:0,h1:false,h2:false,x:p.x};a.akt=.04;a.rec=.06;return}
   if(a.mocny&&id==='ro4'&&A.cd<=0&&d.sierp!=null&&(d.typ==='sierp'&&d.st==='zamach'||A.pociski.some(w=>w.typ==='sierp'))){A.cd=25;d.sierp=false;d.rozbr=4;A.pociski=A.pociski.filter(w=>w.typ!=='sierp');if(d.st==='zamach'){d.kolejka=[];d.st='ogluszona';d.tm=1}afx(d.x,AF-80,'ROZBROJONY!','#fff3a0');sfx.perfect()}
@@ -9494,6 +9494,8 @@ function bossKrok(k){const A=ARENA,d=A.d;d.typ=k.typ;d.st='zamach';d.tm=k.tel||B
 function bossUpd(dt){const A=ARENA,d=A.d,p=A.p;d.flash-=dt;d.anim+=dt;if(A.napis){A.napis.t+=dt;if(A.napis.t>3)A.napis=null}
   if(A.cpPend&&d.st!=='ryk'){A.cpPend=0;A.cp={hp:p.hp,krem:p.krem};afx(160,60,'PUNKT KONTROLNY ZAPISANY','#9be89b')}
   if(d.st==='pad'){d.tm-=dt;if(d.tm<=0&&!A.koniec)bossWygrana();return}
+  /* zabezpieczenie: nietykalność tylko w ryku, skoku, intrze i padaniu; gdyby coś ją zostawiło (np. ogłuszenie w chwili zmiany fazy), zdejmujemy ją */
+  if(d.nietyk&&d.dead<=0&&!['intro','ryk','lot','pad'].includes(d.st)){d.nietyk=0;d.lot=0;d.y=0}
   if(!['intro','ryk'].includes(d.st))A.czas+=dt;
   if(d.rozbr>0){d.rozbr-=dt;if(d.rozbr<=0){d.sierp=true;afx(d.x,AF-80,'SIERP WRÓCIŁ','#ffcf2e')}}
   if(p.dead>0)return;
