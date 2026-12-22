@@ -9395,7 +9395,7 @@ function elUzyj(){const A=ARENA,p=A.p;if(p.dead>0||A.intro)return;
   if(id==='el0'){const h=Math.round(Math.min(p.max*.25,p.max-p.hp));p.hp+=h;afx(p.x,p.y-40,'+'+h+' HP','#7dff8a')}
   else if(id==='el1')E.napar=10;else if(id==='el2')E.gw=20;else if(id==='el3'){E.noc=BAL.el3;const h=Math.round(Math.min(p.max*.4,p.max-p.hp));p.hp+=h;afx(p.x,p.y-40,'+'+h+' HP','#7dff8a')}
   afx(p.x,p.y-48,rzecz(id).n.toUpperCase(),'#d28cff');tone(520,.3,'sine',.07,400);
-  if(!A.trening){delete RPG.mam[id];RPG.eliksir=null;rpgZapisz()}}
+  if(!A.trening){const n=skrIle(rzecz(id));if(n>1)RPG.mam[id]=n-1;else{delete RPG.mam[id];RPG.eliksir=null}rpgZapisz()}}
 /* --- rysowanie: zasięg broni pod nogami, gołąb, światło, wiatr --- */
 function wZasieg(){const A=ARENA,p=A.p,d=A.d,dx=(d.x-p.x)*p.dir;return d.dead<=0&&!d.nietyk&&dx>=-d.hw&&dx-d.hw<=A.W.z}
 function zasiegRys(){const A=ARENA,p=A.p;if(p.dead>0||A.intro)return;const f=p.dir,z=A.W.z,x0=Math.round(p.x+f*5),x1=Math.round(p.x+f*z),y=AF+3,ok=wZasieg();
@@ -11014,7 +11014,8 @@ function kwMagShop(){naglowek('Pracownia maga');
   const mam=!!RPG.mam[S_.id],blok=!mam&&S_.qf&&!S_.qf(),b=jestBron(S_);
   kPerg(91,109,222,64,true);
   const sdP=kSeed(S_);kSlot(95,113,52,47,S_.rz,false,sdP);const ik=1.5;ikonka(ikonaRz(S_),95+(52-28*ik)/2,113+(47-28*ik)/2-.5,ik,blok?.55:1);kRzFx(95,113,52,47,S_.rz,sdP);
-  if(!mam&&!blok)cenaSrodek(121,166.5,S_.cena,4.5,kasa()>=S_.cena?'#6a4300':'#8a1a1a','none');
+  const elx=S_.typ==='eliksir',elN=elx?skrIle(S_):0;
+  if((!mam||elx)&&!blok)cenaSrodek(121,166.5,S_.cena,4.5,kasa()>=S_.cena?'#6a4300':'#8a1a1a','none');
   else if(mam)text(zalozone(S_)?'Na sobie':'Twoje',121,166.5,4.5,zalozone(S_)?'#6a4300':'#1d5a1d','center','none');
   const cx=233,nL=zawin(S_.n,150,5),bL=S_.q?zawin((blok?'Zadanie: ':'Odblokowano przez: ')+S_.q,150,4):[],DF=opisFit(S_.o,150,42-nL.length*7-7.5-5.5*(S_.q?zawin((blok?'Zadanie: ':'Odblokowano przez: ')+S_.q,150,4).length:0)-(S_.pozniej?6:0)),dL=DF.L;
   const HH=nL.length*7+7.5+dL.length*DF.st+(S_.pozniej?6:0)+bL.length*5.5;let yy=132-HH/2+3.5;
@@ -11023,9 +11024,11 @@ function kwMagShop(){naglowek('Pracownia maga');
   dL.forEach(l=>{text(l,cx,yy,DF.sz,'#2a1a0c','center','none');yy+=DF.st});
   if(S_.pozniej){text('Efekt tylko na potworze',cx,yy,4,'#4a3a22','center','none');yy+=6}
   bL.forEach(l=>{text(l,cx,yy,4,blok?'#7a1a1a':'#1d5a1d','center','none');yy+=5.5});
-  const by=154,bw=52,gp=4,n=b?2:1,x0=cx-(n*bw+(n-1)*gp)/2;let bi=0;
+  const by=154,bw=52,gp=4,n=(b?2:1)+(elx&&mam?1:0),x0=cx-(n*bw+(n-1)*gp)/2;let bi=0;
   const bt=(txt,fn,st)=>{przycisk(x0+bi*(bw+gp),by,bw,13,txt,fn,st,4.8);bi++};
-  if(!mam)bt(blok?'Zablokowane':'Kup',()=>kup(S_),blok||kasa()<S_.cena?'nie':'zl');
+  if(!mam||elx)bt(blok?'Zablokowane':mam?'Kup kolejny':'Kup',()=>kup(S_),blok||kasa()<S_.cena?'nie':'zl');
+  if(elx&&mam){const s='Masz: '+elN,bw2=szer(s,4)+6;box(147-bw2,113.5,bw2,8,'rgba(10,6,4,.85)');text(s,147-bw2/2,117.5,4,'#ffe9b0','center','none')}
+  if(!mam){}
   else if(S_.typ==='nis'){}
   else if(zalozone(S_))bt(b?'W ręku':'Zdejmij',b?()=>{}:()=>zaloz(S_),'wyb');
   else bt('Załóż',()=>zaloz(S_),'ok');
@@ -12122,7 +12125,7 @@ function kwEkwip(){naglowek('Ekwipunek');const P=postac();if(KW.ekSc==null)KW.ek
     if(i)kIkB(i,x+1.5,y+1.5,.75,1,kSeed(i));else ikonka(kSil(k==='bron'?'pastoral':k),x+1.5,y+1.5,.75,.5);
     if(i)kRzFx(x,y,24,24,i.rz,kSeed(i));
     if(k==='krem'&&i){const n=P.krem;box(x+13,y+16,10,7,'#0a0604');text('x'+n,x+18,y+19.6,4,'#ffe9b0','center')}
-    if(k==='eliksir'){box(x+6,y+20,12,6,'#0a0604');box(x+7,y+20.5,10,4,'#e8c860');box(x+7,y+24,10,1,'#a8862a');text('F',x+12,y+22.6,3.6,'#2a1a08','center','none')}
+    if(k==='eliksir'){box(x+6,y+20,12,6,'#0a0604');box(x+7,y+20.5,10,4,'#e8c860');box(x+7,y+24,10,1,'#a8862a');text('F',x+12,y+22.6,3.6,'#2a1a08','center','none');if(i){const n=skrIle(i);if(n>1){const s='x'+n,bw=szer(s,4)+3;box(x+23-bw,y+1,bw,7,'#0a0604');text(s,x+23-bw/2,y+4.6,4,'#ffe9b0','center')}}}
     if(on)kSel(x,y,24,24);
     KW.slR.push({k,x,y,w:24,h:24});if(k!=='krem')KW.hits.push({x,y,w:24,h:24,f:()=>{KW.stat=0;KW.slot=KW.slot===k?null:k;KW.eks=null;KW.ekSc=0;sfx.click()}})});
   /* przycisk statystyk (bez ramki slotu) */
@@ -15936,6 +15939,13 @@ function kwOdkup(){naglowek('Lombard u pana Bartka');kNpcEkran('lombard');panelP
   if(str>1){przycisk(246,22,18,11,'←',()=>{KW.str=Math.max(0,KW.str-1);sfx.click()},'ok',4.5);text((KW.str+1)+'/'+str,278,27.5,4.5,'#e0cfa2');przycisk(292,22,18,11,'→',()=>{KW.str=Math.min(str-1,KW.str+1);sfx.click()},'ok',4.5)}}
 {const _l=kwLombard;kwLombard=function(){if(KW.lo)return kwOdkup();_l();odkTab()}}
 {const _w=kwIdz;kwIdz=function(s){const pv=KW&&KW.s;_w(s);if(s==='lombard'&&pv!=='lombard'&&KW){KW.lo=false;KW.osel=null}}}
+/* ---------- ELIKSIRY: można mieć wiele sztuk (także tych samych). W walce: jeden założony, jedna sztuka do wypicia ---------- */
+{const _k=kup;kup=function(i){if(!i||i.typ!=='eliksir'||!RPG.mam[i.id])return _k.apply(this,arguments);
+  if(kasa()<i.cena){sfx.deny();kwInfo('Brakuje Ci '+(i.cena-kasa())+' JP','#ff9a9a');return}
+  const n=skrIle(i);RPG.wyd+=i.cena;RPG.mam[i.id]=n+1;const prev=RPG.eliksir;if(!RPG.eliksir)RPG.eliksir=i.id;
+  KW.kup=KW.kup||{};KW.kup[i.id]={prev,dok:1};rpgZapisz();try{kKupnoSnd()}catch(e){sfx.perfect()}kwInfo('Kupione: '+i.n+' (masz '+(n+1)+')','#8f8')}}
+{const _z=zwrot;zwrot=function(i){const n=i&&i.typ==='eliksir'?skrIle(i):0;if(n<=1||!(KW.kup&&KW.kup[i.id]))return _z.apply(this,arguments);
+  RPG.wyd-=i.cena;RPG.mam[i.id]=n-1;delete KW.kup[i.id];rpgZapisz();sfx.perfect();kwInfo('Zwrot: '+i.n+', +'+i.cena+' JP','#8fe88f')}}
 /* ===== WYJŚCIE Z GRY (tylko wersja na komputer): Esc na mapie regionu lub Kwatery ===== */
 (()=>{
   const APP=()=>location.protocol==='gra:'||window.__APP;
